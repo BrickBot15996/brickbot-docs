@@ -2,55 +2,54 @@
 ---
 
 <div class="bd-arc-divider" aria-hidden="true">
-  <span class="bd-arc-hairline"></span>
-
+  <div class="bd-arc-line"></div>
   <svg
-    class="bd-arc-zigzag"
+    class="bd-arc-zig"
+    viewBox="0 0 48 24"
     width="48"
     height="24"
-    viewBox="0 0 48 24"
     fill="none"
-    aria-hidden="true"
+    shape-rendering="geometricPrecision"
   >
     <path
       d="M0 12 L10 12 L15 4 L21 20 L27 4 L33 20 L38 12 L48 12"
       stroke="var(--yellow)"
-      stroke-width="1.5"
+      stroke-width="2"
       stroke-linejoin="bevel"
       stroke-linecap="butt"
     />
   </svg>
+  <div class="bd-arc-line"></div>
 
-  <span class="bd-arc-hairline"></span>
-
-  <span class="bd-arc-sweep-track">
+  <div class="bd-arc-sweep-track">
     <span class="bd-arc-pulse"></span>
-  </span>
+  </div>
 </div>
 
 <style>
   .bd-arc-divider {
     position: relative;
     width: 100%;
-    height: 28px;
+    height: 24px;
     display: flex;
     align-items: center;
     background: var(--black);
     overflow: hidden;
   }
 
-  .bd-arc-hairline {
-    flex: 1;
-    height: 1.5px;
+  /* Exact 2px height centered in 24px container = rows 11..13, matching SVG path y=12 stroke-width=2 */
+  .bd-arc-line {
+    flex: 1 1 0;
+    height: 2px;
     background: var(--yellow);
     opacity: 0.78;
-    position: relative;
-    overflow: hidden;
   }
 
-  .bd-arc-zigzag {
+  .bd-arc-zig {
     display: block;
     flex-shrink: 0;
+    width: 48px;
+    height: 24px;
     opacity: 0.78;
   }
 
@@ -63,23 +62,19 @@
 
   .bd-arc-pulse {
     position: absolute;
-    inset-block: 0;
+    top: 11px;
     left: 0;
-    width: 24%;
+    width: 18%;
+    height: 2px;
+    border-radius: 2px;
     background: linear-gradient(
       90deg,
       transparent 0%,
       var(--spark) 50%,
       transparent 100%
     );
-    opacity: 0.28;
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      black 40%,
-      black 60%,
-      transparent 100%
-    );
+    filter: drop-shadow(0 0 4px var(--yellow));
+    opacity: 0.95;
     transform: translateX(-120%);
     animation: bd-arc-sweep 4.8s var(--ease) infinite;
   }
@@ -90,7 +85,7 @@
     }
     55%,
     100% {
-      transform: translateX(520%);
+      transform: translateX(640%);
     }
   }
 
