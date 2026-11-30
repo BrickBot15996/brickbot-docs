@@ -122,6 +122,26 @@ const fallbackItems = [
 ---
 
 <section class="bd-search-stage" data-splash-home aria-labelledby="bd-stage-heading">
+  <div class="bd-stage-bg" aria-hidden="true">
+    <img
+      src="/wireframes/itd-yellow.webp"
+      alt=""
+      class="bd-wf bd-wf--bl"
+      loading="eager"
+      decoding="async"
+    />
+    <img
+      src="/wireframes/decode-yellow.webp"
+      alt=""
+      class="bd-wf bd-wf--tr"
+      loading="eager"
+      decoding="async"
+    />
+    <div class="bd-stage-vignette"></div>
+    <span class="bd-cad-mark bd-cad-mark--tl">+ ISO-A // ITD-25</span>
+    <span class="bd-cad-mark bd-cad-mark--br">DECODE-26 // ISO-B +</span>
+  </div>
+
   <div class="bd-stage-inner">
     <h1 id="bd-stage-heading" class="bd-stage-title">{copy.heading}</h1>
     <p class="bd-stage-subtitle">{copy.subtitle}</p>
@@ -595,14 +615,91 @@ const fallbackItems = [
 
 <style>
   .bd-search-stage {
+    position: relative;
+    overflow: visible;
     width: 100%;
+    min-height: clamp(340px, 42vh, 430px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background-color: var(--diode);
-    background-image: radial-gradient(rgba(255, 236, 23, 0.055) 1px, transparent 1px);
-    background-size: 14px 14px;
     padding: clamp(3.25rem, 7.5vw, 5.75rem) clamp(1rem, 3vw, 2rem) clamp(2.75rem, 6vw, 4.75rem);
   }
 
+  .bd-stage-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    background-color: var(--diode);
+    background-image:
+      linear-gradient(rgba(255, 236, 23, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 236, 23, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .bd-wf {
+    position: absolute;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.34;
+    filter: drop-shadow(0 0 12px rgba(255, 236, 23, 0.15));
+  }
+
+  .bd-wf--bl {
+    left: clamp(8px, 2vw, 32px);
+    bottom: -44px;
+    width: clamp(240px, 26vw, 390px);
+    -webkit-mask-image: radial-gradient(ellipse 90% 90% at 30% 60%, #000 45%, transparent 98%);
+    mask-image: radial-gradient(ellipse 90% 90% at 30% 60%, #000 45%, transparent 98%);
+  }
+
+  .bd-wf--tr {
+    right: clamp(8px, 2vw, 24px);
+    top: -24px;
+    width: clamp(260px, 28vw, 420px);
+    -webkit-mask-image: radial-gradient(ellipse 90% 90% at 70% 40%, #000 45%, transparent 98%);
+    mask-image: radial-gradient(ellipse 90% 90% at 70% 40%, #000 45%, transparent 98%);
+  }
+
+  .bd-stage-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 46% 72% at 50% 50%,
+      rgba(5, 5, 5, 0.92) 15%,
+      rgba(5, 5, 5, 0.35) 68%,
+      transparent 100%
+    );
+  }
+
+  .bd-cad-mark {
+    position: absolute;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgba(255, 236, 23, 0.42);
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .bd-cad-mark--tl {
+    top: 16px;
+    left: clamp(16px, 2.5vw, 28px);
+  }
+
+  .bd-cad-mark--br {
+    bottom: 16px;
+    right: clamp(16px, 2.5vw, 28px);
+  }
+
   .bd-stage-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
     max-width: 880px;
     margin-inline: auto;
     display: flex;
@@ -744,7 +841,7 @@ const fallbackItems = [
     top: calc(100% + 0.55rem);
     left: 0;
     right: 0;
-    z-index: 40;
+    z-index: 30;
     max-height: 360px;
     overflow-y: auto;
     padding: 0.45rem;
@@ -828,6 +925,31 @@ const fallbackItems = [
     text-align: center;
     font-size: 0.92rem;
     color: var(--ink-3);
+  }
+
+  @media (max-width: 1024px) {
+    .bd-wf {
+      opacity: 0.22;
+    }
+
+    .bd-wf--bl {
+      left: -40px;
+    }
+
+    .bd-wf--tr {
+      right: -40px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .bd-cad-mark {
+      display: none;
+    }
+
+    .bd-wf {
+      opacity: 0.13;
+      width: 210px;
+    }
   }
 
   @media (max-width: 560px) {

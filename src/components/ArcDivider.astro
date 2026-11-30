@@ -37,6 +37,11 @@
     overflow: hidden;
   }
 
+  /* Prevent Starlight's .sl-markdown-content sibling margin rule from offsetting flex children */
+  .bd-arc-divider > * {
+    margin: 0 !important;
+  }
+
   /* Exact 2px height centered in 24px container = rows 11..13, matching SVG path y=12 stroke-width=2 */
   .bd-arc-line {
     flex: 1 1 0;
