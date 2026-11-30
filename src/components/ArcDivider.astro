@@ -1,0 +1,89 @@
+---
+---
+
+<div class="bd-arc-divider" aria-hidden="true">
+  <div class="bd-arc-line">
+    <span class="bd-arc-pulse"></span>
+  </div>
+
+  <div class="bd-arc-notch">
+    <svg
+      viewBox="0 0 64 24"
+      width="64"
+      height="24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M0 12h16l5-8 6 16 6-16 5 8h26" />
+    </svg>
+  </div>
+</div>
+
+<style>
+  .bd-arc-divider {
+    position: relative;
+    width: 100%;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--black);
+    overflow: hidden;
+  }
+
+  .bd-arc-line {
+    position: relative;
+    width: 100%;
+    height: 1.5px;
+    background: var(--yellow);
+    opacity: 0.78;
+    overflow: hidden;
+  }
+
+  .bd-arc-pulse {
+    position: absolute;
+    inset-block: -1px;
+    left: 0;
+    width: 24%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--spark) 50%,
+      transparent 100%
+    );
+    opacity: 0.9;
+    transform: translateX(-120%);
+    animation: bd-arc-sweep 4.8s var(--ease) infinite;
+  }
+
+  .bd-arc-notch {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 0.35rem;
+    background: var(--black);
+    color: var(--yellow);
+    opacity: 0.9;
+  }
+
+  @keyframes bd-arc-sweep {
+    0% {
+      transform: translateX(-120%);
+    }
+    55%,
+    100% {
+      transform: translateX(520%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bd-arc-pulse {
+      animation: none;
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,249 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+import SiteTitle from './SiteTitle.astro';
+import { TRACKS, getActiveTrackId, type Locale } from '../../data/tracks';
+
+const route = Astro.locals.starlightRoute;
+const locale: Locale = route.locale === 'ro' ? 'ro' : 'en';
+const otherLocale: Locale = locale === 'en' ? 'ro' : 'en';
+const isSplash = route.entry.data.template === 'splash';
+const pathname = Astro.url.pathname;
+const activeTrackId = getActiveTrackId(pathname);
+
+// Build equivalent path in the other locale
+const switchHref = pathname.startsWith(`/${locale}/`)
+  ? pathname.replace(`/${locale}/`, `/${otherLocale}/`)
+  : `/${otherLocale}/`;
+---
+
+<div class="bd-header-shell">
+  <div class="bd-masthead">
+    <div class="bd-masthead-left">
+      <SiteTitle />
+    </div>
+
+    <div class:list={['bd-masthead-search', { 'bd-search-sr-only': isSplash }]}>
+      <Search />
+    </div>
+
+    <div class="bd-masthead-right">
+      {isSplash && (
+        <a href={`/${locale}/intro/start-here/`} class="bd-nav-link">
+          {locale === 'ro' ? 'Începe Aici' : 'Start Here'}
+        </a>
+      )}
+      <a
+        href="https://brickbot.ro"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bd-nav-link bd-nav-ext"
+      >
+        <span>brickbot.ro</span>
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" class="bd-ext-icon">
+          <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+      <a
+        href={switchHref}
+        class="bd-lang-switch"
+        aria-label={locale === 'en' ? 'Switch to Romanian' : 'Schimbă în engleză'}
+      >
+        <span class:list={{ active: locale === 'en' }}>EN</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class:list={{ active: locale === 'ro' }}>RO</span>
+      </a>
+    </div>
+  </div>
+
+  {!isSplash && (
+    <nav class="bd-track-bar" aria-label={locale === 'ro' ? 'Secțiuni documentație' : 'Documentation tracks'}>
+      <div class="bd-track-bar-inner">
+        {TRACKS.map((track) => {
+          const isActive = activeTrackId === track.id;
+          return (
+            <a
+              href={`/${locale}/${track.slug}/`}
+              class:list={['bd-track-tab', { active: isActive }]}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              <span class="bd-track-num bd-num">{track.num}</span>
+              <span>{track.shortLabel[locale]}</span>
+              {track.external && (
+                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                  <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              )}
+            </a>
+          );
+        })}
+      </div>
+    </nav>
+  )}
+</div>
+
+<style>
+  .bd-header-shell {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bd-masthead {
+    height: 60px;
+    padding-inline: clamp(1rem, 3vw, 2rem);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .bd-masthead-left {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .bd-masthead-search {
+    flex: 1;
+    max-width: 400px;
+  }
+
+  /* Keep Starlight's Search modal mounted on splash so the hero search bar can trigger it */
+  .bd-search-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .bd-masthead-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .bd-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color 0.2s var(--ease);
+    white-space: nowrap;
+  }
+
+  .bd-nav-link:hover {
+    color: var(--yellow);
+  }
+
+  .bd-ext-icon {
+    opacity: 0.75;
+    transition: transform 0.2s var(--ease);
+  }
+
+  .bd-nav-ext:hover .bd-ext-icon {
+    transform: translate(2px, -2px);
+    opacity: 1;
+  }
+
+  .bd-lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-stretch: 80%;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-decoration: none;
+    padding: 0.35rem 0.55rem;
+    border-radius: 8px;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    transition: border-color 0.2s var(--ease);
+  }
+
+  .bd-lang-switch:hover {
+    border-color: var(--yellow);
+  }
+
+  .bd-lang-switch .active {
+    color: var(--yellow);
+  }
+
+  .bd-lang-switch .sep {
+    opacity: 0.45;
+  }
+
+  .bd-track-bar {
+    height: 44px;
+    background: var(--diode);
+    border-top: 1px solid var(--rule);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .bd-track-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bd-track-bar-inner {
+    height: 100%;
+    padding-inline: clamp(1rem, 3vw, 2rem);
+    display: flex;
+    align-items: stretch;
+    gap: 0.25rem;
+    min-width: max-content;
+  }
+
+  .bd-track-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0 0.9rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    font-stretch: 84%;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+    white-space: nowrap;
+  }
+
+  .bd-track-tab:hover {
+    color: var(--ink);
+  }
+
+  .bd-track-tab.active {
+    color: var(--yellow);
+    border-bottom-color: var(--yellow);
+  }
+
+  .bd-track-num {
+    opacity: 0.7;
+  }
+
+  .bd-track-tab.active .bd-track-num {
+    opacity: 1;
+  }
+
+  @media (max-width: 760px) {
+    .bd-nav-ext,
+    .bd-nav-link {
+      display: none;
+    }
+
+    .bd-masthead {
+      padding-right: 4rem; /* room for Starlight mobile menu toggle */
+      gap: 0.75rem;
+    }
+  }
+</style>

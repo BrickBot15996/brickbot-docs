@@ -1,0 +1,22 @@
+---
+title: Flux de Lucru Onshape
+description: Structurarea documentelor Onshape, utilizarea bibliotecilor MKCad, schițe master și FeatureScripts pentru FTC.
+---
+
+Onshape permite mai multor proiectanți BrickBot să lucreze simultan la șasiu, intake și mecanismul de scoring fără conflicte de fișiere blocate.
+
+## Structura documentelor
+
+1. **Master Layout Studio**: Un Part Studio principal care conține planele de referință comune, amprenta șasiului, limitele cubului de gabarit și punctele de pivot ale mecanismelor.
+2. **Documente pe subsisteme**: Part Studio-uri și Assembly-uri separate pentru Șasiu, Glisiere, Intake și Depozit, inserate apoi în ansamblul general al robotului.
+3. **Biblioteci standard**: Inserează întotdeauna motoarele, profilele, rulmenții și șuruburile din **MKCad** sau din bibliotecile oficiale **goBILDA** în loc să le remodelezi manual.
+
+## Obiceiuri care previn refacerea pieselor
+
+- **Constrânge complet schițele**: Entitățile albastre se pot deplasa imprevizibil când modifici o cotă ulterioară; toate schițele de producție trebuie să fie complet negre.
+- **Folosește variabile globale**: Stochează cotele repetitive (`#plate_thickness`, `#bearing_od`, `#belt_c2c`) într-un Variable Studio pentru actualizări rapide.
+- **Creează o versiune înainte de fabricație**: Generează un **Version** imutabil în Onshape (`v1.2 — Regională`) înainte de exportul DXF/STL, astfel încât echipa să știe exact ce variantă se află pe robot.
+
+:::note[Extindere curriculum]
+Actualizările viitoare vor documenta FeatureScript-urile recomandate de BrickBot (Extrude Individual, Belt/Chain Calculator, Laser Joint) și regulile de mate în ansambluri.
+:::

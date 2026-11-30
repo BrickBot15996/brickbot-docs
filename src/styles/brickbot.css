@@ -1,0 +1,349 @@
+/* BrickDocs Design System — inherited from dev.brickbot.ro */
+
+:root,
+:root[data-theme='dark'],
+:root[data-theme='light'] {
+  color-scheme: dark;
+
+  /* Core BrickBot tokens */
+  --black: #000000;
+  --diode: #050505;
+  --surface: #121210;
+  --surface-2: #1c1b18;
+  --unlit: #1b1a17;
+  --rule: rgb(244 241 232 / 0.14);
+  --rule-soft: rgb(244 241 232 / 0.08);
+  --ink: #f4f1e8;
+  --ink-2: #bdb9ad;
+  --ink-3: #8e8b81;
+  --yellow: #ffec17;
+  --yellow-soft: rgb(255 236 23 / 0.14);
+  --yellow-border: rgb(255 236 23 / 0.42);
+  --spark: #fffbd6;
+  --caution: #ff8a1e;
+  --danger: #ff5454;
+
+  --f: 'Anek Latin Variable', 'Anek Latin', system-ui, -apple-system, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --r-board: 22px;
+  --r-card: 16px;
+  --r-sm: 10px;
+
+  /* Starlight token mapping */
+  --sl-font: var(--f);
+  --sl-font-mono: var(--f-mono);
+  --sl-color-white: var(--ink);
+  --sl-color-gray-1: var(--ink);
+  --sl-color-gray-2: var(--ink-2);
+  --sl-color-gray-3: var(--ink-3);
+  --sl-color-gray-4: #5a5850;
+  --sl-color-gray-5: var(--surface-2);
+  --sl-color-gray-6: var(--surface);
+  --sl-color-black: var(--black);
+
+  --sl-color-bg: var(--black);
+  --sl-color-bg-nav: var(--black);
+  --sl-color-bg-sidebar: var(--black);
+  --sl-color-bg-inline-code: var(--surface-2);
+  --sl-color-hairline: var(--rule);
+  --sl-color-hairline-light: var(--rule);
+  --sl-color-hairline-shade: var(--rule);
+
+  --sl-color-accent-low: rgb(255 236 23 / 0.14);
+  --sl-color-accent: var(--yellow);
+  --sl-color-accent-high: var(--yellow);
+  --sl-color-text-accent: var(--yellow);
+  --sl-color-text-invert: var(--black);
+
+  --sl-nav-height: 6.5rem; /* 60px masthead + 44px track tabs */
+  --sl-sidebar-width: 16.5rem;
+  --sl-content-width: 48rem;
+  --sl-text-body: 1.0625rem;
+}
+
+/* Splash (homepage) has no track tabs, only the 60px masthead */
+html[data-template='splash'],
+body:has([data-splash-home]) {
+  --sl-nav-height: 3.75rem;
+}
+
+/* Progressive squircle corners matching dev.brickbot.ro */
+@supports (corner-shape: squircle) {
+  :root {
+    --r-board: 38px;
+    --r-card: 24px;
+    --r-sm: 16px;
+  }
+  .bd-board,
+  .bd-search-trigger,
+  .bd-resource-card,
+  .starlight-aside,
+  .pagination-links a {
+    corner-shape: squircle;
+  }
+}
+
+/* Browser surfaces themed to palette */
+html {
+  background: var(--black);
+  scrollbar-color: #3a3933 var(--black);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--black);
+  color: var(--ink);
+  font-family: var(--f);
+  caret-color: var(--yellow);
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+table,
+code,
+.bd-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Header & layout chrome */
+header.header {
+  height: auto !important;
+  padding: 0 !important;
+  background: rgb(0 0 0 / 0.94) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Splash homepage: full-bleed canvas, hide default Starlight page title, lift 68ch prose cap */
+[data-has-hero] .main-pane,
+body:has([data-splash-home]) .main-pane {
+  width: 100%;
+  max-width: none;
+}
+
+body:has([data-splash-home]) .content-panel {
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+body:has([data-splash-home]) .content-panel:has(> .sl-container > h1#_top) {
+  display: none !important;
+}
+
+body:has([data-splash-home]) .sl-container {
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+body:has([data-splash-home]) .sl-markdown-content {
+  max-width: none !important;
+  width: 100%;
+  margin: 0 !important;
+}
+
+body:has([data-splash-home]) .sl-markdown-content > * {
+  margin-top: 0 !important;
+}
+
+/* Mobile menu button: center inside 60px masthead and style in BrickBot dark palette */
+starlight-menu-button button {
+  top: 12px !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--rule) !important;
+  box-shadow: none !important;
+}
+
+starlight-menu-button button:hover {
+  border-color: var(--yellow) !important;
+  color: var(--yellow) !important;
+}
+
+/* Docs reading column: calm, balanced, high-contrast */
+.sl-markdown-content {
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  color: var(--ink);
+  max-width: 68ch;
+}
+
+.sl-markdown-content h1,
+.content-panel h1#_top {
+  font-family: var(--f);
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.015em;
+  line-height: 1.06;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.sl-markdown-content h2 {
+  font-family: var(--f);
+  font-weight: 800;
+  font-stretch: 108%;
+  letter-spacing: -0.01em;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.sl-markdown-content h3 {
+  font-family: var(--f);
+  font-weight: 700;
+  font-stretch: 105%;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+}
+
+.sl-markdown-content p {
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.sl-markdown-content a:not(.bd-resource-card):not(.sl-link-button) {
+  color: var(--yellow);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.25em;
+}
+
+.sl-markdown-content code:not(pre code) {
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.12em 0.42em;
+  font-size: 0.88em;
+  color: var(--ink);
+}
+
+.sl-markdown-content table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--diode);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+
+.sl-markdown-content th {
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-stretch: 78%;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+}
+
+.sl-markdown-content td {
+  border-top: 1px solid var(--rule-soft);
+  color: var(--ink-2);
+}
+
+/* Custom Starlight Asides — full border + tint (no left-only bar on rounded boxes) */
+.starlight-aside {
+  background: var(--surface) !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: var(--r-card) !important;
+  padding: 1rem 1.25rem !important;
+}
+
+.starlight-aside--tip {
+  background: rgb(255 236 23 / 0.05) !important;
+  border-color: var(--yellow-border) !important;
+}
+
+.starlight-aside--tip .starlight-aside__title {
+  color: var(--yellow) !important;
+  font-size: 0.82rem;
+  font-weight: 800;
+  font-stretch: 82%;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.starlight-aside--note .starlight-aside__title {
+  color: var(--ink) !important;
+  font-size: 0.82rem;
+  font-weight: 800;
+  font-stretch: 82%;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.starlight-aside--caution {
+  background: rgb(255 138 30 / 0.06) !important;
+  border-color: rgb(255 138 30 / 0.42) !important;
+}
+
+.starlight-aside--caution .starlight-aside__title {
+  color: var(--caution) !important;
+  font-size: 0.82rem;
+  font-weight: 800;
+  font-stretch: 82%;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.starlight-aside--danger {
+  background: rgb(255 84 84 / 0.06) !important;
+  border-color: rgb(255 84 84 / 0.42) !important;
+}
+
+.starlight-aside__content {
+  color: var(--ink-2);
+  font-size: 0.96rem;
+  line-height: 1.58;
+}
+
+/* Pagination cards */
+.pagination-links a {
+  background: var(--surface) !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: var(--r-card) !important;
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.pagination-links a:hover {
+  border-color: var(--yellow) !important;
+  transform: translateY(-2px);
+}
+
+.pagination-links .link-title {
+  font-weight: 700;
+  font-stretch: 106%;
+  color: var(--ink);
+}
+
+/* Right TOC polish */
+starlight-toc nav a[aria-current='true'] {
+  color: var(--yellow) !important;
+  font-weight: 700;
+}
+
+/* Pagefind search modal styled in BrickBot palette */
+dialog[aria-label] {
+  background: var(--surface) !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: var(--r-board) !important;
+}
+
+/* KaTeX dark mode readability */
+.katex {
+  color: var(--ink);
+}

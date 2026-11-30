@@ -1,0 +1,82 @@
+---
+import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
+import SidebarSublist from '@astrojs/starlight/components/SidebarSublist.astro';
+import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro';
+import { getActiveTrackId } from '../../data/tracks';
+
+const { sidebar } = Astro.locals.starlightRoute;
+const activeTrackId = getActiveTrackId(Astro.url.pathname);
+
+// Check if a sidebar group contains the current page or belongs to the active track
+function groupMatchesActiveTrack(entry: (typeof sidebar)[number]): boolean {
+  if (entry.type !== 'group') return true;
+  const hasCurrent = (items: typeof entry.entries): boolean =>
+    items.some((item) =>
+      item.type === 'link'
+        ? item.isCurrent || (activeTrackId !== '' && item.href.includes(`/${activeTrackId}/`))
+        : hasCurrent(item.entries)
+    );
+  return hasCurrent(entry.entries);
+}
+
+const focusedSidebar = sidebar.filter(groupMatchesActiveTrack);
+const desktopEntries = focusedSidebar.length > 0 ? focusedSidebar : sidebar;
+---
+
+<SidebarPersister>
+  <div class="bd-sidebar-desktop">
+    <SidebarSublist sublist={desktopEntries} />
+  </div>
+  <div class="bd-sidebar-mobile">
+    <SidebarSublist sublist={sidebar} />
+  </div>
+</SidebarPersister>
+
+<div class="md:sl-hidden">
+  <MobileMenuFooter />
+</div>
+
+<style>
+  .bd-sidebar-mobile {
+    display: none;
+  }
+
+  @media (max-width: 50rem) {
+    .bd-sidebar-desktop {
+      display: none;
+    }
+    .bd-sidebar-mobile {
+      display: block;
+    }
+  }
+
+  :global(.sidebar-content .top-level > li > details > summary .large) {
+    font-size: 0.76rem;
+    font-weight: 800;
+    font-stretch: 78%;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  :global(.sidebar-content a) {
+    border-radius: 10px;
+    border: 1px solid transparent;
+    padding: 0.45rem 0.75rem;
+    color: var(--ink-2);
+    font-size: 0.94rem;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+
+  :global(.sidebar-content a:hover) {
+    color: var(--ink);
+    background: var(--surface);
+  }
+
+  :global(.sidebar-content a[aria-current='page']) {
+    background: var(--surface) !important;
+    border-color: var(--yellow-border) !important;
+    color: var(--yellow) !important;
+    font-weight: 700 !important;
+  }
+</style>

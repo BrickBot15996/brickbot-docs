@@ -1,0 +1,22 @@
+---
+title: Onshape Workflow
+description: Structuring Onshape documents, using MKCad part libraries, master sketches, and FeatureScripts for FTC.
+---
+
+Onshape enables multiple BrickBot designers to work on drivetrain, intake, and deposit subsystems simultaneously without file-locking conflicts.
+
+## Document structure
+
+1. **Master Layout Studio**: A single top-level Part Studio holding shared datum planes, drivetrain footprint, sizing cube boundaries, and mechanism pivot points.
+2. **Subsystem Documents**: Separate Part Studios and Assemblies for Drivetrain, Slides/Lift, Intake, and Deposit, inserted into the Main Robot Assembly.
+3. **Standard Libraries**: Always insert off-the-shelf motors, channels, bearings, and fasteners from **MKCad** or official **goBILDA** STEP libraries rather than remodeling stock parts.
+
+## Modeling habits that prevent rework
+
+- **Fully constrain sketches**: Blue sketch entities drift unexpectedly when a base dimension changes later; keep every production sketch black.
+- **Drive dimensions with variables**: Store repeated values (`#plate_thickness`, `#bearing_od`, `#belt_c2c`) in a Variable Studio so edits propagate cleanly.
+- **Version before manufacturing**: Create an immutable Onshape **Version** (`v1.2 — Regional`) before exporting DXFs or STLs so programmers and builders always know what is on the robot.
+
+:::note[Curriculum Expansion]
+Upcoming updates will document BrickBot's recommended FTC FeatureScripts (Extrude Individual, Belt/Chain Calculator, Laser Joint) and assembly mate guidelines.
+:::

@@ -1,0 +1,27 @@
+---
+title: Android Studio & SDK
+description: Setting up Android Studio, cloning the FTC Robot Controller SDK, and deploying wirelessly to the Control Hub.
+---
+
+BrickBot develops all robot code in **Android Studio** using the official FIRST `FtcRobotController` repository. Keeping everyone on the same JDK and Gradle setup prevents last-minute build failures at competitions.
+
+## Initial setup
+
+1. **Install Android Studio**: Download the latest stable release and ensure the Android SDK Platform matching the current FTC SDK `compileSdk` is installed via **SDK Manager**.
+2. **Clone the team repository**: Clone BrickBot's season repository (forked from `FIRST-Tech-Challenge/FtcRobotController`) and open the root folder in Android Studio.
+3. **Sync Gradle**: Let Android Studio download dependencies on a reliable internet connection before heading to a competition venue with no Wi-Fi.
+
+## Wireless deployment via ADB
+
+Connecting over USB-C works for initial setup, but wireless ADB speeds up iteration dramatically when tuning on the practice field:
+
+```bash
+# Connect laptop to the Control Hub Wi-Fi Direct network, then run:
+adb connect 192.168.43.1:5555
+```
+
+Once connected, the Control Hub appears directly in Android Studio's device dropdown so you can deploy `TeamCode` builds in a few seconds.
+
+:::note[Curriculum Expansion]
+This starter guide will be expanded with Driver Hub / Control Hub OS version checklists, Git branching rules for build days, and common Gradle troubleshooting steps.
+:::

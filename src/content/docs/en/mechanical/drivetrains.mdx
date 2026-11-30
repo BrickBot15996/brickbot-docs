@@ -1,0 +1,22 @@
+---
+title: Drivetrains & Transmission
+description: Mecanum drivetrain layouts, motor RPM selection, belt vs. chain drives, and live vs. dead axles.
+---
+
+The drivetrain is the foundation of cycle time and driver confidence. In modern FTC games, a **four-motor mecanum drivetrain** remains the standard for holonomic maneuverability, defense resistance, and simple odometry integration.
+
+## Mecanum essentials
+
+- **Wheel orientation**: Looking from the top of the robot, the rollers on the four wheels must form an **X** pattern (not a diamond).
+- **Motor ratios**: **312 RPM** or **435 RPM** motors (such as goBILDA 5203/5204 series) paired with 96 mm or 104 mm mecanum wheels balance sprint speed and pushing torque.
+- **Mass distribution**: Keep the center of mass low and near the geometric center of the four wheels so strafing does not yaw unexpectedly.
+
+## Power transmission choices
+
+- **HTD timing belts (3 mm / 5 mm pitch)**: Quiet, zero-lubrication, and ideal for packaging motors inward away from perimeter bumpers. Always calculate exact center-to-center distance before cutting side plates.
+- **Roller chain (#25)**: Handles high shock loads and irregular center distances with tensioners, at the cost of higher weight and slack checks.
+- **Axle mounting**: Prefer **dead axles** (stationary shaft with bearings pressed into the wheel/pulley) or well-supported **live axles** with shaft collars on both sides of the channel.
+
+:::note[Curriculum Expansion]
+Upcoming additions will cover BrickBot's belt center-distance calculator workflow, dead-wheel odometry pod mounting, and linear slide rigging.
+:::

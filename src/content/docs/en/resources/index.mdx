@@ -1,0 +1,44 @@
+---
+title: Curated FTC Resources
+description: Vetted external documentation, control theory guides, pathing libraries, and CAD tools trusted by BrickBot #15996.
+---
+
+import ResourceGrid from '../../../../components/ResourceGrid.astro';
+import ResourceCard from '../../../../components/ResourceCard.astro';
+
+BrickDocs focuses on BrickBot's first-hand engineering standards, while pointing directly to the best open community references for deep library APIs, official rules, and CAD ecosystems.
+
+## Essential external references
+
+<ResourceGrid>
+  <ResourceCard
+    title="Game Manual 0"
+    href="https://gm0.org"
+    description="The comprehensive community FTC handbook covering mechanical design, CAD, software architecture, and competition strategy."
+  />
+  <ResourceCard
+    title="FIRST FTC Docs"
+    href="https://ftc-docs.firstinspires.org"
+    description="Official FIRST Tech Challenge documentation for Control Hub setup, FTC SDK programming, and hardware wiring."
+  />
+  <ResourceCard
+    title="CTRL ALT FTC"
+    href="https://www.ctrlaltftc.com"
+    description="Practical FTC control theory reference covering PID, feedforward, motion profiling, and tuning procedures."
+  />
+  <ResourceCard
+    title="Pedro Pathing"
+    href="https://pedropathing.com"
+    description="Bezier-curve reactive path follower and localization framework widely used for fast, smooth FTC autonomous routines."
+  />
+  <ResourceCard
+    title="Road Runner"
+    href="https://rr.brott.docs.ftclib.org"
+    description="Trajectory planning and motion control library for FTC drivetrains with tuning guides and FTCLib documentation."
+  />
+  <ResourceCard
+    title="Onshape for FTC"
+    href="https://www.onshape.com/en/education/first-robotics"
+    description="Free cloud-native CAD platform for FIRST teams, supporting real-time collaboration and FTC part libraries."
+  />
+</ResourceGrid>

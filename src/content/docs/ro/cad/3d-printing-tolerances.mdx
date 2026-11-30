@@ -1,0 +1,32 @@
+---
+title: Printare 3D și Toleranțe
+description: Alegerea filamentului, orientarea straturilor sub sarcină și tabelul calibrat de toleranțe pentru piese FTC.
+---
+
+Piesele printate 3D fac legătura între geometria custom și componentele standard din catalog. Alegerea materialului potrivit, orientarea straturilor perpendicular pe planul de forfecare și calibrarea jocurilor transformă printurile din soluții provizorii în piese de competiție.
+
+## Recomandări de materiale
+
+- **PLA / PLA+**: Rapid, rigid și precis dimensional pentru prototipare și suporturi ușoare de senzori. Evită utilizarea lângă motoare calde sau în mașini încinse vara.
+- **PETG / ASA**: Rezistență mai bună la impact și temperatură pentru ghidaje de intake, cleme de cablu și capace de protecție.
+- **PA-CF / PETG-CF**: Nylon sau PETG ranforsat cu fibră de carbon pentru suporturi rigide, distanțiere și piese solicitate (necesită duză din oțel călit).
+- **TPU (95A)**: Role flexibile, protecții elastice pentru colțuri și amortizoare de vibrații pentru motoare sau hub-uri.
+
+## Tabel de referință pentru toleranțe
+
+Valorile de mai jos presupun o duză calibrată de 0.4 mm și înălțime de strat de 0.20 mm pe imprimantele din atelier. Printează întotdeauna o piesă mică de test înaintea unui job de câteva ore.
+
+| Element | Cotă nominală | Cotă în CAD | Tip ajustaj |
+| --- | --- | --- | --- |
+| Gaură de trecere M3 | 3.0 mm | 3.3 mm | Ajustaj cu joc liber |
+| Gaură de trecere M4 | 4.0 mm | 4.3 mm | Ajustaj cu joc liber |
+| Inserție filetată M3 (Ruthex) | 4.0 mm OD | 4.0 mm | Presare la cald |
+| Inserție filetată M4 (Ruthex) | 5.6 mm OD | 5.6 mm | Presare la cald |
+| Alezaj ax REX / D-Shaft 8 mm | 8.0 mm | 8.25 mm | Joc ușor (neîncărcat) |
+| Alezaj D-Shaft 6 mm | 6.0 mm | 6.2 mm | Joc ușor |
+| Locas rulment cu flanșă 14 mm | 14.0 mm | 14.1–14.2 mm | Presare ușoară |
+| Joc între piese culisante | — | +0.25 până la +0.35 mm | Mișcare lină |
+
+:::note[Extindere curriculum]
+Această pagină va fi extinsă cu standardele BrickBot pentru numărul de pereți și infill, regulile de uscare a filamentelor și tratamentul termic al pieselor din nylon.
+:::

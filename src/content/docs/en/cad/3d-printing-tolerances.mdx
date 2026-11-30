@@ -1,0 +1,32 @@
+---
+title: 3D Printing & Tolerances
+description: Material selection, load-bearing print orientation, and calibrated clearance tolerances for FTC parts.
+---
+
+3D-printed parts bridge custom geometry and off-the-shelf hardware. Choosing the right filament, orienting layer lines away from shear planes, and dialing in hole tolerances turns prints from brittle backups into competition-grade components.
+
+## Material guidelines
+
+- **PLA / PLA+**: Fast, stiff, and dimensionally accurate for rapid prototyping and light sensor brackets. Avoid near warm motors or inside hot transport vehicles.
+- **PETG / ASA**: Better impact toughness and temperature resistance for intake guides, cable clips, and non-structural covers.
+- **PA-CF / PETG-CF**: Carbon-fiber reinforced nylon or PETG for high-stiffness brackets, pulley spacers, and custom mounts (use a hardened steel nozzle).
+- **TPU (95A)**: Flexible rollers, compliant bumper guards, and shock-absorbing motor/hub mounts.
+
+## Tolerances reference table
+
+These baseline clearances assume a calibrated 0.4 mm nozzle and 0.20 mm layer height on our workshop printers. Always print a small test coupon before running a multi-hour plate.
+
+| Feature | Nominal Size | CAD Target | Fit Type |
+| --- | --- | --- | --- |
+| M3 Clearance Hole | 3.0 mm | 3.3 mm | Free slip fit |
+| M4 Clearance Hole | 4.0 mm | 4.3 mm | Free slip fit |
+| M3 Heat-Set Insert (Ruthex) | 4.0 mm OD | 4.0 mm | Thermal press |
+| M4 Heat-Set Insert (Ruthex) | 5.6 mm OD | 5.6 mm | Thermal press |
+| 8 mm REX / D-Shaft Bore | 8.0 mm | 8.25 mm | Slip fit (unloaded) |
+| 6 mm D-Shaft Bore | 6.0 mm | 6.2 mm | Slip fit |
+| 14 mm Flanged Bearing Bore | 14.0 mm | 14.1–14.2 mm | Light press fit |
+| Sliding Part Clearance | — | +0.25 to +0.35 mm | Smooth motion |
+
+:::note[Curriculum Expansion]
+This page will grow with BrickBot's wall-loop/infill standards, Bambu Lab dry-box storage rules, and annealing notes for nylon prints.
+:::

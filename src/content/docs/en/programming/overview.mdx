@@ -1,0 +1,21 @@
+---
+title: Programming Overview
+description: BrickBot's FTC Java software architecture — OpModes, hardware abstraction, telemetry, and closed-loop control.
+---
+
+Good FTC software makes the robot predictable for drivers in TeleOp and repeatable across field variations in Autonomous. BrickBot writes competition code in **Java** on top of the official **FTC SDK**, paired with real-time graphing in **FTC Dashboard**.
+
+## Software architecture principles
+
+- **Separate hardware from logic**: Encapsulate motors, servos, and sensors inside dedicated subsystem classes (`Drivetrain`, `Slides`, `Intake`) instead of cramming everything into one `OpMode`.
+- **Use non-blocking state machines**: In TeleOp, avoid `sleep()` calls inside the main loop so driver inputs stay responsive while mechanisms transition automatically.
+- **Close the loop**: Replace timed motor runs with encoder, IMU, or color/distance sensor feedback whenever repeatability matters.
+
+## Inside this track
+
+- [Android Studio & SDK](/en/programming/android-studio-setup/) — Installing the toolchain, syncing Gradle, and deploying over wireless ADB.
+- [PIDF & Feedforward Control](/en/programming/pidf-control/) — Tuning vertical slides and arms with gravity feedforward, derivative damping, and clean Java code.
+
+:::note[Curriculum Expansion]
+Future pages in this track will cover BrickBot's finite-state machine pattern, FTC Dashboard live tuning, and autonomous localization with Pedro Pathing.
+:::

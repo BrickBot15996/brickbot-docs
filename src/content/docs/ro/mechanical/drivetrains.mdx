@@ -1,0 +1,22 @@
+---
+title: Șasiu și Transmisie
+description: Configurații de șasiu mecanum, alegerea turației motoarelor, transmisii pe curea vs. lanț și axe fixe vs. rotative.
+---
+
+Șasiul dictează viteza de ciclu și încrederea driverilor. În FTC modern, **șasiul mecanum cu 4 motoare** rămâne standardul pentru mobilitate holonomică, rezistență la apărare și integrare simplă cu odometria.
+
+## Reguli de bază pentru mecanum
+
+- **Orientarea rolelor**: Privite de deasupra robotului, rolele celor patru roți trebuie să formeze un **X** (nu un romb).
+- **Turația motoarelor**: Motoare de **312 RPM** sau **435 RPM** (precum seria goBILDA 5203/5204) cu roți mecanum de 96 mm sau 104 mm oferă un echilibru bun între accelerație și viteză de vârf.
+- **Centrul de masă**: Menține centrul de greutate cât mai jos și aproape de centrul geometric al celor patru roți pentru a evita rotirea parazită la deplasarea laterală (strafe).
+
+## Alegerea transmisiei
+
+- **Curele dințate HTD (pas 3 mm / 5 mm)**: Silențioase, fără lubrifiere și ideale pentru a muta motoarele spre interiorul șasiului. Calculează exact distanța dintre axe înainte de tăierea plăcilor laterale.
+- **Lanț cu role (#25)**: Suportă șocuri mari și distanțe neregulate cu ajutorul întinzătoarelor, dar adaugă greutate și necesită verificări periodice ale tensiunii.
+- **Montarea axelor**: Preferă **axe fixe (dead axles)** cu rulmenți presați în roată/fulie sau **axe rotative (live axles)** bine fixate cu coliere pe ambele părți ale profilului.
+
+:::note[Extindere curriculum]
+Următoarele actualizări vor include workflow-ul de calcul al curelelor, montarea podurilor de odometrie și tensionarea glisierelor liniare.
+:::

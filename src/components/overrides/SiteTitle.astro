@@ -1,0 +1,42 @@
+---
+const locale = Astro.locals.starlightRoute.locale === 'ro' ? 'ro' : 'en';
+const homeHref = `/${locale}/`;
+---
+<a href={homeHref} class="bd-brand" aria-label="BrickDocs home">
+  <img
+    src="https://cdn-next.brickbot.ro/projects/brickdocs-icon.hxbpr9.svg"
+    alt=""
+    width="26"
+    height="26"
+    class="bd-brand-icon"
+  />
+  <span class="bd-brand-word">BRICKDOCS</span>
+</a>
+
+<style>
+  .bd-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    text-decoration: none;
+    color: var(--yellow);
+    flex-shrink: 0;
+  }
+
+  .bd-brand-icon {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .bd-brand-word {
+    font-family: var(--f);
+    font-weight: 800;
+    font-size: 1.2rem;
+    font-stretch: 112%;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    color: var(--yellow);
+  }
+</style>

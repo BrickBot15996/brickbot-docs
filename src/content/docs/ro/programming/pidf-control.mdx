@@ -1,0 +1,94 @@
+---
+title: Control PIDF și Feedforward
+description: Reglarea buclelor PIDF cu feedforward gravitațional pentru glisiere liniare verticale și brațe rapide, fără oscilații.
+---
+
+import ResourceGrid from '../../../../components/ResourceGrid.astro';
+import ResourceCard from '../../../../components/ResourceCard.astro';
+
+Controlul în buclă deschisă devine imprecis imediat ce scade tensiunea bateriei sau se schimbă masa elementelor de joc. Combinând o **buclă de feedback PIDF** cu un termen constant de **feedforward gravitațional**, glisierele verticale ale robotului BrickBot ajung rapid la înălțimile prestabilite și își mențin poziția fără a forța motorul la capetele cursei.
+
+:::tip[Lecție BrickBot]
+Reglează întotdeauna `kF` înainte de a atinge `kP` și păstrează `kI = 0` pe glisierele verticale. Găsește puterea minimă constantă (`kF`) care ține glisiera nemișcată în aer împotriva gravitației, apoi adaugă `kP` pentru viteza de răspuns și `kD` pentru a amortiza depășirea țintei. Termenul `kI` pe glisiere cu joc mecanic sau întindere de sfoară produce aproape întotdeauna windup și oscilații.
+:::
+
+## Ecuația de control PIDF
+
+Calculăm comanda motorului $u(t)$ pornind de la eroarea de poziție $e(t) = r(t) - y(t)$, unde $r(t)$ este poziția țintă în ticuri de encoder, iar $y(t)$ este poziția curentă măsurată:
+
+$$u(t) = k_P e(t) + k_D \frac{de(t)}{dt} + k_F$$
+
+- **$k_P$ (Proporțional)**: Împinge mecanismul spre țintă proporțional cu eroarea rămasă.
+- **$k_D$ (Derivativ)**: Se opune variațiilor rapide ale erorii, frânând lin glisiera pe măsură ce se apropie de țintă.
+- **$k_F$ (Feedforward gravitațional)**: Asigură cuplul de bază necesar compensării gravitației, astfel încât $k_P$ să nu lupte permanent cu greutatea ansamblului.
+
+## Implementare de referință
+
+```java title="SlideController.java"
+package org.firstinspires.ftc.teamcode.control;
+
+import com.qualcomm.robotcore.util.ElapsedTime;
+import com.qualcomm.robotcore.util.Range;
+
+public class SlideController {
+    private double kP;
+    private double kD;
+    private double kF;
+
+    private final ElapsedTime timer = new ElapsedTime();
+    private double lastError = 0.0;
+    private boolean initialized = false;
+
+    public SlideController(double kP, double kD, double kF) {
+        this.kP = kP;
+        this.kD = kD;
+        this.kF = kF;
+    }
+
+    public void setGains(double kP, double kD, double kF) {
+        this.kP = kP;
+        this.kD = kD;
+        this.kF = kF;
+    }
+
+    public double calculate(double targetTicks, double currentTicks) {
+        double error = targetTicks - currentTicks;
+
+        if (!initialized) {
+            timer.reset();
+            lastError = error;
+            initialized = true;
+            return Range.clip(kP * error + kF, -1.0, 1.0);
+        }
+
+        double dt = timer.seconds();
+        timer.reset();
+
+        double derivative = (dt > 1e-4) ? (error - lastError) / dt : 0.0;
+        lastError = error;
+
+        double output = (kP * error) + (kD * derivative) + kF;
+        return Range.clip(output, -1.0, 1.0);
+    }
+
+    public void reset() {
+        initialized = false;
+        lastError = 0.0;
+    }
+}
+```
+
+## Resurse suplimentare
+
+<ResourceGrid>
+  <ResourceCard
+    title="CTRL ALT FTC"
+    href="https://www.ctrlaltftc.com/"
+    description="Ghid aprofundat de teoria controlului în FTC: PID, feedforward, profilare de mișcare și proceduri de tuning."
+  />
+  <ResourceCard
+    title="Game Manual 0 — Control"
+    href="https://gm0.org/en/latest/docs/software/concepts/control-loops.html"
+    description="Referința comunității FTC despre buclele de control în buclă închisă, controlul vitezei și bune practici de reglaj."
+  />
+</ResourceGrid>

@@ -1,0 +1,21 @@
+---
+---
+
+<div class="bd-resource-grid">
+  <slot />
+</div>
+
+<style>
+  .bd-resource-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-block: 1.5rem;
+  }
+
+  @media (max-width: 720px) {
+    .bd-resource-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

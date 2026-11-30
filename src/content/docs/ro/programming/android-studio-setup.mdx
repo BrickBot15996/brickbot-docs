@@ -1,0 +1,27 @@
+---
+title: Android Studio și SDK
+description: Configurarea Android Studio, clonarea repository-ului FTC Robot Controller și încărcarea wireless pe Control Hub.
+---
+
+BrickBot dezvoltă tot codul robotului în **Android Studio**, folosind repository-ul oficial FIRST `FtcRobotController`. Menținerea aceleiași versiuni de JDK și Gradle pe toate laptopurile echipei previne erorile de compilare chiar înainte de meciuri.
+
+## Configurare inițială
+
+1. **Instalează Android Studio**: Descarcă ultima versiune stabilă și asigură-te din **SDK Manager** că ai instalată platforma Android SDK cerută de `compileSdk` din FTC SDK.
+2. **Clonează repository-ul echipei**: Clonează proiectul de sezon al echipei BrickBot (fork din `FIRST-Tech-Challenge/FtcRobotController`) și deschide folderul rădăcină în Android Studio.
+3. **Sincronizează Gradle**: Rulează primul Gradle Sync pe o conexiune stabilă la internet înainte de a pleca la competiții unde sala nu are Wi-Fi.
+
+## Upload wireless prin ADB
+
+Cablul USB-C este util la configurarea inițială, însă conectarea wireless prin ADB accelerează enorm iterarea când reglezi robotul pe terenul de antrenament:
+
+```bash
+# Conectează laptopul la rețeaua Wi-Fi Direct a Control Hub-ului, apoi rulează:
+adb connect 192.168.43.1:5555
+```
+
+După conectare, Control Hub-ul apare direct în lista de dispozitive din Android Studio și poți rula build-urile `TeamCode` în câteva secunde.
+
+:::note[Extindere curriculum]
+Acest ghid va fi extins cu verificarea compatibilității OS între Driver Hub și Control Hub, regulile de branching Git în zilele de lucru și depanarea erorilor frecvente de Gradle.
+:::

@@ -1,3 +1,19 @@
-.cache/
+# Dependencies
 node_modules/
-site/
+
+# Astro build output
+dist/
+.astro/
+
+# Logs
+npm-debug.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+
+# Impeccable runtime/ephemeral directories (commit PRODUCT.md, DESIGN.md, .impeccable/config.json, .impeccable/surfaces/)
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json

@@ -1,0 +1,21 @@
+---
+title: Introducere în Programare
+description: Arhitectura software Java a echipei BrickBot — OpModes, abstractizarea hardware-ului, telemetrie și control în buclă închisă.
+---
+
+Un cod bun în FTC face robotul previzibil pentru driveri în TeleOp și repetabil în Autonomie, indiferent de variațiile terenului. BrickBot scrie codul de competiție în **Java** peste **FTC SDK** oficial, cu vizualizare și tuning live în **FTC Dashboard**.
+
+## Principii de arhitectură software
+
+- **Separă hardware-ul de logică**: Izolează motoarele, servo-urile și senzorii în clase dedicate pe subsisteme (`Drivetrain`, `Slides`, `Intake`), nu într-un singur `OpMode` monolitic.
+- **Folosește mașini de stări non-blocante**: În TeleOp, evită apelurile `sleep()` în bucla principală, astfel încât comenzile driverilor să rămână instantanee în timp ce mecanismele își fac tranzițiile automat.
+- **Închide bucla de control**: Înlocuiește acționările pe bază de timp cu feedback de la encodere, IMU sau senzori de culoare/distanță ori de câte ori contează repetabilitatea.
+
+## În această secțiune
+
+- [Android Studio și SDK](/ro/programming/android-studio-setup/) — Instalarea mediului, sincronizarea Gradle și upload wireless prin ADB.
+- [Control PIDF și Feedforward](/ro/programming/pidf-control/) — Reglarea glisierelor verticale și a brațelor cu feedforward gravitațional, amortizare derivativă și cod Java curat.
+
+:::note[Extindere curriculum]
+Paginile următoare din această direcție vor acoperi modelul de finite-state machine al echipei BrickBot, graficele în FTC Dashboard și autonomia cu Pedro Pathing.
+:::

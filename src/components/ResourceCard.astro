@@ -1,0 +1,133 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  badge?: string;
+}
+
+const { title, description, href, badge } = Astro.props;
+---
+
+<a href={href} target="_blank" rel="noopener noreferrer" class="bd-resource-card">
+  <div class="bd-resource-top">
+    <div class="bd-resource-heading">
+      <span class="bd-resource-title">{title}</span>
+      {badge && <span class="bd-resource-badge">{badge}</span>}
+    </div>
+    <svg
+      viewBox="0 0 16 16"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      class="bd-resource-ext"
+    >
+      <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+    </svg>
+  </div>
+  <p class="bd-resource-desc">{description}</p>
+</a>
+
+<style>
+  .bd-resource-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.15rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-card);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      border-color 0.25s var(--ease),
+      background-color 0.25s var(--ease),
+      transform 0.25s var(--ease);
+  }
+
+  .bd-resource-card:hover {
+    border-color: var(--yellow);
+    background: var(--surface-2);
+    transform: translateY(-2px);
+  }
+
+  .bd-resource-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .bd-resource-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .bd-resource-title {
+    font-family: var(--f);
+    font-weight: 800;
+    font-stretch: 108%;
+    font-size: 1.05rem;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .bd-resource-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.5rem;
+    border-radius: 999px;
+    background: var(--yellow-soft);
+    border: 1px solid var(--yellow-border);
+    color: var(--yellow);
+    font-size: 0.72rem;
+    font-weight: 800;
+    font-stretch: 80%;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .bd-resource-ext {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    color: var(--ink-3);
+    transition:
+      color 0.25s var(--ease),
+      transform 0.25s var(--ease);
+  }
+
+  .bd-resource-card:hover .bd-resource-ext {
+    color: var(--yellow);
+    transform: translate(2px, -2px);
+  }
+
+  .bd-resource-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.54;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bd-resource-card,
+    .bd-resource-ext {
+      transition: none;
+    }
+
+    .bd-resource-card:hover,
+    .bd-resource-card:hover .bd-resource-ext {
+      transform: none;
+    }
+  }
+</style>
