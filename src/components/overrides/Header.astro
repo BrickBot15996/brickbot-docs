@@ -22,9 +22,11 @@ const switchHref = pathname.startsWith(`/${locale}/`)
       <SiteTitle />
     </div>
 
-    <div class:list={['bd-masthead-search', { 'bd-search-sr-only': isSplash }]}>
-      <Search />
-    </div>
+    {!isSplash && (
+      <div class="bd-masthead-search">
+        <Search />
+      </div>
+    )}
 
     <div class="bd-masthead-right">
       {isSplash && (
@@ -32,17 +34,6 @@ const switchHref = pathname.startsWith(`/${locale}/`)
           {locale === 'ro' ? 'Începe Aici' : 'Start Here'}
         </a>
       )}
-      <a
-        href="https://brickbot.ro"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="bd-nav-link bd-nav-ext"
-      >
-        <span>brickbot.ro</span>
-        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" class="bd-ext-icon">
-          <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </a>
       <a
         href={switchHref}
         class="bd-lang-switch"
@@ -107,16 +98,6 @@ const switchHref = pathname.startsWith(`/${locale}/`)
     max-width: 400px;
   }
 
-  /* Keep Starlight's Search modal mounted on splash so the hero search bar can trigger it */
-  .bd-search-sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
   .bd-masthead-right {
     margin-left: auto;
     display: flex;
@@ -138,16 +119,6 @@ const switchHref = pathname.startsWith(`/${locale}/`)
 
   .bd-nav-link:hover {
     color: var(--yellow);
-  }
-
-  .bd-ext-icon {
-    opacity: 0.75;
-    transition: transform 0.2s var(--ease);
-  }
-
-  .bd-nav-ext:hover .bd-ext-icon {
-    transform: translate(2px, -2px);
-    opacity: 1;
   }
 
   .bd-lang-switch {
@@ -236,7 +207,6 @@ const switchHref = pathname.startsWith(`/${locale}/`)
   }
 
   @media (max-width: 760px) {
-    .bd-nav-ext,
     .bd-nav-link {
       display: none;
     }

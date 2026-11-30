@@ -1,5 +1,5 @@
 ---
-import type { Locale } from '../data/tracks';
+import { TRACKS, type Locale } from '../data/tracks';
 
 interface Props {
   locale: Locale;
@@ -10,43 +10,114 @@ const { locale } = Astro.props;
 const copy = {
   en: {
     heading: 'What are you looking for?',
-    subtitle:
-      'BrickBot #15996 internal FTC handbook — mechanical, CAD, code, portfolio, judging & curated resources.',
+    subtitle: 'BrickDocs: All you need to know about FTC',
     placeholder: 'Search mechanical, PIDF, Onshape, judging, resources…',
-    searchAria: 'Open documentation search',
-    chipsAria: 'Quick jump topics',
+    searchAria: 'Search documentation',
+    clearAria: 'Clear search',
+    resultsAria: 'Search results',
+    empty: 'No matching guides found',
   },
   ro: {
     heading: 'Ce cauți astăzi?',
-    subtitle:
-      'Ghidul intern FTC al echipei BrickBot #15996 — mecanică, CAD, programare, portofoliu, jurizare și resurse.',
+    subtitle: 'BrickDocs: Tot ce trebuie să știi despre FTC',
     placeholder: 'Caută mecanică, PIDF, Onshape, jurizare, resurse…',
-    searchAria: 'Deschide căutarea în documentație',
-    chipsAria: 'Acces rapid la secțiuni',
+    searchAria: 'Caută în documentație',
+    clearAria: 'Șterge căutarea',
+    resultsAria: 'Rezultate căutare',
+    empty: 'Nu s-au găsit ghiduri',
   },
 }[locale];
 
-const quickChips = [
+const starterPages = [
   {
-    href: `/${locale}/programming/pidf-control/`,
-    label: { en: 'PIDF Control', ro: 'Control PIDF' },
+    url: `/${locale}/intro/start-here/`,
+    title: locale === 'ro' ? 'Începe Aici' : 'Start Here',
+    excerpt:
+      locale === 'ro'
+        ? 'Cum folosești ghidul BrickDocs și structura documentației FTC.'
+        : 'How to use BrickDocs and navigate the FTC engineering handbook.',
   },
   {
-    href: `/${locale}/cad/onshape-workflow/`,
-    label: { en: 'Onshape Workflow', ro: 'Flux Onshape' },
+    url: `/${locale}/mechanical/vendors-and-hardware/`,
+    title: locale === 'ro' ? 'Furnizori și Hardware' : 'Vendors & Hardware',
+    excerpt:
+      locale === 'ro'
+        ? 'REV, goBILDA, Axon, rulmenți, șuruburi și piese standard FTC.'
+        : 'REV, goBILDA, Axon, bearings, fasteners, and standard FTC hardware.',
   },
   {
-    href: `/${locale}/mechanical/wiring/`,
-    label: { en: 'Wiring', ro: 'Cablare' },
+    url: `/${locale}/mechanical/drivetrains/`,
+    title: locale === 'ro' ? 'Șasiuri și Transmisii' : 'Drivetrains',
+    excerpt:
+      locale === 'ro'
+        ? 'Mecanum, rapoarte de transmisie, motoare și geometria șasiului.'
+        : 'Mecanum drivetrains, gear ratios, motors, and chassis geometry.',
   },
   {
-    href: `/${locale}/judging/presentation-and-pit/`,
-    label: { en: 'Presentation & Pit', ro: 'Prezentare și Stand' },
+    url: `/${locale}/mechanical/wiring/`,
+    title: locale === 'ro' ? 'Cablare' : 'Wiring',
+    excerpt:
+      locale === 'ro'
+        ? 'Control Hub, Expansion Hub, XT30, siguranțe și organizarea cablurilor.'
+        : 'Control Hub, Expansion Hub, XT30 power distribution, fuses, and cable management.',
   },
   {
-    href: `/${locale}/resources/`,
-    label: { en: 'Curated Resources', ro: 'Resurse Selectate' },
+    url: `/${locale}/cad/onshape-workflow/`,
+    title: locale === 'ro' ? 'Flux Onshape' : 'Onshape Workflow',
+    excerpt:
+      locale === 'ro'
+        ? 'Documente de echipă, biblioteci MKCad, versiuni și asamblări.'
+        : 'Team documents, MKCad part libraries, versioning, and assemblies.',
   },
+  {
+    url: `/${locale}/cad/3d-printing-tolerances/`,
+    title: locale === 'ro' ? 'Printare 3D și Toleranțe' : '3D Printing & Tolerances',
+    excerpt:
+      locale === 'ro'
+        ? 'Materiale PETG, TPU, PLA, jocuri pentru rulmenți și setări slicer.'
+        : 'PETG, TPU, PLA materials, bearing fit clearances, and slicer settings.',
+  },
+  {
+    url: `/${locale}/programming/android-studio-setup/`,
+    title: locale === 'ro' ? 'Configurare Android Studio' : 'Android Studio Setup',
+    excerpt:
+      locale === 'ro'
+        ? 'FTC SDK, Gradle, ADB wireless și încărcarea codului pe Control Hub.'
+        : 'FTC SDK, Gradle sync, wireless ADB, and deploying code to the Control Hub.',
+  },
+  {
+    url: `/${locale}/programming/pidf-control/`,
+    title: locale === 'ro' ? 'Control PIDF' : 'PIDF Control',
+    excerpt:
+      locale === 'ro'
+        ? 'Reglarea buclelor PIDF pentru brațe, glisiere liniare și odometrie.'
+        : 'Tuning PIDF loops for arms, linear slides, and autonomous motion.',
+  },
+  {
+    url: `/${locale}/portfolio/structure-and-layout/`,
+    title: locale === 'ro' ? 'Structură și Layout Portofoliu' : 'Portfolio Structure & Layout',
+    excerpt:
+      locale === 'ro'
+        ? 'Organizarea pe 15 pagini, diagrame tehnice și dovezi de iterație.'
+        : '15-page layout systems, technical diagrams, and iteration evidence.',
+  },
+  {
+    url: `/${locale}/judging/presentation-and-pit/`,
+    title: locale === 'ro' ? 'Prezentare și Stand' : 'Presentation & Pit',
+    excerpt:
+      locale === 'ro'
+        ? 'Structura prezentării de 5 minute și întrebările juraților la stand.'
+        : '5-minute judging presentation flow and pit interview Q&A prep.',
+  },
+];
+
+const fallbackItems = [
+  ...TRACKS.map((track) => ({
+    url: `/${locale}/${track.slug}/`,
+    title: track.label[locale],
+    excerpt: `${track.description[locale]} ${track.tags[locale].join(' ')}`,
+  })),
+  ...starterPages,
 ];
 ---
 
@@ -55,74 +126,471 @@ const quickChips = [
     <h1 id="bd-stage-heading" class="bd-stage-title">{copy.heading}</h1>
     <p class="bd-stage-subtitle">{copy.subtitle}</p>
 
-    <button
-      type="button"
-      class="bd-search-trigger"
-      aria-label={copy.searchAria}
-      data-bd-search-trigger
+    <div
+      class="bd-search-combobox"
+      data-bd-search
+      data-locale={locale}
+      data-empty-label={copy.empty}
     >
-      <svg
-        viewBox="0 0 24 24"
-        width="22"
-        height="22"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-        class="bd-search-icon"
-      >
-        <circle cx="11" cy="11" r="7" />
-        <path d="m20 20-3.5-3.5" />
-      </svg>
-      <span class="bd-search-placeholder">{copy.placeholder}</span>
-      <kbd class="bd-search-kbd" data-bd-kbd>⌘K</kbd>
-    </button>
+      <div class="bd-search-box">
+        <svg
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="bd-search-icon"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
 
-    <nav class="bd-quick-chips" aria-label={copy.chipsAria}>
-      {
-        quickChips.map((chip) => (
-          <a href={chip.href} class="bd-chip">
-            <span>{chip.label[locale]}</span>
-            <svg
-              viewBox="0 0 16 16"
-              width="13"
-              height="13"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              class="bd-chip-arrow"
-            >
-              <path d="M3.5 8h9M8.5 4l4 4-4 4" />
-            </svg>
-          </a>
-        ))
-      }
-    </nav>
+        <input
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          class="bd-search-input"
+          placeholder={copy.placeholder}
+          aria-label={copy.searchAria}
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="bd-search-results"
+          aria-activedescendant=""
+          data-bd-search-input
+        />
+
+        <button
+          type="button"
+          class="bd-search-clear"
+          aria-label={copy.clearAria}
+          hidden
+          data-bd-search-clear
+        >
+          <svg
+            viewBox="0 0 16 16"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 4l8 8M12 4l-8 8" />
+          </svg>
+        </button>
+
+        <kbd class="bd-search-kbd" data-bd-kbd>⌘K</kbd>
+      </div>
+
+      <div
+        id="bd-search-results"
+        class="bd-search-results"
+        role="listbox"
+        aria-label={copy.resultsAria}
+        hidden
+        data-bd-search-results
+      ></div>
+
+      <script
+        type="application/json"
+        data-bd-search-fallback
+        set:html={JSON.stringify(fallbackItems)}
+      />
+    </div>
   </div>
 </section>
 
 <script>
+  interface SearchItem {
+    url: string;
+    title: string;
+    excerpt: string;
+  }
+
+  interface PagefindResultData {
+    url: string;
+    meta?: { title?: string };
+    excerpt?: string;
+  }
+
+  interface PagefindModule {
+    init?: () => Promise<void>;
+    search: (
+      query: string
+    ) => Promise<{ results: Array<{ data: () => Promise<PagefindResultData> }> }>;
+  }
+
   const isApplePlatform =
     typeof navigator !== 'undefined' &&
     /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
 
-  document.querySelectorAll<HTMLElement>('[data-bd-kbd]').forEach((el) => {
-    el.textContent = isApplePlatform ? '⌘K' : 'Ctrl K';
-  });
+  let pagefindLoader: Promise<PagefindModule | null> | null = null;
 
-  document.querySelectorAll<HTMLButtonElement>('[data-bd-search-trigger]').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      const starlightButton = document.querySelector<HTMLButtonElement>(
-        'site-search button[data-open-modal]'
-      );
-      starlightButton?.click();
+  function loadPagefind(): Promise<PagefindModule | null> {
+    if (!pagefindLoader) {
+      const pagefindUrl = '/pagefind/pagefind.js';
+      pagefindLoader = import(/* @vite-ignore */ pagefindUrl)
+        .then(async (mod: PagefindModule) => {
+          if (typeof mod.init === 'function') {
+            await mod.init();
+          }
+          return mod;
+        })
+        .catch(() => null);
+    }
+    return pagefindLoader;
+  }
+
+  function formatPath(url: string, locale: string): string {
+    const cleaned = url
+      .replace(new RegExp(`^/${locale}/`), '')
+      .replace(/^\/+|\/+$/g, '');
+    return cleaned ? cleaned.split('/').join(' / ') : locale;
+  }
+
+  function appendHighlightedExcerpt(
+    container: HTMLElement,
+    rawExcerpt: string,
+    query: string,
+    fromPagefind: boolean
+  ) {
+    if (!rawExcerpt) return;
+
+    if (fromPagefind) {
+      const parts = rawExcerpt.split(/(<mark>.*?<\/mark>)/gi);
+      for (const part of parts) {
+        if (!part) continue;
+        const match = part.match(/^<mark>([\s\S]*)<\/mark>$/i);
+        if (match) {
+          const mark = document.createElement('mark');
+          mark.textContent = match[1].replace(/<[^>]+>/g, '');
+          container.appendChild(mark);
+        } else {
+          container.appendChild(document.createTextNode(part.replace(/<[^>]+>/g, '')));
+        }
+      }
+      return;
+    }
+
+    const terms = query
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+
+    if (terms.length === 0) {
+      container.textContent = rawExcerpt;
+      return;
+    }
+
+    const regex = new RegExp(`(${terms.join('|')})`, 'gi');
+    const parts = rawExcerpt.split(regex);
+    for (let i = 0; i < parts.length; i++) {
+      const part = parts[i];
+      if (!part) continue;
+      if (i % 2 === 1) {
+        const mark = document.createElement('mark');
+        mark.textContent = part;
+        container.appendChild(mark);
+      } else {
+        container.appendChild(document.createTextNode(part));
+      }
+    }
+  }
+
+  function searchFallback(items: SearchItem[], query: string): SearchItem[] {
+    const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    if (terms.length === 0) return [];
+
+    const scored: Array<{ item: SearchItem; score: number }> = [];
+    for (const item of items) {
+      const titleLower = item.title.toLowerCase();
+      const urlLower = item.url.toLowerCase();
+      const excerptLower = item.excerpt.toLowerCase();
+      const combined = `${titleLower} ${urlLower} ${excerptLower}`;
+
+      if (!terms.every((t) => combined.includes(t))) continue;
+
+      let score = 0;
+      for (const t of terms) {
+        if (titleLower.includes(t)) score += 3;
+        if (urlLower.includes(t)) score += 2;
+        if (excerptLower.includes(t)) score += 1;
+      }
+      scored.push({ item, score });
+    }
+
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, 8).map((entry) => entry.item);
+  }
+
+  function initSearchStage() {
+    document.querySelectorAll<HTMLElement>('[data-bd-kbd]').forEach((el) => {
+      el.textContent = isApplePlatform ? '⌘K' : 'Ctrl K';
     });
-  });
+
+    document.querySelectorAll<HTMLElement>('[data-bd-search]').forEach((root) => {
+      if (root.dataset.bdInitialized === 'true') return;
+      root.dataset.bdInitialized = 'true';
+
+      const locale = root.dataset.locale || 'en';
+      const emptyLabel = root.dataset.emptyLabel || 'No matching guides found';
+      const input = root.querySelector<HTMLInputElement>('[data-bd-search-input]');
+      const clearBtn = root.querySelector<HTMLButtonElement>('[data-bd-search-clear]');
+      const resultsEl = root.querySelector<HTMLElement>('[data-bd-search-results]');
+      const fallbackScript = root.querySelector<HTMLScriptElement>('[data-bd-search-fallback]');
+
+      if (!input || !clearBtn || !resultsEl) return;
+
+      let fallbackItems: SearchItem[] = [];
+      try {
+        fallbackItems = JSON.parse(fallbackScript?.textContent || '[]');
+      } catch {
+        fallbackItems = [];
+      }
+
+      let currentItems: SearchItem[] = [];
+      let activeIndex = -1;
+      let debounceTimer: number | undefined;
+      let requestSeq = 0;
+
+      const closeDropdown = () => {
+        resultsEl.hidden = true;
+        input.setAttribute('aria-expanded', 'false');
+        input.setAttribute('aria-activedescendant', '');
+        activeIndex = -1;
+      };
+
+      const setActiveIndex = (nextIndex: number) => {
+        const links = resultsEl.querySelectorAll<HTMLAnchorElement>('.bd-search-result');
+        if (links.length === 0) {
+          activeIndex = -1;
+          input.setAttribute('aria-activedescendant', '');
+          return;
+        }
+
+        const normalized = ((nextIndex % links.length) + links.length) % links.length;
+        activeIndex = normalized;
+
+        links.forEach((link, idx) => {
+          const isActive = idx === activeIndex;
+          link.classList.toggle('is-active', isActive);
+          link.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (isActive) {
+            input.setAttribute('aria-activedescendant', link.id);
+            link.scrollIntoView({ block: 'nearest' });
+          }
+        });
+      };
+
+      const renderResults = (items: SearchItem[], query: string, fromPagefind: boolean) => {
+        currentItems = items;
+        resultsEl.replaceChildren();
+
+        if (!query.trim()) {
+          closeDropdown();
+          return;
+        }
+
+        if (items.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'bd-search-empty';
+          empty.textContent = emptyLabel;
+          resultsEl.appendChild(empty);
+          resultsEl.hidden = false;
+          input.setAttribute('aria-expanded', 'true');
+          input.setAttribute('aria-activedescendant', '');
+          activeIndex = -1;
+          return;
+        }
+
+        items.forEach((item, index) => {
+          const link = document.createElement('a');
+          link.className = 'bd-search-result';
+          link.id = `bd-search-option-${index}`;
+          link.href = item.url;
+          link.setAttribute('role', 'option');
+          link.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+          if (index === 0) link.classList.add('is-active');
+
+          const header = document.createElement('div');
+          header.className = 'bd-search-result-head';
+
+          const title = document.createElement('span');
+          title.className = 'bd-search-result-title';
+          title.textContent = item.title;
+
+          const path = document.createElement('span');
+          path.className = 'bd-search-result-path';
+          path.textContent = formatPath(item.url, locale);
+
+          header.append(title, path);
+          link.appendChild(header);
+
+          if (item.excerpt) {
+            const excerpt = document.createElement('p');
+            excerpt.className = 'bd-search-result-excerpt';
+            appendHighlightedExcerpt(excerpt, item.excerpt, query, fromPagefind);
+            link.appendChild(excerpt);
+          }
+
+          link.addEventListener('mouseenter', () => {
+            setActiveIndex(index);
+          });
+
+          resultsEl.appendChild(link);
+        });
+
+        resultsEl.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+        activeIndex = 0;
+        input.setAttribute('aria-activedescendant', 'bd-search-option-0');
+      };
+
+      const runSearch = async (query: string) => {
+        const trimmed = query.trim();
+        if (!trimmed) {
+          currentItems = [];
+          closeDropdown();
+          return;
+        }
+
+        const seq = ++requestSeq;
+        const pagefind = await loadPagefind();
+        if (seq !== requestSeq) return;
+
+        if (pagefind) {
+          try {
+            const search = await pagefind.search(trimmed);
+            if (seq !== requestSeq) return;
+            const raw = await Promise.all(search.results.slice(0, 16).map((r) => r.data()));
+            if (seq !== requestSeq) return;
+
+            const localePrefix = `/${locale}/`;
+            const localeMatches = raw.filter((r) => r.url.startsWith(localePrefix));
+            const picked = (localeMatches.length > 0 ? localeMatches : raw).slice(0, 8);
+
+            renderResults(
+              picked.map((r) => ({
+                url: r.url,
+                title: r.meta?.title || formatPath(r.url, locale),
+                excerpt: r.excerpt || '',
+              })),
+              trimmed,
+              true
+            );
+            return;
+          } catch {
+            // Fall back to static starter index if Pagefind fails in dev
+          }
+        }
+
+        const fallbackMatches = searchFallback(fallbackItems, trimmed);
+        renderResults(fallbackMatches, trimmed, false);
+      };
+
+      const syncClearButton = () => {
+        clearBtn.hidden = input.value.length === 0;
+      };
+
+      input.addEventListener('input', () => {
+        syncClearButton();
+        window.clearTimeout(debounceTimer);
+        if (!input.value.trim()) {
+          currentItems = [];
+          closeDropdown();
+          return;
+        }
+        debounceTimer = window.setTimeout(() => {
+          void runSearch(input.value);
+        }, 110);
+      });
+
+      input.addEventListener('focus', () => {
+        if (input.value.trim()) {
+          if (resultsEl.children.length > 0) {
+            resultsEl.hidden = false;
+            input.setAttribute('aria-expanded', 'true');
+          } else {
+            void runSearch(input.value);
+          }
+        }
+      });
+
+      input.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (e.key === 'ArrowDown') {
+          if (currentItems.length === 0) return;
+          e.preventDefault();
+          if (resultsEl.hidden) {
+            resultsEl.hidden = false;
+            input.setAttribute('aria-expanded', 'true');
+            setActiveIndex(0);
+          } else {
+            setActiveIndex(activeIndex + 1);
+          }
+        } else if (e.key === 'ArrowUp') {
+          if (currentItems.length === 0) return;
+          e.preventDefault();
+          if (resultsEl.hidden) {
+            resultsEl.hidden = false;
+            input.setAttribute('aria-expanded', 'true');
+            setActiveIndex(currentItems.length - 1);
+          } else {
+            setActiveIndex(activeIndex - 1);
+          }
+        } else if (e.key === 'Enter') {
+          if (resultsEl.hidden || currentItems.length === 0) return;
+          const target = currentItems[activeIndex >= 0 ? activeIndex : 0];
+          if (target) {
+            e.preventDefault();
+            window.location.assign(target.url);
+          }
+        } else if (e.key === 'Escape') {
+          if (!resultsEl.hidden) {
+            e.preventDefault();
+            closeDropdown();
+          }
+        }
+      });
+
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        currentItems = [];
+        syncClearButton();
+        closeDropdown();
+        input.focus();
+      });
+
+      document.addEventListener('click', (e: MouseEvent) => {
+        if (!root.contains(e.target as Node)) {
+          closeDropdown();
+        }
+      });
+
+      window.addEventListener(
+        'keydown',
+        (e: KeyboardEvent) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            if (!document.body.contains(input)) return;
+            e.preventDefault();
+            e.stopPropagation();
+            input.focus();
+            input.select();
+          }
+        },
+        { capture: true }
+      );
+    });
+  }
+
+  initSearchStage();
+  document.addEventListener('astro:page-load', initSearchStage);
 </script>
 
 <style>
@@ -164,44 +632,40 @@ const quickChips = [
     text-wrap: pretty;
   }
 
-  .bd-search-trigger {
+  .bd-search-combobox {
+    position: relative;
     margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
     width: 100%;
     max-width: 760px;
+    text-align: left;
+  }
+
+  .bd-search-box {
+    width: 100%;
     height: 64px;
     padding-inline: 1.35rem;
     display: flex;
     align-items: center;
-    gap: 0.9rem;
+    gap: 0.85rem;
     background: var(--surface);
     border: 1.5px solid var(--yellow-border);
     border-radius: var(--r-card);
-    color: var(--ink-2);
-    font-family: var(--f);
-    font-size: 1rem;
-    text-align: left;
-    cursor: pointer;
     box-shadow:
       0 14px 34px -14px rgb(0 0 0 / 0.85),
       0 1px 0 rgb(255 236 23 / 0.08) inset;
     transition:
       border-color 0.25s var(--ease),
       background-color 0.25s var(--ease),
-      transform 0.25s var(--ease),
       box-shadow 0.25s var(--ease);
   }
 
-  .bd-search-trigger:hover {
+  .bd-search-box:hover,
+  .bd-search-box:focus-within {
     border-color: var(--yellow);
     background: var(--surface-2);
-    transform: translateY(-1px);
     box-shadow:
       0 18px 38px -14px rgb(0 0 0 / 0.9),
       0 0 0 1px rgb(255 236 23 / 0.16);
-  }
-
-  .bd-search-trigger:active {
-    transform: translateY(0);
   }
 
   .bd-search-icon {
@@ -209,14 +673,56 @@ const quickChips = [
     color: var(--yellow);
   }
 
-  .bd-search-placeholder {
+  .bd-search-input {
     flex: 1;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: var(--ink-2);
+    height: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--f);
     font-size: clamp(0.95rem, 1.3vw, 1.04rem);
+    outline: none;
+  }
+
+  .bd-search-input::placeholder {
+    color: var(--ink-2);
+    opacity: 0.85;
+  }
+
+  .bd-search-input::-webkit-search-cancel-button,
+  .bd-search-input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .bd-search-clear {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    background: var(--unlit);
+    color: var(--ink-2);
+    cursor: pointer;
+    transition:
+      border-color 0.2s var(--ease),
+      color 0.2s var(--ease),
+      background-color 0.2s var(--ease);
+  }
+
+  .bd-search-clear[hidden] {
+    display: none;
+  }
+
+  .bd-search-clear:hover {
+    border-color: var(--yellow);
+    color: var(--yellow);
+    background: var(--surface);
   }
 
   .bd-search-kbd {
@@ -233,72 +739,118 @@ const quickChips = [
     line-height: 1.2;
   }
 
-  .bd-quick-chips {
-    margin-top: 1.35rem;
-    max-width: 760px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.55rem;
-  }
-
-  .bd-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.38rem;
-    padding: 0.42rem 0.85rem;
-    border-radius: 999px;
+  .bd-search-results {
+    position: absolute;
+    top: calc(100% + 0.55rem);
+    left: 0;
+    right: 0;
+    z-index: 40;
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 0.45rem;
     background: var(--surface);
     border: 1px solid var(--rule);
-    color: var(--ink-2);
-    font-size: 0.86rem;
-    font-weight: 600;
+    border-radius: var(--r-card);
+    box-shadow:
+      0 24px 52px -12px rgb(0 0 0 / 0.9),
+      0 4px 16px -4px rgb(0 0 0 / 0.6);
+  }
+
+  .bd-search-results[hidden] {
+    display: none;
+  }
+
+  .bd-search-results :global(.bd-search-result) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--r-sm);
+    border: 1px solid transparent;
     text-decoration: none;
+    color: var(--ink);
     transition:
-      border-color 0.22s var(--ease),
-      color 0.22s var(--ease),
-      background-color 0.22s var(--ease);
+      background-color 0.16s var(--ease),
+      border-color 0.16s var(--ease);
   }
 
-  .bd-chip:hover {
-    border-color: var(--yellow);
-    color: var(--yellow);
+  .bd-search-results :global(.bd-search-result:hover),
+  .bd-search-results :global(.bd-search-result.is-active) {
     background: var(--surface-2);
+    border-color: var(--yellow-border);
   }
 
-  .bd-chip-arrow {
-    opacity: 0.65;
-    transition:
-      transform 0.22s var(--ease),
-      opacity 0.22s var(--ease);
+  .bd-search-results :global(.bd-search-result-head) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
   }
 
-  .bd-chip:hover .bd-chip-arrow {
-    opacity: 1;
-    transform: translateX(2px);
+  .bd-search-results :global(.bd-search-result-title) {
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--ink);
+  }
+
+  .bd-search-results :global(.bd-search-result.is-active .bd-search-result-title) {
+    color: var(--yellow);
+  }
+
+  .bd-search-results :global(.bd-search-result-path) {
+    flex-shrink: 0;
+    font-family: var(--f-mono);
+    font-size: 0.74rem;
+    color: var(--ink-3);
+  }
+
+  .bd-search-results :global(.bd-search-result-excerpt) {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--ink-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .bd-search-results :global(mark) {
+    background: var(--yellow-soft);
+    color: var(--yellow);
+    padding: 0.05em 0.22em;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  .bd-search-results :global(.bd-search-empty) {
+    padding: 1.25rem 1rem;
+    text-align: center;
+    font-size: 0.92rem;
+    color: var(--ink-3);
   }
 
   @media (max-width: 560px) {
-    .bd-search-trigger {
+    .bd-search-box {
       padding-inline: 1rem;
-      gap: 0.7rem;
+      gap: 0.65rem;
     }
 
     .bd-search-kbd {
       display: none;
     }
+
+    .bd-search-results :global(.bd-search-result-head) {
+      flex-direction: column;
+      gap: 0.15rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bd-search-trigger,
-    .bd-chip,
-    .bd-chip-arrow {
+    .bd-search-box,
+    .bd-search-clear,
+    .bd-search-results :global(.bd-search-result) {
       transition: none;
-    }
-
-    .bd-search-trigger:hover,
-    .bd-chip:hover .bd-chip-arrow {
-      transform: none;
     }
   }
 </style>

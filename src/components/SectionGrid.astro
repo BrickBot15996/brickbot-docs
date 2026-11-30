@@ -165,7 +165,13 @@ const { locale } = Astro.props;
   }
 
   .bd-board-tag {
-    padding: 0.24rem 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 26px;
+    padding: 0.12rem 0.72rem 0;
+    line-height: 1;
+    vertical-align: middle;
     border-radius: 999px;
     background: var(--unlit);
     border: 1px solid var(--rule);
