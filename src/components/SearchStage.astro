@@ -137,7 +137,6 @@ const fallbackItems = [
       loading="eager"
       decoding="async"
     />
-    <div class="bd-stage-vignette"></div>
     <span class="bd-cad-mark bd-cad-mark--tl">+ ISO-A // ITD-25</span>
     <span class="bd-cad-mark bd-cad-mark--br">DECODE-26 // ISO-B +</span>
   </div>
@@ -644,35 +643,20 @@ const fallbackItems = [
     height: auto;
     pointer-events: none;
     user-select: none;
-    opacity: 0.34;
-    filter: drop-shadow(0 0 12px rgba(255, 236, 23, 0.15));
+    opacity: 0.24;
+    filter: drop-shadow(0 0 10px rgba(255, 236, 23, 0.12));
   }
 
   .bd-wf--bl {
     left: clamp(8px, 2vw, 32px);
     bottom: -44px;
     width: clamp(240px, 26vw, 390px);
-    -webkit-mask-image: radial-gradient(ellipse 90% 90% at 30% 60%, #000 45%, transparent 98%);
-    mask-image: radial-gradient(ellipse 90% 90% at 30% 60%, #000 45%, transparent 98%);
   }
 
   .bd-wf--tr {
     right: clamp(8px, 2vw, 24px);
     top: -24px;
     width: clamp(260px, 28vw, 420px);
-    -webkit-mask-image: radial-gradient(ellipse 90% 90% at 70% 40%, #000 45%, transparent 98%);
-    mask-image: radial-gradient(ellipse 90% 90% at 70% 40%, #000 45%, transparent 98%);
-  }
-
-  .bd-stage-vignette {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      ellipse 46% 72% at 50% 50%,
-      rgba(5, 5, 5, 0.92) 15%,
-      rgba(5, 5, 5, 0.35) 68%,
-      transparent 100%
-    );
   }
 
   .bd-cad-mark {
