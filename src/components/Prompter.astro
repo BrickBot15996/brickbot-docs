@@ -1,0 +1,14 @@
+---
+/** A text to say out loud. `pace` lights up the words at a steady speed; without it, words disappear until only the *marked* ones are left. */
+import Slider from './Slider.astro';
+import { strings } from '../i18n';
+interface Props { label: string; text: string; pace?: boolean; ask: string; done: string }
+const { label, text, pace, ask, done } = Astro.props, t = strings(Astro.currentLocale, 'deck'), words = text.split(' ').map((w) => ({ w: w.replaceAll('*', ''), key: w.includes('*') }));
+---
+<read-aloud class="toy" data-t={JSON.stringify({ ...t, ask, done })} data-pace={pace} role="group" aria-label={label}>
+  <p class="prompt">{words.map(({ w, key }) => <Fragment><span data-ref="word" data-key={key ? '' : undefined}>{w}</span>{' '}</Fragment>)}</p>
+  <p class="toy__status" data-ref="status" aria-live="polite">{ask}</p>
+  {pace && <div class="toy__controls"><Slider name="wpm" label={t.wpm!} min={90} max={190} value={130} step={10} low={t.slow!} high={t.fast!} out="wpmOut" /></div>}
+  <div class="buttons"><button class="btn btn--primary btn--sm" type="button" data-ref="go">{pace ? t.start : t.fewer}</button></div>
+</read-aloud>
+<script>import '../toys/talk';</script>

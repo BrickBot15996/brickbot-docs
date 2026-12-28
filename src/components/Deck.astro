@@ -1,0 +1,15 @@
+---
+/** Questions with a clock. Between `lo` and `hi` seconds is a good answer.  cards: [topic, question] */
+import Segmented from './Segmented.astro';
+import { strings } from '../i18n';
+interface Props { label: string; cards: [topic: string, text: string][]; lo: number; hi: number; topics?: boolean; says: { ask: string; short: string; right: string; long: string } }
+const { label, cards, lo, hi, topics, says } = Astro.props, t = strings(Astro.currentLocale, 'deck'), names = [t.all!, ...new Set(cards.map((c) => c[0]))];
+---
+<question-deck class="toy" data-t={JSON.stringify({ ...t, ...says })} data-cards={JSON.stringify(cards)} data-lo={lo} data-hi={hi} role="group" aria-label={label}>
+  <div class="deck"><p class="deck__topic" data-ref="topic">{cards[0]![0]}</p><p class="deck__text" data-ref="text" aria-live="polite">{cards[0]![1]}</p>
+    <div class="deck__clock"><b data-ref="time">0 s</b><div class="deck__bar" aria-hidden="true" style={`--lo: ${(lo / hi / 1.5) * 100}%; --hi: ${100 / 1.5}%`}><i data-ref="bar"></i></div></div></div>
+  <p class="toy__status" data-ref="status" aria-live="polite">{says.ask}</p>
+  <div class="buttons"><button class="btn btn--primary btn--sm" type="button" data-ref="go">{t.start}</button><button class="btn btn--ghost btn--sm" type="button" data-ref="next">{t.draw}</button></div>
+  {topics && <div class="toy__controls"><Segmented name="topic" legend={t.topic!} value="0" options={names.map((n, i) => ({ value: String(i), label: n }))} /></div>}
+</question-deck>
+<script>import '../toys/talk';</script>
