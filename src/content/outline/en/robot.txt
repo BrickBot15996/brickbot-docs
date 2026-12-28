@@ -160,7 +160,7 @@ Explains position servos and continuous servos.
 [play] Two kinds of servo :: One slider, two servos. One goes to the angle, the other just keeps spinning.
 ## Save the gears
 Shows how impacts strip servo gears and how we protect them.
-[fix] The claw that dies every match :: The robot hits a wall and the servo takes the force. Add the part that saves it. {needs: CAD of the Into the Deep robot => its claw and arm replace the drawn ones}
+[fix] The claw that dies every match :: The robot hits a wall and the servo takes the force. Add the part that saves it.
 > Servo linkages | Get straight motion from a servo.
 == mechanisms | Mechanisms | The machines on the robot. Learn how each one moves, how to size it and how it breaks. | intake | You can take any mechanism apart and explain every choice in it.
 -- mecanum-drivetrain | Mecanum drivetrain | Drive in any direction without turning. | wheel
@@ -192,7 +192,7 @@ Works out the motor, ratio and spool from the height and the weight.
 -- active-intake | The Into the Deep intake | A small active intake that grabs a sample from the pile. | none
 ## Reach, drop, grab
 Follows one cycle: extend, drop down, spin, lift, come back.
-[watch] One cycle, slowly :: The real intake in slow motion, with a label at each step. {needs: CAD of the Into the Deep robot => its intake replaces the drawn one}
+[watch] One cycle, slowly :: The real intake in slow motion, with a label at each step. {needs: CAD of an active intake with rollers for samples (the Into the Deep robot we have in CAD uses a claw) => it replaces the drawn one}
 ## Rollers and tubing
 Explains why surgical tubing works on samples and how fast it should spin.
 [play] Tubing length :: Change the tubing length and the speed. Too long wraps around the shaft, too short misses.
