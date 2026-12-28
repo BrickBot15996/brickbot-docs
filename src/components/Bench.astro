@@ -1,0 +1,14 @@
+---
+/** Real parts on a bench. Tap one to see it up close, and in its place on the robot: both come from the same camera, so they line up.  parts: [picture, name, what it does] */
+import { box, lay, type ShotName } from '../lib/shots';
+import Shot from './Shot.astro';
+interface Props { label: string; ask: string; parts: [pic: ShotName, name: string, text: string][] }
+const { label, ask, parts } = Astro.props, [x, y, w, h] = box('bot-corner'), ring = (n: ShotName) => { const [a, b, c, d] = box(n); return { cx: a + c / 2, cy: b + d / 2, r: Math.max(c, d) / 2 + 16 }; };
+---
+<part-bench class="toy" role="group" aria-label={label}>
+  <div class="bench__top"><div class="swap bench__pic">{parts.map(([pic], i) => <div class="swap__view" data-ref="view" data-on={i ? undefined : ''}><Shot name={pic} /></div>)}</div>
+    <svg viewBox={`${x} ${y} ${w} ${h}`} aria-hidden="true"><g set:html={lay('bot-corner')} opacity=".45" />{parts.map(([pic], i) => <g class="bench__spot" data-ref="spot" data-on={i ? undefined : ''}><g set:html={lay(pic)} /><circle {...ring(pic)} fill="none" stroke="#ffec17" stroke-width="5" /></g>)}</svg></div>
+  <p class="toy__status" data-ref="status" aria-live="polite">{ask}</p>
+  <div class="bench">{parts.map(([pic, name, text], i) => <button type="button" data-ref="part" data-text={`${name}. ${text}`} aria-pressed={String(!i)}><Shot name={pic} />{name}</button>)}</div>
+</part-bench>
+<script>import '../toys/cards';</script>

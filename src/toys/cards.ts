@@ -116,6 +116,11 @@ class AskMe extends Toy {
 }
 customElements.define('ask-me', AskMe);
 
+class PartBench extends Toy {
+  setup() { this.$$('part').forEach((b, i, all) => b.addEventListener('click', () => { all.forEach((x, k) => x.setAttribute('aria-pressed', String(k === i))); for (const ref of ['view', 'spot']) this.$$(ref).forEach((v, k) => v.toggleAttribute('data-on', k === i)); this.status(b.dataset.text!); })); }
+}
+customElements.define('part-bench', PartBench);
+
 type RunStep = [lines: number[], say: string, set?: Record<string, string>];
 /** Runs code line by line. Each button plays its steps from wherever the parts are now. */
 class RunCode extends Toy {

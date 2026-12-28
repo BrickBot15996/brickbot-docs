@@ -3,9 +3,9 @@ title: Structure
 description: Low-side U-channel, block mounts and pattern spacers hold almost everything.
 ---
 import Cover from '../../../../components/Cover.astro';
+import Bench from '../../../../components/Bench.astro';
 import BendIt from '../../../../components/BendIt.astro';
 import Fold from '../../../../components/Fold.astro';
-import Needs from '../../../../components/Needs.astro';
 import PatternSlide from '../../../../components/PatternSlide.astro';
 import Step from '../../../../components/Step.astro';
 
@@ -47,7 +47,20 @@ import Step from '../../../../components/Step.astro';
 
   If you can’t solve it with these three, draw a plate.
 
-  <Needs slot="toy" title="Our shelf" />
+  <Bench slot="toy" label="Twelve parts from the shelf, and where each one sits on the robot" ask="The low-side channel holds the drivetrain. Tap another part to find it on the robot." parts={[
+    ['s-channel', 'Low-side channel', 'It makes the frame. Wheels, motors and plates are all screwed to it.'],
+    ['s-block', 'Block mount', 'It joins two parts at a right angle. This one sits in the intake.'],
+    ['s-pattern', 'Pattern spacer', 'It keeps two parts apart and passes the holes on. This one is up in the shooter.'],
+    ['s-beam', 'Square beam', 'A stiff bar with holes on every side. Good where a channel is too wide.'],
+    ['s-spacer', 'Round spacer', 'It keeps two plates at a fixed distance, with a screw through the middle.'],
+    ['s-hub', 'Hub', 'It clamps onto a shaft, so whatever you screw to it turns with the shaft.'],
+    ['s-collar', 'Collar', 'It clamps onto a shaft and keeps it from sliding out sideways.'],
+    ['s-gear', 'Gear', 'It passes the turning on to the next gear. Its holes fit the 8 mm pattern too.'],
+    ['s-pulley', 'Pulley', 'The wheel for a belt. Its teeth grip the teeth of the belt.'],
+    ['s-screw', 'M4 screw', 'Almost everything on the robot is held by this size.'],
+    ['s-nut', 'Lock nut', 'It doesn’t shake loose. Use it wherever something vibrates.'],
+    ['s-washer', 'Washer', 'It spreads the force of a screw, so the head doesn’t dig in.'],
+  ]} />
 
   <Fragment slot="remember">
 
