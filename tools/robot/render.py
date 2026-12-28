@@ -1,6 +1,6 @@
 """Renders the whole robot for the home page and the course covers.
    blender -b --python tools/robot/render.py -- <robot.glb from unpack.mjs> <folder with decal-*.webp> <output folder> <job> [job ...]
-Jobs: hero, top, build[:first:last:step], cover:<name>, wire, shell, inside[:first:last:step], drive[:first:last:step]. Put DRAFT=1 before the command for quick, rough pictures. Parts are named "<mover>|<material>"; units are metres, y up in the CAD, z up here."""
+Jobs: hero, top, build[:first:last:step], cover:<name>, wire, inside[:first:last:step], drive[:first:last:step]. Put DRAFT=1 before the command for quick, rough pictures. Parts are named "<mover>|<material>"; units are metres, y up in the CAD, z up here."""
 import bmesh, bpy, json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 import run
@@ -152,32 +152,27 @@ for job in jobs:
         still('wire', 48)
         for q in parts: q.is_holdout = False
         S.view_settings.view_transform = 'Khronos PBR Neutral'
-    elif job == 'shell' or job.startswith('inside'):  # the home page's robot, and what is running inside it: 60 frames, a perfect loop. Same camera, so a lens can look through one at the other
+    elif job.startswith('inside'):  # what is running inside the robot: 60 frames, a perfect loop
         lights(math.radians(90 - XRAY['angle'])); camera(**XRAY); world((.5, .52, .6), .35)
-        if job == 'shell':
-            still('shell', 200); bpy.context.view_layer.update(); c = S.camera; m = c.calc_matrix_camera(bpy.context.evaluated_depsgraph_get(), x=XRAY['res'][0], y=XRAY['res'][1]) @ c.matrix_world.inverted()
-            def seen(v): q = m @ Vector((*v, 1)); return [round((q.x / q.w + 1) / 2, 4), round((1 - q.y / q.w) / 2, 4)]
-            json.dump(dict(intake=seen((0, -.2304, .1377)), wheels=seen((.146, -.1106, .044)), turret=seen((0, .021, .235)), flywheel=seen(FLY)), open(f'{out}/spots.json', 'w'))
-        else:
-            ghost = bpy.data.materials.new('ghost'); ghost.use_nodes = True; n, l = ghost.node_tree.nodes, ghost.node_tree.links; e, t, x, f, k = (n.new('ShaderNode' + q) for q in ('Emission', 'BsdfTransparent', 'MixShader', 'LayerWeight', 'Math'))
-            e.inputs[0].default_value = (*lin('ffec17'), 1); e.inputs[1].default_value = .3; f.inputs[0].default_value = .5; k.operation = 'POWER'; k.inputs[1].default_value = 4; l.new(f.outputs['Facing'], k.inputs[0]); l.new(k.outputs[0], x.inputs[0]); l.new(t.outputs[0], x.inputs[1]); l.new(e.outputs[0], x.inputs[2]); l.new(x.outputs[0], n['Material Output'].inputs[0])
-            S.cycles.transparent_max_bounces = 48; bright = mat('bright', lin('ffec17'), rough=.38, coat=.3); grey = mat('grey', (.16, .16, .17), rough=.45); metal = made['aluminium']
-            for o in SKIN: o.hide_render = True
-            turning, ghosts = {}, []
-            for o in parts:
-                g = o['mover']
-                if g == 'ball' or o in SKIN: continue
-                if g.startswith(('shaft', 'wheel', 'flywheel')): o.data.materials[0] = metal if o['mat'] in ('aluminium', 'steel') else grey if o['mat'] in ('printed', 'rubber') and g != 'flywheel' else bright; turning.setdefault(g, []).append(o)
-                elif max(o.dimensions) < .014: o.hide_render = True  # screws only make noise
-                else: ghosts.append(o); o.data.materials[0] = ghost; o.visible_shadow = False; o.visible_diffuse = o.visible_glossy = False
-            axes = {f'shaft{i}': (Vector((0, -z, y)), Vector((d, 0, 0)), 1) for i, (y, z, d) in enumerate(SHAFTS)} | {f'wheel{i}': (c, Vector((1, 0, 0)), 1) for i, c in enumerate(WHEELS)} | {'flywheel': (FLY, FLY_AXIS, 1)}
-            for some in (ghosts, *turning.values()):  # one object for each thing that turns: quick to draw
-                bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in some]; bpy.context.view_layer.objects.active = some[0]; gone = set(some[1:]); parts[:] = [o for o in parts if o not in gone]; bpy.ops.object.join(); del some[1:]
-            for f in span(job, 60):
-                for g, some in turning.items():
-                    c, axis, turns = axes[g]
-                    for o in some: o.matrix_world = Matrix.Translation(c) @ Matrix.Rotation(f / 60 * math.tau * turns, 4, axis) @ Matrix.Translation(-c)
-                still(f'inside/{f:04d}', 48, True)
+        ghost = bpy.data.materials.new('ghost'); ghost.use_nodes = True; n, l = ghost.node_tree.nodes, ghost.node_tree.links; e, t, x, f, k = (n.new('ShaderNode' + q) for q in ('Emission', 'BsdfTransparent', 'MixShader', 'LayerWeight', 'Math'))
+        e.inputs[0].default_value = (*lin('ffec17'), 1); e.inputs[1].default_value = .3; f.inputs[0].default_value = .5; k.operation = 'POWER'; k.inputs[1].default_value = 4; l.new(f.outputs['Facing'], k.inputs[0]); l.new(k.outputs[0], x.inputs[0]); l.new(t.outputs[0], x.inputs[1]); l.new(e.outputs[0], x.inputs[2]); l.new(x.outputs[0], n['Material Output'].inputs[0])
+        S.cycles.transparent_max_bounces = 48; bright = mat('bright', lin('ffec17'), rough=.38, coat=.3); grey = mat('grey', (.16, .16, .17), rough=.45); metal = made['aluminium']
+        for o in SKIN: o.hide_render = True
+        turning, ghosts = {}, []
+        for o in parts:
+            g = o['mover']
+            if g == 'ball' or o in SKIN: continue
+            if g.startswith(('shaft', 'wheel', 'flywheel')): o.data.materials[0] = metal if o['mat'] in ('aluminium', 'steel') else grey if o['mat'] in ('printed', 'rubber') and g != 'flywheel' else bright; turning.setdefault(g, []).append(o)
+            elif max(o.dimensions) < .014: o.hide_render = True  # screws only make noise
+            else: ghosts.append(o); o.data.materials[0] = ghost; o.visible_shadow = False; o.visible_diffuse = o.visible_glossy = False
+        axes = {f'shaft{i}': (Vector((0, -z, y)), Vector((d, 0, 0)), 1) for i, (y, z, d) in enumerate(SHAFTS)} | {f'wheel{i}': (c, Vector((1, 0, 0)), 1) for i, c in enumerate(WHEELS)} | {'flywheel': (FLY, FLY_AXIS, 1)}
+        for some in (ghosts, *turning.values()):  # one object for each thing that turns: quick to draw
+            bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in some]; bpy.context.view_layer.objects.active = some[0]; gone = set(some[1:]); parts[:] = [o for o in parts if o not in gone]; bpy.ops.object.join(); del some[1:]
+        for f in span(job, 60):
+            for g, some in turning.items():
+                c, axis, turns = axes[g]
+                for o in some: o.matrix_world = Matrix.Translation(c) @ Matrix.Rotation(f / 60 * math.tau * turns, 4, axis) @ Matrix.Translation(-c)
+            still(f'inside/{f:04d}', 48, True)
     elif job.startswith('build'):  # the home page's film: the robot built as a list of CAD steps, then waking up. build.json says where the steps are and where the sketch and dimensions fall on the picture
         from mathutils import Euler
         FAR = dict(angle=30, dist=1.75, lift=.27, look=(0, -.03, .2)); RES = (1280, 960)

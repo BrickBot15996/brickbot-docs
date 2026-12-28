@@ -16,10 +16,6 @@ export const en = {
     judges: ['“Why mecanum wheels?”', '“What broke first?”', '“How do you know that?”', '“Who had this idea?”', '“What would you change?”'],
   },
   kinds: { play: 'Play with it', explore: 'Look inside', watch: 'Watch', compare: 'Compare', fix: 'Find the problem', code: 'Code that moves' },
-  inside: {
-    alt: 'The BrickBot robot, team number 15996',
-    parts: { intake: ['Intake', 'Pulls balls off the floor', 'artifact-intake'], turret: ['Turret', 'Aims without turning the robot', 'turrets'], flywheel: ['Flywheel', 'Throws the ball', 'shooter'], wheels: ['Mecanum wheels', 'Drive in any direction', 'mecanum-drivetrain'] },
-  },
   build: {
     alt: 'The BrickBot robot, built step by step in CAD', bar: 'Build step', hint: 'Drag the line to build it or go back.', pockets: 'pockets',
     steps: ['Sketch', 'Extrude', 'Pockets', 'Drivetrain', 'Intake', 'Turret and shooter', 'Finished robot'],

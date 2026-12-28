@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Search from '../../components/Search.astro';
-import Hero from '../../components/Hero.astro';
+import HeroBuild from '../../components/HeroBuild.astro';
 import DriveFilm from '../../components/DriveFilm.astro';
 import Wire from '../../components/Wire.astro';
 import Pages from '../../components/Pages.astro';
@@ -14,12 +14,12 @@ const lang = Astro.currentLocale!, t = strings(lang, 'ui'), h = strings(lang, 'h
 const to = (path: string) => { const p = places.find((x) => `${x.course.id}/${x.lesson.slug}` === path); if (!p) throw new Error(`The home page links to "${path}", which isn't in any outline.`); return `/${lang}/${path}`; };
 ---
 <Base title={t.tagline} description={h.lead} home>
-  <Hero>
+  <HeroBuild>
     <h1>{h.title[0]} <span class="lit-text">{h.title[1]}</span></h1>
     <Search big />
     <p class="hero__asks">{h.asks.map(([label, path]) => <a href={to(path)}>{label}</a>)}</p>
     <p class="hero__on" hidden data-carry>{t.carryOn} <a></a></p>
-  </Hero>
+  </HeroBuild>
   <section class="courses" aria-labelledby="courses"><h2 id="courses">{h.courses[0]} <span class="lit-text">{h.courses[1]}</span></h2><p class="courses__lead">{h.coursesLead}</p>
     <div class="courses__grid">{all.map((c) => <a class={`course course--${c.id}`} href={`/${lang}/${c.id}`}>
       <div class="course__text"><h3>{c.title}<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7" /></svg></h3><p>{c.text}</p></div>

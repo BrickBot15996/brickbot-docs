@@ -38,12 +38,6 @@
 .search--big label { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--yellow); } .search--big input { color: var(--ink); caret-color: var(--yellow); } .search--big input::placeholder { color: var(--ink-2); } .search--big label > svg { stroke: var(--yellow); } .search--big kbd { background: rgb(244 241 232 / 0.1); color: var(--ink-2); }
 .search--big label:focus-within { box-shadow: inset 0 0 0 2.5px var(--yellow), 0 18px 50px -20px rgb(255 236 23 / 0.6); }
 
-/* the robot and its lens */
-.lens { --r: 17.5cqw; position: relative; display: block; container-type: inline-size; width: min(100%, 860px, max(72svh, 520px)); aspect-ratio: 1600 / 1326; margin: clamp(-52px, -4svh, -16px) auto 0; touch-action: pan-y; -webkit-user-select: none; user-select: none; text-align: left; cursor: crosshair; }
-.lens__view { position: relative; aspect-ratio: 1600 / 1326; } .lens__shell, .lens__inside, .lens__lines { position: absolute; inset: 0; width: 100%; height: 100%; } .lens__inside { background: #000; clip-path: circle(var(--r) at var(--x) var(--y)); } .lens__shell, .lens__inside { pointer-events: none; }
-.lens__ring { position: absolute; left: var(--x); top: var(--y); width: calc(var(--r) * 2); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 2.5px solid var(--yellow); pointer-events: none; }
-.lens__lines { overflow: visible; pointer-events: none; } .lens__lines line { stroke: var(--ink-3); stroke-width: 1; transition: stroke 0.25s; } .lens__lines line[data-on] { stroke: var(--yellow); }
-.lens__labels { list-style: none; margin: 0; padding: 0; } .lens__labels li { position: absolute; width: max-content; } .lens__labels a { display: block; padding: 6px 0; color: var(--ink-2); text-decoration: none; font-size: 1rem; line-height: 1.35; } .lens__labels b { display: block; color: var(--ink); font-size: 1.25rem; font-weight: 800; font-stretch: 112%; transition: color 0.25s; } .lens__labels :is(a[data-on], a:hover) b { color: var(--yellow); } .lens__labels a:hover b { text-decoration: underline; text-underline-offset: 5px; }
 .at-intake { right: 99%; top: 62%; translate: 0 -50%; text-align: right; } .at-turret { right: 95%; top: 22%; translate: 0 -50%; text-align: right; } .at-flywheel { left: 97.5%; top: 14%; translate: 0 -50%; } .at-wheels { left: 100.5%; top: 60%; translate: 0 -50%; }
 
 /* the robot as a feature list with a rollback bar */
@@ -131,15 +125,13 @@
   .build__list { height: 56px; margin-top: 2px; touch-action: pan-y; } .build__list::before { content: ''; position: absolute; left: calc(50% / var(--n)); right: calc(50% / var(--n)); top: 27px; height: 2px; background: var(--line); } .build__list ol { display: flex; } .build__list li { flex: 1; } .build__list button, .build__list button:hover { position: relative; justify-content: center; height: 56px; padding: 0; background: none; } .build__list button svg { display: none; } .build__list button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .build__list button::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); } .build__list button[data-off]::before { background: var(--ink-3); }
   .build__bar { left: calc((max(var(--p, 6), 0) + 0.5) / var(--n) * 100%); right: auto; top: 6px; width: 44px; height: 44px; margin: 0 0 0 -22px; cursor: ew-resize; } .build__bar::before { inset: 0 20.5px; } .build__bar i { right: 7px; top: 7px; width: 30px; height: 30px; border-radius: 50%; } .build__bar i::after { inset: 9px 11px; border-block: 0; border-inline: 2px solid #000; }
   .extra, .dim .dim__equal { display: none; } .sketch[data-holes] path { stroke-width: 1.1px; } .build__view { margin: 0 -14px; } .sketch [data-outline] { stroke-width: 10; } .dim text { --fs: 66px; stroke-width: 16px; }
-  .lens { --r: 21cqw; width: min(100%, 620px); aspect-ratio: auto; margin-top: 8px; } .lens__lines { display: none; }
-  .lens__labels { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; margin-top: 10px; } .lens__labels li { position: static; width: auto; translate: none; text-align: left; }
   .course--robot, .course--programming, .course--portfolio, .course--judging { grid-column: 1 / -1; } .course { min-height: 420px; } .course--programming .drive video { inset: auto 0 40px; height: auto; aspect-ratio: 1.08; mask: linear-gradient(#0000 8%, #000 50% 86%, #0000); }
   .stage { grid-template-columns: minmax(0, 1fr); } .stage__head { position: static; } .cover--top { justify-self: start; } .deeper li { grid-template-columns: 1fr; }
   .intro--course, .intro--lesson { min-height: 0; }
 }
 @media (max-width: 640px) {
   .search kbd { display: none; } .search:not(.search--big) { width: 150px; } .search--big label { height: 60px; padding: 0 18px; gap: 12px; } .search--big input { font-size: 1.15rem; }
-  .hero__asks { gap: 0 20px; } .hero__asks a:nth-child(n + 3) { display: none; } .hero { height: max(620px, 100svh); } .hero h1 { font-size: 10.2vw; white-space: normal; } .top__start { min-height: 40px; padding: 0 14px; font-size: 1rem; }
+  .hero__asks { gap: 0 20px; } .hero__asks a:nth-child(n + 3) { display: none; } .hero { min-height: max(620px, 100svh); } .hero h1 { font-size: 10.2vw; white-space: normal; } .top__start { min-height: 40px; padding: 0 14px; font-size: 1rem; }
   .course--judging .brick { right: 5%; width: 54%; } .course--judging .brick__says { right: 58%; bottom: 96%; }
   .wire { right: -22%; width: 122%; }
   .plan__kinds li { grid-template-columns: 24px 1fr auto; } .plan__kinds span { grid-column: 2 / -1; grid-row: 2; } .plan__needs li { grid-template-columns: 1fr; }

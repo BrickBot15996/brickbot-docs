@@ -1,6 +1,6 @@
 #!/bin/bash
 # Turns the renders from render.py into what the site loads.
-#   tools/robot/pack.sh <render folder>    packs whatever is in there: covers, hero, top, wire, shell, inside/ and drive/
+#   tools/robot/pack.sh <render folder>    packs whatever is in there: covers, hero, top, wire, inside/ and drive/
 set -euo pipefail
 shopt -s nullglob
 in=$1; root=$(cd "$(dirname "$0")/../.." && pwd); out=$root/src/assets/robot; mkdir -p "$out"; tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
@@ -18,7 +18,6 @@ if [ -d "$in/build" ]; then
   make 1280:960 22 build & make 800:600 24 build-s &
   last=$(ls "$in/build" | tail -1); cwebp -quiet -q 80 -alpha_q 88 -m 6 "$in/build/$last" -o "$out/build.webp" &
 fi
-[ -f "$in/shell.png" ] && { one "$in/shell.png" shell 1600 1326; cp "$in/spots.json" "$out/spots.json"; } &
 if [ -d "$in/inside" ]; then
   # transparent pictures, laid on black so that the edges stay soft
   peek() { ffmpeg -v error -y -f lavfi -i color=0x000000:s=1600x1326:r=30 -framerate 30 -i "$in/inside/%04d.png" -filter_complex "[0][1]overlay=shortest=1,scale=$1,format=yuv420p" -c:v libx264 -preset slow -crf "$2" -movflags +faststart -an "$out/$3.mp4"; }
@@ -34,6 +33,6 @@ if [ -d "$in/drive" ]; then
 fi
 wait
 node -e '
-const fs=require("fs"),d=process.argv[1],o={};for(const f of fs.readdirSync(d).sort()){const n=/^(.*)\.webp$/.exec(f)?.[1];if(!n||n.endsWith("-s")||!fs.existsSync(`${d}/${n}-s.webp`))continue;o[n]=n==="hero"?[1920,1200]:n==="top"?[640,640]:n==="shell"?[1600,1326]:[1400,876]}
+const fs=require("fs"),d=process.argv[1],o={};for(const f of fs.readdirSync(d).sort()){const n=/^(.*)\.webp$/.exec(f)?.[1];if(!n||n.endsWith("-s")||!fs.existsSync(`${d}/${n}-s.webp`))continue;o[n]=n==="hero"?[1920,1200]:n==="top"?[640,640]:[1400,876]}
 fs.writeFileSync(d+"/sizes.json",JSON.stringify(o,null,1)+"\n")' "$out"
 ls -l "$out" | awk '{s+=$5} END {print s, "bytes in total"}'

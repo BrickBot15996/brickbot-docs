@@ -164,7 +164,7 @@ loose-line .line { stroke-width: 2; } .shake { animation: firm 0.25s; } @keyfram
 @media (max-width: 640px) { .sk-text { font-size: 9.5px; } tame-sketch .sk-text { font-size: 17px; } .wrong button { font-size: 0.95rem; } }
 
 /* Dragging in a visual must never select its words or pick up its pictures. The belt table stays selectable, because its numbers are for copying. */
-.toy, robot-build, robot-lens, hero-drive, wire-robot, .drive { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } :is(.toy, robot-build, robot-lens, wire-robot) :is(img, video, a) { -webkit-user-drag: none; }
+.toy, robot-build, hero-drive, wire-robot, .drive { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } :is(.toy, robot-build, wire-robot) :is(img, video, a) { -webkit-user-drag: none; }
 .toy .calc__out { -webkit-user-select: text; user-select: text; }
 
 /* parts: structure, screws and shafts */
