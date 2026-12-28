@@ -95,6 +95,17 @@ class QuickLook extends Toy {
 }
 customElements.define('quick-look', QuickLook);
 
+class PullFacts extends Toy {
+  at = 0;
+  setup() { this.$$<HTMLButtonElement>('bit').forEach((b) => b.addEventListener('click', () => this.tap(b))); this.$('again').addEventListener('click', () => { this.at = 0; this.$$<HTMLButtonElement>('bit').forEach((b) => { b.disabled = false; }); this.$$('slot').forEach((s) => { s.textContent = ''; }); this.status(this.asks[0]!); }); }
+  get asks() { return JSON.parse(this.dataset.asks!) as string[]; }
+  tap(b: HTMLButtonElement) {
+    const next = this.asks[this.at]; if (next === undefined) return; if (Number(b.dataset.line) !== this.at) return this.status(`${b.dataset.why} ${next}`, 'bad');
+    this.$$('slot')[this.at++]!.textContent = b.textContent; b.disabled = true; const ask = this.asks[this.at]; this.status(ask ?? this.t.done!, ask ? 'plain' : 'good'); if (ask) this.$$<HTMLButtonElement>('bit').find((x) => !x.disabled)?.focus({ preventScroll: true });
+  }
+}
+customElements.define('pull-facts', PullFacts);
+
 type RunStep = [lines: number[], say: string, set?: Record<string, string>];
 /** Runs code line by line. Each button plays its steps from wherever the parts are now. */
 class RunCode extends Toy {

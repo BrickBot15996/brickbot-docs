@@ -1,0 +1,50 @@
+---
+title: Write it down the same day
+description: Two minutes now or two hours in January.
+---
+<Intro>
+
+In January nobody remembers why the third roller was better. So write it down while your hands are still dirty.
+
+</Intro>
+
+<Step id="the-five-line-note" title="The five-line note">
+
+  A note doesn’t have to be beautiful. It needs five things, and each one fits on a line. Here’s a story as people tell it. Find the five.
+
+  <Pull slot="toy" label="A story from the workshop and an empty note" title="Intake, 14 October" lines={[['Problem', 'Which sentence tells the problem?'], ['Options', 'What could they have done?'], ['Decision and why', 'What did they decide, and why?'], ['Result', 'What came out of it?'], ['Next step', 'What happens next?']]} story={[
+    ['We only started at five, the bus was late.', -1, 'True, but nobody needs it in January.'],
+    ['Balls at the side of the intake kept escaping.', 0, 'That’s what went wrong.'],
+    ['Radu had brought pizza.', -1, 'Important for the mood, not for the note.'],
+    ['We could add wheels, or move them closer together.', 1, 'These are the two ideas they had.'],
+    ['We moved them, because it needed no new parts.', 2, 'That’s the choice they made.'],
+    ['Before, 6 of 10 balls got in. Now it’s 9.', 3, 'That’s the test, with numbers.'],
+    ['Everyone was really happy!', -1, 'How happy? The numbers say it better.'],
+    ['On Saturday we test it while driving.', 4, 'That’s the plan for later.'],
+  ]} done="A complete note, in two minutes. In January it’s half a page of the portfolio." />
+
+  <Fragment slot="remember">
+
+  Date, names, numbers. You can’t find those again later.
+
+  </Fragment>
+</Step>
+
+<Step id="photos-that-help" title="Photos that help">
+
+  Photograph every prototype before you take it apart, also the ones that failed. They’re the start of your story.
+
+  <Swap slot="toy" legend="The same test" label="A bad and a good photo of the same prototype" views={[
+    { label: 'In a hurry', mood: 'bad', say: 'Dark, blurred, and half of the workshop is in it. In January nobody knows what this was.' },
+    { label: 'Ten seconds longer', mood: 'good', say: 'A plain background, light from the front, the whole part, and a label with the date. This can be printed.' },
+  ]}>
+    <div slot="0" class="photo" data-bad><Proto n={0} /></div>
+    <div slot="1" class="photo"><Proto n={0} /><p>Intake v0, 14 October</p></div>
+  </Swap>
+
+  <Fragment slot="remember">
+
+  Take one photo of the whole thing, one from close up, and one with hands in it.
+
+  </Fragment>
+</Step>

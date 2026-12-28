@@ -1,0 +1,13 @@
+---
+/** A messy story; find the sentence for each line of the note.  story: [text, line it belongs to (0…) or -1, what you hear when it is tapped at the wrong time] */
+import { strings } from '../i18n';
+interface Props { label: string; title: string; lines: [name: string, ask: string][]; story: [text: string, line: number, why: string][]; done: string }
+const { label, title, lines, story, done } = Astro.props, t = strings(Astro.currentLocale, 'cards');
+---
+<pull-facts class="toy" data-t={JSON.stringify({ ...t, done })} data-asks={JSON.stringify(lines.map((l) => l[1]))} role="group" aria-label={label}>
+  <div class="pull"><div class="pull__story">{story.map(([text, line, why]) => <button type="button" data-ref="bit" data-line={line} data-why={why}>{text}</button>)}</div>
+    <div class="pull__note"><p>{title}</p><dl>{lines.map(([name]) => <div><dt>{name}</dt><dd data-ref="slot"></dd></div>)}</dl></div></div>
+  <p class="toy__status" data-ref="status" aria-live="polite">{lines[0]![1]}</p>
+  <button class="btn btn--ghost btn--sm" type="button" data-ref="again">{t.again}</button>
+</pull-facts>
+<script>import '../toys/cards';</script>
