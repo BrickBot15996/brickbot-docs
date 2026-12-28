@@ -1,0 +1,14 @@
+---
+/** Making a silicone roller, seen cut in half. n: 0 the mould, 1 release spray, 2 mixing, 3 pouring, 4 waiting, 5 out of the mould. */
+import { box, url } from '../lib/shots';
+interface Props { n: number }
+const { n } = Astro.props, [, , w, h] = box('roller-side');
+---
+<svg viewBox="-108 -60 216 120" aria-hidden="true">
+  {n === 2 ? <g>{[-36, 36].map((x, i) => <g transform={`translate(${x} -18)`}><path d="M-13 -22H13L10 14H-10Z" fill="none" stroke="#8e8b81" stroke-width="2" /><path d="M-12 -8H12L10 13H-10Z" fill={i ? '#d8b9ff' : '#8b3fd0'} /><text class="lbl big" y="-28">{i ? 'B' : 'A'}</text></g>)}<path d="M-20 14H20L15 52H-15Z" fill="none" stroke="#c9c5b8" stroke-width="2" /><path d="M-18.500 26H18.500L15 51H-15Z" fill="#a566dd" /><path d="M10 -4L-4 44" stroke="#d9b27c" stroke-width="4" stroke-linecap="round" /><path d="M-12 38a12 5 0 1 0 22 -4" class="hot" stroke-width="1.500" /></g>
+    : n === 5 ? <g><image href={url('roller-side')} x={-w * 0.75} y={-h * 0.75} width={w * 1.5} height={h * 1.5} /></g>
+      : <g><path d="M-60 -34H60V46H-60Z" fill="#55524a" /><path d="M-60 6H60" stroke="#26251f" stroke-width="1.500" /><path d="M-44 -20H-14V34H-44ZM14 -20H44V34H14Z" fill={n > 2 ? '#8b3fd0' : '#0c0c0b'} /><rect x="-14" y="-40" width="28" height="86" fill="#c9c5b8" /><rect x="-5" y="-44" width="10" height="94" fill="#0c0c0b" />
+        {n === 1 && <g><path d="M78 -30l-16 6M78 -24H60M78 -18l-16 -4" stroke="#a9d4ee" stroke-width="2" /><rect x="80" y="-34" width="16" height="36" rx="3" fill="#a9d4ee" /></g>}
+        {n === 3 && <g><path d="M-74 -56L-44 -46L-32 -34V-18" fill="none" stroke="#8b3fd0" stroke-width="4" /></g>}<path d="M-32 -34V-20M32 -34V-20" stroke={n === 3 ? '#8b3fd0' : '#0c0c0b'} stroke-width="4" />
+        {n === 4 && <g transform="translate(84 4)"><circle r="16" fill="none" stroke="var(--yellow)" stroke-width="2.500" /><path d="M0 -10V0L7 5" class="hot" stroke-width="2.500" /></g>}</g>}
+</svg>
