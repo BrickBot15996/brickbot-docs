@@ -1,0 +1,36 @@
+---
+title: Motion profiles
+description: Speed up, cruise, slow down.
+---
+<Intro>
+
+A train doesn’t jump to the next station. It speeds up, cruises, and slows down in time. Your slide can do the same.
+
+</Intro>
+
+<Step id="a-plan-for-the-movement" title="A plan for the movement">
+
+  Normally the target jumps, and the controller has to deal with it. A **motion profile** moves the target smoothly, and the controller only has to follow.
+
+  <Play slot="toy" name="jump-glide" />
+
+  <Fragment slot="remember">
+
+  Two numbers make the plan: the top speed, and how quickly you get there.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="When is it worth it?">
+
+  When something can fall out, tip over or shake itself loose: a long arm, a high slide, a heavy load. For a short and light movement, the controller alone is enough.
+
+  </Fold>
+  <Fold q="What does it look like in the code?">
+
+  Once, when the target changes: `profile.setMotion(position, target, 0)`
+
+  In every loop: `profile.update()`, and then give `profile.getPosition()` to the controller as the target.
+
+  </Fold>
+  </Fragment>
+</Step>
