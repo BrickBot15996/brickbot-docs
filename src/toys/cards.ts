@@ -86,7 +86,7 @@ class RunCode extends Toy {
   now: Record<string, string> = {}; steps: RunStep[] = []; i = 0; t0 = 0; angles: number[] = [];
   setup() { this.now = JSON.parse(this.dataset.start!); const runs = JSON.parse(this.dataset.runs!) as RunStep[][]; this.$$('run').forEach((b, k) => b.addEventListener('click', () => { this.steps = runs[k]!; this.i = 0; this.step(); this.wake(); })); this.show(); }
   step() { const [lines, say, set] = this.steps[this.i]!; this.t0 = 0; Object.assign(this.now, set); this.lines(...lines); this.status(say); this.show(); }
-  show() { this.$$('thing').forEach((el, k) => { const v = this.now[el.dataset.id!]!; this.$$('value')[k]!.textContent = v; el.toggleAttribute('data-on', !['0', '0.0', 'no', 'closed', 'OFF', '–'].includes(v)); }); }
+  show() { this.$$('thing').forEach((el, k) => { const v = this.now[el.dataset.id!]!; this.$$('value')[k]!.textContent = v; el.toggleAttribute('data-on', !['0', '0.0', 'no', 'closed', 'OFF', '–', 'false', 'clear'].includes(v)); }); }
   tick(dt: number) {
     let turning = false; if (!still.matches) this.$$('thing').forEach((el, k) => { const v = Number(this.now[el.dataset.id!]); if (el.dataset.spin && v) { turning = true; this.angles[k] = (this.angles[k] ?? 0) + v * dt * 300; el.querySelector('img')!.style.rotate = `${this.angles[k]}deg`; } });
     if (this.i < this.steps.length - 1 && (this.t0 += dt) > 1.8) { this.i++; this.step(); } return turning || this.i < this.steps.length - 1;

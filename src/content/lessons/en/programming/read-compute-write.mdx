@@ -1,0 +1,53 @@
+---
+title: Read, compute, write
+description: The three steps of every mechanism, in every loop.
+---
+<Intro>
+
+Every mechanism gets its own class, called a **subsystem**. They all work in the same three steps, so you can find your way around in any of them.
+
+</Intro>
+
+<Step id="three-steps" title="Three steps">
+
+  **Read** the sensors, **compute** what to do, **write** it to the motors. This is the part of the intake that carries balls to the top.
+
+  <Run slot="toy" label="One loop of the intake, line by line" ask="Run one loop without a ball, and then one with a ball at the top." code={`public void read() {
+    ballOnTop = sensor4.isActive();
+}
+
+public void compute() {
+    transferPower = ballOnTop ? 0.0 : 1.0;
+}
+
+public void write() {
+    transfer.setPower(transferPower);
+}`} things={[['s', 'sensor4', 'beam'], ['b', 'ballOnTop', ''], ['p', 'transferPower', ''], ['m', 'transfer', 'gecko-face', 'spin']]} start={{ s: 'clear', b: 'false', p: '0.0', m: '0.0' }} runs={[
+    { label: 'No ball', steps: [[[1, 2], 'Read: nothing is in the way of sensor4.', { s: 'clear', b: 'false' }], [[5, 6], 'Compute: no ball on top, so the transfer should run. The motor doesn’t know yet!', { p: '1.0' }], [[9, 10], 'Write: now the motor gets its power.', { m: '1.0' }]] },
+    { label: 'A ball arrives', steps: [[[], 'A ball reaches the top. The code hasn’t looked yet, so the motor still runs.', { s: 'ball' }], [[1, 2], 'Read: sensor4 sees the ball.', { b: 'true' }], [[5, 6], 'Compute: a ball on top means zero power.', { p: '0.0' }], [[9, 10], 'Write: the motor stops. All of that took one loop.', { m: '0.0' }]] },
+  ]} />
+
+  <Fragment slot="remember">
+
+  Sensors only in `read()`, motors only in `write()`. When something is wrong, you know which of the three to look at.
+
+  </Fragment>
+</Step>
+
+<Step id="robothardware" title="RobotHardware">
+
+  One object holds the whole robot: `RobotHardware`. From there you get to each subsystem, and each subsystem owns its motors and sensors.
+
+  <Spots slot="toy" label="The robot with its subsystems" pic="bot-side" ask="Tap a mechanism to see its subsystem and what belongs to it." spots={[
+    [13, 87, 'robot.drive', 'Owns frontLeft, frontRight, rearLeft and rearRight.'],
+    [89, 68, 'robot.intake', 'Owns the motors intake and transfer, the servo dropdown, and sensor1 to sensor4.'],
+    [32, 42, 'robot.turret', 'Owns two servos: turretLeft and turretRight.'],
+    [47, 35, 'robot.shooter', 'Owns shooter1 and shooter2, the hood servo and the stopper servo.'],
+  ]} />
+
+  <Fragment slot="remember">
+
+  A motor belongs to exactly one subsystem. If two of them could move it, they would fight over it.
+
+  </Fragment>
+</Step>

@@ -104,14 +104,14 @@ Explains why sensors, thinking and motors stay apart.
 [watch] One loop of the intake :: A ball arrives, read sees it, compute decides, write stops the motor, with the code next to it.
 ## RobotHardware
 Shows the one object that holds the whole robot.
-[explore] Who owns what :: The robot as a tree of subsystems and devices. Tap one to jump to its code.
+[explore] Who owns what :: The robot as a tree of subsystems and devices. Tap one to jump to its code. {needs: the CAD of this season’s robot => replaces last season’s robot in the picture, so its flower ramp and four sensors can be tapped too}
 -- states | Think in states | The mechanism is always in exactly one state.
 ## Ask for a state, not for a power
 Explains why buttons change states and never touch motors.
-[play] The intake machine :: States as circles, buttons as arrows. Press the buttons and follow the dot.
+[play] The intake machine :: States as circles, buttons as arrows. Press the buttons and follow the dot. {needs: the final button layout from the driver => shows the real buttons on the arrows}
 ## Four balls and stop
 Builds the real rule: four balls stop the intake and lift the front.
-[code] The full intake :: Feed balls to the real intake code. Break the rule by deleting a line and see what happens.
+[code] The full intake :: Feed balls to the real intake code. Break the rule by deleting a line and see what happens. {needs: a side view of the new intake from CAD => replaces the drawn ball lane with the real one}
 -- mecanum-code | Drive a mecanum robot | From two sticks to four motors.
 ## Mix the sticks
 Explains how forward, sideways and turn become four powers.

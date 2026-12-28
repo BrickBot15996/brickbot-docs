@@ -2,7 +2,7 @@ import { Toy, dragTurn, still } from '../lib/toy';
 import { box, put, type ShotName } from '../lib/shots';
 
 const at = (el: Element, x: number, y: number, a = 0) => el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a.toFixed(2)})`);
-const fit = (n: ShotName, size: number) => put(n, 0, 0, size / Math.max(box(n)[2], box(n)[3]));
+export const fit = (n: ShotName, size: number) => put(n, 0, 0, size / Math.max(box(n)[2], box(n)[3]));
 
 class BrakeCoast extends Toy {
   x = -76; v = 0; t0 = -1; cut = 0;
@@ -47,10 +47,12 @@ class ServoFight extends Toy {
 }
 customElements.define('servo-fight', ServoFight);
 
+/** The four places a ball can sit, each with its break beam. Balls travel to the top, so the highest place fills first. */
+export const lane = () => `<path d="M-100 34L60 -34" stroke="#55524a" stroke-width="3" transform="translate(0 22)"/>${[0, 1, 2, 3].map((i) => `<g transform="translate(${-72 + i * 40} ${26 - i * 17})"><g data-ref="ball">${fit('ball-purple', 32)}</g><path data-ref="beam" d="M0 -25V24" stroke-width="2"/><circle data-ref="lamp" cy="-29" r="4.500"/><text class="lbl" y="-37">sensor${i + 1}</text></g>`).join('')}`;
+export const fill = (toy: Toy, n: number) => [0, 1, 2, 3].forEach((i) => { const on = i >= 4 - n; toy.$$('ball')[i]!.style.display = on ? '' : 'none'; toy.$$('beam')[i]!.style.stroke = on ? 'none' : '#ff5a3c'; toy.$$('lamp')[i]!.style.fill = on ? '#ffec17' : '#3a3933'; });
 class BallCount extends Toy {
   n = 0; drop = 1;
-  setup() { this.$('scene').innerHTML = `<path d="M-100 34L60 -34" stroke="#55524a" stroke-width="3" transform="translate(0 22)"/>${[0, 1, 2, 3].map((i) => `<g transform="translate(${-72 + i * 40} ${26 - i * 17})"><g data-ref="ball">${fit('ball-purple', 32)}</g><path data-ref="beam" d="M0 -25V24" stroke-width="2"/><circle data-ref="lamp" cy="-29" r="4.500"/><text class="lbl" y="-37">sensor${i + 1}</text></g>`).join('')}`; this.$('add').addEventListener('click', () => { this.n = Math.min(4, this.n + 1); this.draw(); }); this.$('take').addEventListener('click', () => { this.n = Math.max(0, this.n - 1); this.draw(); }); this.draw(); }
-  // balls travel to the top, so the highest sensor fills first
-  draw() { [0, 1, 2, 3].forEach((i) => { const on = i >= 4 - this.n; this.$$('ball')[i]!.style.display = on ? '' : 'none'; const b = this.$$('beam')[i]!; b.style.stroke = on ? 'none' : '#ff5a3c'; this.$$('lamp')[i]!.style.fill = on ? '#ffec17' : '#3a3933'; }); this.text('count', String(this.n)); this.text('intake', this.n === 4 ? '0.0' : '1.0'); this.text('transfer', this.n ? '0.0' : '1.0'); this.lines(...(this.n === 4 ? [1, 2, 3, 6, 7] : this.n ? [1, 2, 3, 9, 10] : [1, 2, 3])); this.status(this.t[`n${this.n === 0 ? 0 : this.n === 4 ? 4 : this.n === 1 ? 1 : 2}`]!, this.n === 4 ? 'good' : 'plain'); }
+  setup() { this.$('scene').innerHTML = lane(); this.$('add').addEventListener('click', () => { this.n = Math.min(4, this.n + 1); this.draw(); }); this.$('take').addEventListener('click', () => { this.n = Math.max(0, this.n - 1); this.draw(); }); this.draw(); }
+  draw() { fill(this, this.n); this.text('count', String(this.n)); this.text('intake', this.n === 4 ? '0.0' : '1.0'); this.text('transfer', this.n ? '0.0' : '1.0'); this.lines(...(this.n === 4 ? [1, 2, 3, 6, 7] : this.n ? [1, 2, 3, 9, 10] : [1, 2, 3])); this.status(this.t[`n${this.n === 0 ? 0 : this.n === 4 ? 4 : this.n === 1 ? 1 : 2}`]!, this.n === 4 ? 'good' : 'plain'); }
 }
 customElements.define('ball-count', BallCount);

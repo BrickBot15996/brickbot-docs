@@ -22,12 +22,13 @@ class MecanumDrive extends Toy {
   place() { this.$('tiles').setAttribute('patternTransform', `translate(${(-this.x).toFixed(2)} ${this.y.toFixed(2)})`); at(this.$('bot'), 0, 0, (this.h * 180) / Math.PI); }
   draw() {
     const p = this.powers(), [sx, sy] = sum(p), arrow = (x: number, y: number, k: number) => { const l = Math.hypot(x, y); if (l < 0.06) return ''; const a = Math.atan2(-y, x), tx = x * k, ty = -y * k, q = (t: number) => `${(tx - 34 * Math.cos(a + t)).toFixed(1)} ${(ty - 34 * Math.sin(a + t)).toFixed(1)}`; return `M0 0L${tx.toFixed(1)} ${ty.toFixed(1)}M${q(0.6)}L${tx.toFixed(1)} ${ty.toFixed(1)}L${q(-0.6)}`; };
-    this.$$('push').forEach((el, i) => el.setAttribute('d', arrow(p[i]! * PUSH[i]![0], p[i]! * PUSH[i]![1], 170))); this.$('total').setAttribute('d', arrow(sx, sy, 62)); this.place(); ['fl', 'fr', 'bl', 'br'].forEach((k, i) => { if (this.querySelector(`[data-ref="${k}"]`)) this.text(k, this.num(p[i]!, 2)); });
-    const code = this.querySelector('.java'); if (code) this.lines(...(this.f || this.r || this.w ? [5, 6, 7, 8] : [1, 2, 3]));
+    this.$$('push').forEach((el, i) => el.setAttribute('d', arrow(p[i]! * PUSH[i]![0], p[i]! * PUSH[i]![1], 170))); this.$('total').setAttribute('d', arrow(sx, sy, 62)); this.place(); ['fl', 'fr', 'bl', 'br'].forEach((k, i) => { if (this.querySelector(`[data-ref="${k}"]`)) this.text(k, this.num(p[i]! + 0, 2)); }); if (this.querySelector('[data-ref="forward"]')) { this.text('forward', this.num(this.f + 0, 2)); this.text('sideways', this.num(this.r + 0, 2)); this.text('turning_', this.num(this.w + 0, 2)); }
+    const code = this.querySelector('.java'); if (code) this.lines(...(this.f || this.r || this.w ? [1, 2, 3, 4] : []), ...(Math.abs(this.f) + Math.abs(this.r) + Math.abs(this.w) > 1 ? [6, 7, 8] : []));
     const big = Math.max(Math.abs(this.f), Math.abs(this.r), Math.abs(this.w)); this.status(this.t[big < 0.1 ? 'rest' : this.field ? 'field' : Math.abs(this.w) === big ? 'turning' : Math.abs(this.r) > 0.4 && Math.abs(this.f) > 0.4 ? 'diagonal' : Math.abs(this.r) === big ? 'side' : 'ahead']!);
   }
 }
 customElements.define('mecanum-drive', MecanumDrive);
+customElements.define('mecanum-code', class extends MecanumDrive {});
 
 class MoveWeight extends Toy {
   static lazy = true;
