@@ -110,5 +110,9 @@ export const PLAYS = plays({
   'drift-reset': { file: 'auto', view: '-92 -80 184 160', controls: [['out', ['cycles', 'error']], ['go', ['cycle', 'corner=x', 'anywhere=x']]] },
   'three-turns': { file: 'auto', view: '-108 -52 216 104', controls: [['go', ['go']]] },
   'build-auto': { file: 'auto', view: '-92 -80 184 172', controls: [['tick', ['shoot', 'fetch', 'park'], ['shoot', 'fetch']], ['slide', 'start', 0, 100, 100, 5, true], ['go', ['go']], ['out', ['time', 'balls']]] },
+  'keep-looking': { file: 'smart', view: '-108 -66 216 132', two: true, controls: [['slide', 'heading', 0, 360, 0, 5, true], ['out', ['target', 'robot', 'turret']]] },
+  'save-wires': { file: 'smart', view: '-70 -72 140 144', two: true, controls: [['slide', 'heading', 0, 360, 270, 5, true], ['go', ['spin']], ['out', ['want', 'turret']]] },
+  'test-shots': { file: 'smart', view: '-112 -60 224 122', controls: [['go', ['bad', 'reset=x']]] },
+  'three-suspects': { file: 'smart', view: '-108 -40 216 80', controls: [['go', ['q0=x', 'q1=x', 'q2=x', 'q3=x']], ['go', ['code=x', 'wiring=x', 'mech=x', 'again=x']]] },
 });
 export type PlayName = keyof typeof PLAYS;

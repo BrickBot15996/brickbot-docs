@@ -1,0 +1,47 @@
+---
+title: Aim while driving
+description: The turret looks at the target from anywhere.
+---
+<Intro>
+
+The driver drives, and the turret aims. Nobody has to stop for a shot, because the robot knows where it is and where the target is.
+
+</Intro>
+
+<Step id="from-position-to-angle" title="From position to angle">
+
+  Two angles are enough. One goes from the robot to the target. The other is where the robot looks. Subtract them, and you know how far the turret has to turn.
+
+  <Play slot="toy" name="keep-looking" />
+
+  <Fragment slot="remember">
+
+  Turret = angle to the target − heading of the robot.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="How does the code get the angle to the target?">
+
+  With `Math.atan2(targetY - y, targetX - x)`. It gives the angle in radians, for every direction. Our turret isn’t exactly in the middle of the robot, so x and y have to be the place of the turret, not of the robot.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="the-long-way-round" title="The long way round">
+
+  Wires run up into the turret, so it can’t turn around and around. Ours may turn 135° to each side, counted from the back of the robot. That leaves a blind spot over the intake.
+
+  <Play slot="toy" name="save-wires"><Java code={`double angle = wrap(goal - heading - 180);
+
+if (Math.abs(angle) <= 135)
+    turret.setAngle(angle);
+else
+    turret.setAngle(angle > 0 ? 135 : -135);`} /></Play>
+
+  <Fragment slot="remember">
+
+  `wrap` keeps every angle between −180° and 180°. Without it, 350° and −10° look like two different directions.
+
+  </Fragment>
+</Step>
