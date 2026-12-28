@@ -1,0 +1,49 @@
+---
+title: Drive a mecanum robot
+description: From two sticks to four motors.
+---
+<Intro>
+
+The driver has two sticks, and the robot has four motors. In between are four short lines of code.
+
+</Intro>
+
+<Step id="mix-the-sticks" title="Mix the sticks">
+
+  Each motor gets the sum of three wishes: forward, sideways and turn. Only the plus and minus signs are different.
+
+  <Play slot="toy" name="mecanum-code"><Java code={`frontLeft  = forward + right + turn;
+frontRight = forward - right - turn;
+rearLeft   = forward - right + turn;
+rearRight  = forward + right - turn;
+
+most = Math.max(1, Math.abs(forward)
+    + Math.abs(right) + Math.abs(turn));
+frontLeft /= most; // and the others`} /></Play>
+
+  <Fragment slot="remember">
+
+  No motor can do more than 1. Dividing by `most` keeps all four in the right proportion, so the robot drives where you want.
+
+  </Fragment>
+</Step>
+
+<Step id="robot-centric-or-field-centric" title="Robot-centric or field-centric">
+
+  **Robot-centric** means “forward” is where the robot looks. **Field-centric** means “forward” is always away from the driver. We drive field-centric.
+
+  <Play slot="toy" name="two-drivers" />
+
+  <Fragment slot="remember">
+
+  Field-centric only works if the robot knows where it’s looking. So give the driver a button to reset that.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="What does the code do for that?">
+
+  It turns the stick back by the angle of the robot before the four lines above. If the robot is turned by 90° to the left, “away from the driver” becomes “to the robot’s right”. That takes two lines with a sine and a cosine.
+
+  </Fold>
+  </Fragment>
+</Step>
