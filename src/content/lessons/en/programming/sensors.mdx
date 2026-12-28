@@ -1,0 +1,52 @@
+---
+title: Sensors
+description: Break beams, encoders and what counts as true.
+---
+<Intro>
+
+Without sensors, the robot does everything blindly. With four cheap ones, it knows how many balls it’s holding.
+
+</Intro>
+
+<Step id="break-beams" title="Break beams">
+
+  A **break beam** sends invisible light across a gap. If a ball is in the way, the light doesn’t arrive. Our robot has one for each place a ball can sit.
+
+  <Play slot="toy" name="ball-count"><Java code={`int balls = 0;
+for (BrickDigitalChannel sensor : sensors)
+    if (sensor.isActive()) balls++;
+
+// four balls: stop collecting
+if (balls == 4)
+    intake.setPower(0.0);
+
+if (sensor4.isActive())
+    transfer.setPower(0.0);`} /></Play>
+
+  <Fragment slot="remember">
+
+  Give each sensor one clear question: is there a ball in this place?
+
+  </Fragment>
+</Step>
+
+<Step id="which-way-is-true" title="Which way is true?">
+
+  Some sensors say “high” when they see something, others say “low”. Ours are high when the beam is interrupted. If the code expects the opposite, it’s always wrong.
+
+  <Wrong slot="toy" label="An intake that thinks it is full" ask="The robot is empty, but all four sensors say there’s a ball. Which line is wrong?" files={[
+    ['Driver Station', [['sensor1: active     (nothing there)', 'That’s what you see. Look for the reason in the code.'], ['balls: 4', 'It counts correctly. But what does it count?']]],
+    ['Intake.java', [
+      ['// true = the sensor is LOW when it sees something', 'Read this one carefully. Is that how our sensors work?'],
+      ['private final boolean LOW_WHEN_BALL = true;', 'Our sensors are high when there’s a ball. With false, empty means empty again.', 'private final boolean LOW_WHEN_BALL = false;'],
+      ['sensor1 = new BrickDigitalChannel("sensor1", LOW_WHEN_BALL);', 'The name is right. Look at what the second word stands for.'],
+      ['if (sensor1.isActive()) balls++;', 'This line is right, as long as isActive() tells the truth.'],
+    ]],
+  ]} />
+
+  <Fragment slot="remember">
+
+  Test every sensor by hand first: cover it, look at the Driver Station, uncover it.
+
+  </Fragment>
+</Step>
