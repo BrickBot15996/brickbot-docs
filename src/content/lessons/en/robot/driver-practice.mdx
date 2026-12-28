@@ -1,0 +1,55 @@
+---
+title: Driver practice
+description: The cheapest upgrade there is.
+---
+<Intro>
+
+It needs no parts, no CAD and no money. It’s also the first thing teams skip when they’re late.
+
+</Intro>
+
+<Step id="hours-not-talent" title="Hours, not talent">
+
+  Two teams have the same robot. One practises. The other one builds something faster first, for 20 hours.
+
+  <Play slot="toy" name="practice-curve" />
+
+  <Fragment slot="remember">
+
+  Write down the cycle time at every practice. When it stops falling, it’s time to improve the robot.
+
+  </Fragment>
+</Step>
+
+<Step id="drills" title="Drills">
+
+  Ten minutes of a drill teach more than an hour of driving around. Here are four.
+
+  <Play slot="toy" name="field-drill" />
+
+  <Fragment slot="remember">
+
+  Practise as a team: driver, operator and coach, with the words you’ll use in the match.
+
+  </Fragment>
+</Step>
+
+<Step id="practise-the-bad-day" title="Practise the bad day">
+
+  Something will break in a match. Decide now what you’ll do, because then you won’t have time to discuss it.
+
+  <Sort slot="toy" label="Things that go wrong in a match, and what to do" ask="What do you do?" bins={['Keep going', 'Change the plan', 'Stop']} cards={[
+    ['The intake is dead, but you still hold three balls', 1, 'Score those three. Then get in the way of the other alliance’s easy route, within the rules, or help your partner.', 's-roller'],
+    ['Another robot keeps pushing you', 1, 'Don’t push back. Take the longer way around. It’s usually faster than a pushing match.', 'bot-top'],
+    ['You smell something burning', 2, 'Stop at once and tell the referee. A match isn’t worth a fire.', 's-motor'],
+    ['The robot starts five seconds late', 0, 'Drive as you practised. Hurrying now costs more than the five seconds.', 's-switch'],
+    ['The shooter misses to the left, every time', 0, 'Aim a little to the right and tell the programmers after the match.', 'turret-hood'],
+    ['Field-centric driving is suddenly turned around', 1, 'Press the button that resets the heading. Every driver has to know which one it is.', 's-pinpoint'],
+  ]} />
+
+  <Fragment slot="remember">
+
+  In practice, let somebody switch off a mechanism without warning.
+
+  </Fragment>
+</Step>
