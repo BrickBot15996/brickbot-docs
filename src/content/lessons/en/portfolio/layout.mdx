@@ -1,0 +1,49 @@
+---
+title: One page, one idea
+description: Help the eye find its way.
+---
+<Intro>
+
+A judge turns the page and looks. In the first second the eye decides where to go. You can help it.
+
+</Intro>
+
+<Step id="where-the-eye-goes" title="Where the eye goes">
+
+  The biggest thing gets read first. Then what stands alone, and at the end the small text. Two pages with the same facts, ten seconds each.
+
+  <Glance slot="toy" label="The same facts on two pages, each shown for ten seconds" seconds={10} start="Two pages. After each one, say what the main idea was." done="The words were almost the same. Only the size and the space changed." asks={[
+    { ask: 'What was the main idea?', choices: [['The slides are quicker now', 'That was it, but it was as small as everything else. Most people miss it.', true], ['The team works well together', 'That was in there too. The main idea was that the slides are quicker now, but nothing on the page told you so.'], ['The slides have belts', 'That was in there too. The main idea was that the slides are quicker now, but nothing on the page told you so.']] },
+    { ask: 'And here?', choices: [['The slides take half the time', 'Yes! One big number, and space around it.', true], ['The team works well together', 'Look again. The biggest thing on the page is the time.'], ['The slides have belts', 'Look again. The biggest thing on the page is the time.']] },
+  ]}>
+    <Sheet slot="0" foot="6" blocks={[{ h: 'Slides', p: 'Our robot has slides. They have three stages and run on bearings.', half: true }, { pic: 'mecanum', half: true }, { h: 'Belts', p: 'The slides are driven by belts, which are quiet and light.', half: true }, { h: 'Speed', p: 'With the new motor they need 0.6 s instead of 1.2 s.', half: true }, { pic: 'pulley-face', half: true }, { h: 'Team', p: 'Three members worked on them and helped each other.', half: true }, { h: 'Motor', p: 'We changed the motor in November.', half: true }, { h: 'Weight', p: 'The slides weigh 1.4 kg with everything on them.', half: true }, { pic: 'motor-side', half: true }, { h: 'Tests', p: 'We tested them 50 times.', half: true }]} />
+    <Sheet slot="1" title="Slides in half the time" foot="6" blocks={[{ big: '1.2 s → 0.6 s', cap: 'all the way up, average of 50 tests', mark: true }, { pic: 'motor-side' }, { h: 'What we changed', p: 'A faster motor, and belts instead of string.', half: true }, { h: 'What we kept', p: 'Three stages on bearings.', half: true }]} />
+  </Glance>
+
+  <Fragment slot="remember">
+
+  Close one eye and hold the page far away. What you can still read is your message.
+
+  </Fragment>
+</Step>
+
+<Step id="pictures-that-explain" title="Pictures that explain">
+
+  A screenshot from the CAD is quick, but it’s full of lines nobody needs. Three small steps make a picture that explains.
+
+  <Swap slot="toy" walk label="A picture on its way from the CAD to the page" views={[
+    { label: '1. The screenshot', say: 'Menus, planes, points. The part itself is small and hard to find.' },
+    { label: '2. The render', say: 'Only the part, on a plain background. Hide everything you don’t want to talk about.' },
+    { label: '3. Crop and label', say: 'Bigger, and with three short labels. More than five, and nobody reads them.' },
+  ]}>
+    <Render slot="0" n={0} />
+    <Render slot="1" n={1} />
+    <Render slot="2" n={2} labels={['gear for the hood', 'flywheel', 'big gear to turn']} />
+  </Swap>
+
+  <Fragment slot="remember">
+
+  Dark parts need a light page. Print one test page before you decide.
+
+  </Fragment>
+</Step>

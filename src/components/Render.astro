@@ -1,0 +1,11 @@
+---
+/** One picture on its way to the page. n: 0 a screenshot from the CAD, 1 the clean render, 2 cropped with labels.  labels: three short texts */
+import { put } from '../lib/shots';
+interface Props { n: number; labels?: [string, string, string] }
+const { n, labels = ['', '', ''] } = Astro.props, k = n === 2 ? 0.46 : 0.3;
+---
+<svg viewBox="-108 -76 216 152" aria-hidden="true"><rect x="-108" y="-76" width="216" height="152" rx="4" fill={n ? '#f7f5ee' : '#3a3a3a'} />
+  {n === 0 && <g><path d="M-108 -62H108M-70 -62V76" stroke="#1c1b18" stroke-width="1" /><path d="M-102 -69H-60M-50 -69H-30M-20 -69H4" stroke="#8e8b81" stroke-width="3" />{Array.from({ length: 13 }, (_, i) => <path d={`M-102 ${-54 + i * 10}h${14 + ((i * 7) % 15)}`} stroke="#8e8b81" stroke-width="2.500" />)}<path d="M-70 40L108 0M-70 70L108 30M-30 76L40 -62M30 76L100 -62" stroke="#8ab8ff" stroke-width=".7" opacity=".7" /></g>}
+  <g set:html={put('turret-corner', n ? 0 : 20, n === 2 ? 4 : 6, k)} />
+  {n === 0 && <g fill="none" stroke="#8ab8ff" stroke-width="1"><circle cx="8" cy="-8" r="5" /><circle cx="36" cy="14" r="5" /><path d="M0 26L52 -10" /></g>}
+  {n === 2 && ([[-41, -18, -64, -52, -103, -58, 'start'], [50, 11, 82, -20, 103, -26, 'end'], [-17, 58, -42, 66, -103, 70, 'start']] as const).map(([x, y, tx, ty, lx, ly, a], i) => <g><path d={`M${x} ${y}L${tx} ${ty}`} stroke="#1c1b18" stroke-width="1" /><circle cx={x} cy={y} r="3" fill="#ffec17" stroke="#1c1b18" /><text x={lx} y={ly} text-anchor={a} style="font:700 9px var(--f);fill:#1c1b18">{labels[i]}</text></g>)}</svg>
