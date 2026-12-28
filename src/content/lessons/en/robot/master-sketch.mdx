@@ -1,0 +1,67 @@
+---
+title: The master sketch
+description: One sketch that every part of the robot obeys.
+---
+<Intro>
+
+Before we draw a single part, we draw the whole robot as lines. If it doesn’t work as lines, it won’t work in aluminium.
+
+</Intro>
+
+<Step id="start-with-the-box" title="Start with the box">
+
+  The first five lines are always the same. Each one is a decision.
+
+  <Swap slot="toy" walk label="The first lines of a master sketch, one by one" views={[
+    { label: 'The size limit', say: 'A square of 457 mm, or 18 inches. At the start of the match, everything has to be inside.' },
+    { label: 'The floor', say: 'One line at the bottom. All heights are measured from here.' },
+    { label: 'The wheels', say: 'Two circles that stand on the floor. Now you see how much space is really left.' },
+    { label: 'The wheelbase', say: 'The distance between the wheels. Long is stable, short leaves room for the intake.' },
+    { label: 'The path of the ball', say: 'From the floor to where it leaves the robot. Everything else has to stay out of its way.', mood: 'good' },
+  ]}><Layout slot="0" which="sketch" n={0} /><Layout slot="1" which="sketch" n={1} /><Layout slot="2" which="sketch" n={2} /><Layout slot="3" which="sketch" n={3} /><Layout slot="4" which="sketch" n={4} /></Swap>
+
+  <Fragment slot="remember">
+
+  Draw a side view and a top view. Most mistakes only show up in one of them.
+
+  </Fragment>
+</Step>
+
+<Step id="place-what-moves" title="Place what moves">
+
+  Now the mechanisms, as simple boxes. Draw them where they take the most space: the slide pulled out, the arm halfway through its swing.
+
+  <Play slot="toy" name="fit-layout" />
+
+  <Fragment slot="remember">
+
+  Start with what has only one possible place. The rest goes around it.
+
+  </Fragment>
+</Step>
+
+<Step id="leave-room-for-the-boring-things" title="Leave room for the boring things">
+
+  Nobody dreams about batteries. That’s why they end up somewhere silly, behind four screws. Find a good place for this one.
+
+  <Play slot="toy" name="no-battery" />
+
+  <Fragment slot="remember">
+
+  Also leave room for a hand with a screwdriver. You will need it five minutes before a match.
+
+  </Fragment>
+</Step>
+
+<Step id="change-it-once" title="Change it once">
+
+  All the parts take their sizes from the master sketch. So when one number changes there, every part follows.
+
+  <Play slot="toy" name="ten-wider" />
+
+  <Fragment slot="remember">
+
+  If you type the same number in two places, one of them will be wrong one day.
+
+  </Fragment>
+</Step>

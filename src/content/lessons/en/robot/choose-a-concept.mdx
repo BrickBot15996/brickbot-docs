@@ -1,0 +1,56 @@
+---
+title: Choose a concept
+description: Many ideas in, one simple robot out.
+---
+<Intro>
+
+You know what the robot should do. Now it’s time for wild ideas, and then for being strict with them.
+
+</Intro>
+
+<Step id="get-every-idea-out" title="Get every idea out">
+
+  First everybody writes alone, one idea on each note. That way the loudest person doesn’t decide, and the shy ones are heard too.
+
+  <Swap slot="toy" walk label="How forty notes become three ideas" views={[
+    { label: 'Ten minutes, in silence', say: 'Everybody writes. Nobody comments, and there are no bad ideas yet.' },
+    { label: 'Group them', say: 'Notes that belong together hang together. Now you see which questions you really have.' },
+    { label: 'Ask the hard questions', say: 'Does it follow the rules? Can we build it in time? Does it bring points? Most notes drop out here.' },
+    { label: 'Three are left', say: 'Three ideas you’d be happy to build. Take these to the next step.', mood: 'good' },
+  ]}><Ideas slot="0" n={0} /><Ideas slot="1" n={1} /><Ideas slot="2" n={2} /><Ideas slot="3" n={3} /></Swap>
+
+  <Fragment slot="remember">
+
+  Take a photo of the wall. In March, a judge may ask why you built what you built.
+
+  </Fragment>
+</Step>
+
+<Step id="compare-them-fairly" title="Compare them fairly">
+
+  Decide first what matters and how much. Then give every idea a mark for each. The table does the sum, and the arguments get shorter.
+
+  <Play slot="toy" name="weigh-up" />
+
+  <Fragment slot="remember">
+
+  Choose the weights before the marks. Otherwise you just bend them until your favourite wins.
+
+  </Fragment>
+</Step>
+
+<Step id="try-the-risky-part-first" title="Try the risky part first">
+
+  Which part are you least sure about? Build that one today, from wood, tape and cable ties. If it doesn’t work, you lost an afternoon and not a month.
+
+  <Swap slot="toy" label="A prototype and the finished part" views={[
+    { label: 'The first try', say: 'Ugly, and done in one afternoon. It already answers the question: does the roller grab the ball?' },
+    { label: 'What it became', say: 'The same roller at the same height. Everything else came later.', mood: 'good' },
+  ]}><Proto slot="0" n={0} /><Proto slot="1" n={1} /></Swap>
+
+  <Fragment slot="remember">
+
+  A prototype answers one question. When you have the answer, stop building it.
+
+  </Fragment>
+</Step>

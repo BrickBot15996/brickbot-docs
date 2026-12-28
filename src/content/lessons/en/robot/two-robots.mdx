@@ -1,0 +1,47 @@
+---
+title: Two games, two layouts
+description: The same method on a shooter and on a pick-and-place robot.
+---
+<Intro>
+
+Our last two robots look nothing alike. We planned both of them the same way: start with what the game piece needs, and add the robot around it.
+
+</Intro>
+
+<Step id="sketch-the-shooter" title="Sketch the shooter">
+
+  In DECODE, the ball had to get from the floor to the goal without ever stopping. So its path came first.
+
+  <Swap slot="toy" walk label="The layout of the DECODE robot, built around the ball" views={[
+    { label: 'The path', say: 'In at the front, up through the middle, out at the top. As few bends as possible.' },
+    { label: 'The intake', say: 'It has to be at the start of the path, as low and as wide as it can be.' },
+    { label: 'The shooter', say: 'It sits at the end of the path. In the middle of the robot, so the turret can turn.' },
+    { label: 'The wheels', say: 'Only now the drivetrain. Its wheels go where the path leaves room.' },
+    { label: 'The rest', say: 'Plates, hubs and battery fill what’s left, at the sides and at the bottom.', mood: 'good' },
+  ]}><Layout slot="0" which="shooter" n={0} /><Layout slot="1" which="shooter" n={1} /><Layout slot="2" which="shooter" n={2} /><Layout slot="3" which="shooter" n={3} /><Layout slot="4" which="shooter" n={4} /></Swap>
+
+  <Fragment slot="remember">
+
+  For a shooter, the path of the ball is the robot. Everything else is wrapped around it.
+
+  </Fragment>
+</Step>
+
+<Step id="sketch-the-pick-and-place-robot" title="Sketch the pick-and-place robot">
+
+  In Into the Deep, the robot had to reach far, then high. The slides are the longest parts, so they got their place first.
+
+  <Swap slot="toy" walk label="The layout of a pick-and-place robot, built around the slides" views={[
+    { label: 'The tall slides', say: 'As tall as the size limit allows. They stand at the back, because that’s where we score.' },
+    { label: 'The claw', say: 'It rides on the slides. It takes the sample inside the robot and places it high up.' },
+    { label: 'The long slides', say: 'They lie flat and reach out to the front, with the small intake at the tip.' },
+    { label: 'The handover', say: 'The intake folds back and gives the sample to the claw. Both have to reach the same point.' },
+    { label: 'The rest', say: 'Wheels and battery go under it all, low and in the middle.', mood: 'good' },
+  ]}><Layout slot="0" which="place" n={0} /><Layout slot="1" which="place" n={1} /><Layout slot="2" which="place" n={2} /><Layout slot="3" which="place" n={3} /><Layout slot="4" which="place" n={4} /></Swap>
+
+  <Fragment slot="remember">
+
+  Place the biggest and the least flexible thing first. For this robot, that was the slides.
+
+  </Fragment>
+</Step>

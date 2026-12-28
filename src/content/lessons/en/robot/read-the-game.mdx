@@ -1,0 +1,53 @@
+---
+title: Read the game
+description: Find out what is worth doing before you decide how.
+---
+<Intro>
+
+On the day the game is revealed, everyone wants to draw robots. Read the manual first. The best robot is the one that does the right things, not the most things.
+
+</Intro>
+
+<Step id="where-the-points-are" title="Where the points are">
+
+  Write down every way to score, with its points and the seconds it takes. Then divide. What you get is **points per second**, and it often surprises you.
+
+  Here’s an invented game. Tap the tasks from the best to the worst.
+
+  <Order slot="toy" label="Five tasks to put in order of points per second" done="The big 20-point task is the slowest way to earn points. Everybody still wants to build it." steps={[
+    ['Shoot 3 balls: 9 points in 6 seconds', ''],
+    ['Park at the end: 3 points in 3 seconds', 'Good, but not the best: 3 points in 3 seconds is 1 per second. Something gives 1.5.'],
+    ['Place one block low: 4 points in 5 seconds', 'That’s 0.8 per second. Something is better.'],
+    ['Place one block high: 6 points in 10 seconds', 'Six points sounds good, but it takes 10 seconds: 0.6 per second.'],
+    ['Climb: 20 points in 40 seconds', 'Twenty points! But in 40 seconds. That’s only 0.5 per second.'],
+  ]} />
+
+  <Fragment slot="remember">
+
+  Points per second tells you what to do most of the time. Things you can do once, like parking, you add on top.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="How do we know the seconds before we have a robot?">
+
+  Walk it. Mark the field on the floor, take a ball in your hand and play the robot. Then add a few seconds. Matches of last season’s good teams are also a fair guide.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="choose-what-not-to-do" title="Choose what not to do">
+
+  Every feature costs weeks, also the ones that don’t work in the end. What’s left over is your time to test and to drive.
+
+  <Fill slot="toy" label="Twelve weeks to spend on features" cap={12} unit="weeks" room={4} says={{ empty: 'Twelve weeks from the kickoff to the first competition. What do you build?', good: 'You have {left} weeks left to test and to practise. That wins more matches than another feature.', room: 'It all fits, but only {left} weeks are left for testing. Something will break in the first match.', over: '{over} weeks too many. What can you leave out?' }} blocks={[
+    { label: 'Drivetrain', size: 2, must: 'Without a drivetrain, nothing else matters.', on: true },
+    { label: 'Intake', size: 2 }, { label: 'Shooter', size: 3 }, { label: 'Turret', size: 3 }, { label: 'Climbing', size: 3 }, { label: 'Second way to score', size: 4 }, { label: 'Autonomous', size: 2 },
+  ]} />
+
+  <Fragment slot="remember">
+
+  “We won’t do this” is a decision too. Write it down, with the reason.
+
+  </Fragment>
+</Step>

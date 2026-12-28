@@ -46,5 +46,12 @@ export const PLAYS = plays({
   'add-spring': { file: 'arms', view: '-108 -104 216 168', two: true, controls: [['slide', 'a', 0, 85, 10], ['slide', 'k', 0, 120, 0, 5], ['out', ['motor']]] },
   'pivot-link': { file: 'arms', view: '-108 -72 216 134', two: true, controls: [['slide', 'down', 0, 100, 0], ['pick', 'how', ['pivot', 'link']]] },
   'uneven-floor': { file: 'arms', view: '-108 -58 216 120', two: true, controls: [['slide', 'x', 0, 100, 0], ['pick', 'how', ['stiff', 'soft']]] },
+  // Plan the robot
+  'weigh-up': { file: 'plan', view: '-108 -54 216 96', controls: [['slide', 'fast', 0, 5, 4], ['slide', 'simple', 0, 5, 2], ['slide', 'safe', 0, 5, 1]] },
+  'share-out': { file: 'plan', view: '-108 -50 216 104', controls: [['tick', ['drive', 'intake', 'transfer', 'shooter', 'turret', 'slides', 'arm', 'claw'], ['drive']]] },
+  'tip-over': { file: 'plan', view: '-108 -90 216 152', two: true, controls: [['tick', ['battery', 'shooter', 'slides'], ['battery', 'shooter', 'slides']], ['out', ['cgmm']], ['go', ['go']]] },
+  'fit-layout': { file: 'plan', view: '-108 -104 216 172', controls: [['go', ['again']]] },
+  'no-battery': { file: 'plan', view: '-108 -104 216 172', controls: [['go', ['again']]] },
+  'ten-wider': { file: 'plan', view: '-108 -92 216 166', controls: [['slide', 'w', 340, 480, 420, 10], ['out', ['shaft1', 'inside', 'rollers']]] },
 });
 export type PlayName = keyof typeof PLAYS;

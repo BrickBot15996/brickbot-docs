@@ -256,3 +256,4 @@ one-number .sk-plate { fill: #636363 !important; stroke: #fff !important; } one-
 .stick__base { fill: rgb(0 0 0 / 0.72); stroke: var(--line); stroke-width: 1; } .stick__top { fill: var(--yellow); }
 .corners { width: min(100%, 420px) !important; }
 .toy__status + .chips { margin-top: 14px; }
+.layout .hot { stroke-width: 6; fill: none; stroke-linecap: round; } .layout .old { stroke: var(--ink-3); stroke-width: 4; fill: none; } .layout .ground { stroke-width: 5; }

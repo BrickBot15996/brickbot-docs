@@ -1,0 +1,11 @@
+---
+/** The same intake row: 0 a quick one from birch, tape and cable ties, 1 the finished one from the CAD. */
+import { box, url } from '../lib/shots';
+interface Props { n: number }
+const { n } = Astro.props, [, , w, h] = box('intake-side'), [, , rw, rh] = box('roller-side');
+---
+<svg viewBox="-108 -56 216 112" aria-hidden="true">{n ? <image href={url('intake-side')} x={-w * 0.35} y={-h * 0.35} width={w * 0.7} height={h * 0.7} /> : <g>
+  <path d="M-84 -34L20 -40L78 6L70 26L-78 6Z" fill="#d9b27c" stroke="#8a6738" /><path d="M-76 -26Q-20 -30 16 -32M-74 -14Q0 -20 40 -8M-70 -2Q0 0 66 16" fill="none" stroke="#b98d52" stroke-width="1" />
+  <image href={url('roller-side')} x={50 - rw * 0.35} y={14 - rh * 0.35} width={rw * 0.7} height={rh * 0.7} />
+  {[[-20, -22, 14], [18, -6, 60]].map(([x, y, a]) => <rect x="-17" y="-5" width="34" height="10" fill="#c9c5b8" opacity=".85" transform={`translate(${x} ${y}) rotate(${a})`} />)}
+  {[-60, -48].map((x) => <path d={`M${x} -42V14M${x} 14l4 7`} fill="none" stroke="#111" stroke-width="3" />)}<text x="-34" y="4" transform="rotate(5 -34 4)" style="font:700 9px var(--font);fill:#4a3416">v0</text></g>}</svg>

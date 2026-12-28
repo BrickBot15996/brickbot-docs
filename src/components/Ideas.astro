@@ -1,0 +1,10 @@
+---
+/** Forty notes on a wall. n: 0 all of them, 1 in groups, 2 most crossed out, 3 the three that are left. */
+interface Props { n: number }
+const { n } = Astro.props, colours = ['#ffec17', '#f4f1e8', '#b98cff', '#ff9b2f'];
+const notes = Array.from({ length: 40 }, (_, i) => { const r = (k: number) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1, g = i % 4, j = Math.floor(i / 4), keep = i === 4 || i === 13 || i === 22;
+  if (n === 0) return { i, x: -92 + r(1) * 184, y: -44 + r(2) * 88, a: (r(3) - 0.5) * 50, s: 1, o: 1, g };
+  if (n === 3) return { i, x: [4, 13, 22].indexOf(i) * 62 - 62, y: 0, a: (r(3) - 0.5) * 8, s: 3, o: keep ? 1 : 0, g };
+  return { i, x: -78 + g * 52 + ((j % 3) - 1) * 14, y: -30 + Math.floor(j / 3) * 18, a: (r(3) - 0.5) * 10, s: 1, o: n === 2 && !keep ? 0.14 : 1, g }; }).filter((k) => k.o);
+---
+<svg viewBox="-108 -56 216 112" aria-hidden="true">{notes.map(({ x, y, a, s, o, g }) => <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)}) scale(${s})`} opacity={o}><rect x="-6" y="-6" width="12" height="12" fill={colours[g]} /><path d="M-3.5 -2H3.500M-3.500 0.500H2M-3.500 3H3" stroke="#000" stroke-width="0.700" opacity=".7" /></g>)}</svg>
