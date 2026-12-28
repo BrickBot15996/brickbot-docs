@@ -1,3 +1,13 @@
 .cache/
 node_modules/
 site/
+.astro/
+dist/
+.DS_Store
+
+# large CAD originals; the page uses the renders in src/assets/parts
+assets/cad/*
+!assets/cad/.gitkeep
+
+# what docs-preview.brickbot.ro serves
+.preview/
