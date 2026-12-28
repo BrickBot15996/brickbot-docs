@@ -35,7 +35,7 @@ Small commands are like bricks. Put them together in the right order, and the ro
 new SequentialCommand("stop",
     new InstantCommand(() -> closeStopper()),
     new InstantCommand(() -> stopFeeding())
-)`} things={[['wheel', 'Flywheel', 'flywheel', 'spin'], ['gate', 'Stopper', 'servo-face'], ['belt', 'Intake and transfer', 'gecko-face', 'spin'], ['balls', 'Balls', 'ball-purple']]} start={{ wheel: '1.0', gate: 'closed', belt: '0', balls: '4' }} runs={[
+)`} things={[['wheel', 'Flywheel', 'bee-wheel', 'spin'], ['gate', 'Stopper', 'servo-face'], ['belt', 'Intake and transfer', 'bee-roller', 'spin'], ['balls', 'Balls', 'bee-ball']]} start={{ wheel: '1.0', gate: 'closed', belt: '0', balls: '4' }} runs={[
     { label: 'Press: shoot', steps: [[[2], 'The stopper opens first.', { gate: 'open', belt: '0', balls: '4' }], [[3], 'A short wait. If the balls came now, they’d hit the stopper and lose their speed.'], [[4], 'The way is free, so the rollers push the balls into the flywheel.', { belt: '1', balls: '2' }], [[5], 'A press during this time is ignored. That way nobody ends the shot too early.', { balls: '0' }]] },
     { label: 'Press again: stop', steps: [[[9], 'The stopper closes…', { gate: 'closed' }], [[10], '…and the rollers stop in the very next moment. The intake stays off until the driver wants it.', { belt: '0', balls: '0' }]] },
   ]} />

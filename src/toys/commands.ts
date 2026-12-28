@@ -1,6 +1,6 @@
 import { Toy, clamp, still } from '../lib/toy';
 import { LAST, judge, type Job } from '../lib/sequence';
-import { fit } from './hardware';
+import { BALL, FLOOR, bee, way } from './bee';
 
 const at = (el: Element, x: number, y: number, a = 0) => el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a.toFixed(2)})`);
 
@@ -17,7 +17,7 @@ customElements.define('done-yet', DoneYet);
 class BuildShot extends Toy {
   jobs: Job[] = []; t0 = -1; end = 0; stop = 0; want = 0; fed = 0; wheel = 0; belt = 0; result = '';
   setup() {
-    this.$('scene').innerHTML = `<path d="M-104 22H34" stroke="#55524a" stroke-width="3"/>${[0, 1, 2, 3].map(() => `<g data-ref="ball">${fit('ball-purple', 26)}</g>`).join('')}${[-84, -46, -8].map((x) => `<g transform="translate(${x} 31)"><g data-ref="belt">${fit('gecko-face', 16)}</g></g>`).join('')}<g data-ref="gate"><rect x="-2.500" y="0" width="5" height="50" rx="2" fill="#ffec17"/></g><g transform="translate(22 -30)">${fit('servo-face', 18)}</g><g transform="translate(62 34)"><g data-ref="wheel">${fit('flywheel-side', 46)}</g></g><g data-ref="rows"></g>`;
+    this.$('scene').innerHTML = `<path class="ground" d="M-108 62H108"/><g transform="translate(-10 ${62 - FLOOR * 0.29}) scale(.29)">${bee(4)}</g><g data-ref="rows"></g>`; at(this.$('row'), 373.3, -83.6);
     for (const j of ['open', 'wait', 'feed', 'close'] as const) this.$(j).addEventListener('click', () => { if (this.t0 >= 0) return; if (this.jobs.length >= 6) return this.status(this.t.full!); this.jobs.push(j); this.home(); this.status(this.t.ask!); });
     this.$('clear').addEventListener('click', () => { this.jobs = []; this.home(); this.status(this.t.ask!); }); this.onChange(() => { this.home(); this.status(this.t.ask!); });
     this.$('go').addEventListener('click', () => { if (!this.jobs.length) return this.status(this.t.none!); this.home(); this.result = judge(this.jobs, this.together); this.end = this.together ? Math.max(...this.jobs.map((j) => LAST[j])) : this.jobs.reduce((s, j) => s + LAST[j], 0); this.t0 = 0; this.status(this.t.running!); this.wake(); });
@@ -37,12 +37,9 @@ class BuildShot extends Toy {
     this.stop += clamp(this.want - this.stop, -dt * 3, dt * 3); this.draw(); return this.t0 >= 0 || !still.matches;
   }
   draw() {
-    const flows = this.result === 'good' || this.result === 'left' || this.result === 'slow'; at(this.$('gate'), 22, -30, this.stop * 86); at(this.$('wheel'), 0, 0, this.wheel); this.$$('belt').forEach((b) => at(b, 0, 0, this.belt));
-    this.$$('ball').forEach((b, i) => {
-      const start = 6 - i * 27, p = start + (flows ? this.fed * 95 : Math.min(3, this.fed * 95)); let x = p, y = 8, a = p * 4.4;
-      if (p > 46) { const u = (p - 46) / 44, weak = this.result === 'slow' && i === 0 ? 0.42 : 1; x = 46 + u * 74 * weak; y = 8 - u * 78 * weak + u * u * (weak < 1 ? 62 : 14); if (weak < 1 && y > 8 && u > 0.6) { y = 8; } }
-      at(b, x, y, a); b.style.display = x > 128 || y < -84 ? 'none' : '';
-    });
+    const flows = this.result === 'good' || this.result === 'left' || this.result === 'slow', open = this.stop > 0.5; at(this.$('wheel'), 0, 0, this.wheel); this.$$('belt').forEach((b) => at(b, 0, 0, b.hasAttribute('data-back') ? -this.belt : this.belt)); at(this.$('roller'), 0, 0, this.belt);
+    this.$('gate').style.display = open ? 'none' : ''; this.$('aside').style.display = open ? '' : 'none';
+    this.$$('ball').forEach((b, i) => { const s = (flows ? this.fed * 620 : Math.min(3, this.fed * 95)) - i * BALL, weak = this.result === 'slow' && i === 0, [x, y] = way(s, weak ? 0.0026 : undefined); at(b, x, y, s * 0.7); b.style.display = y < -700 || (!weak && x < -420) ? 'none' : ''; });
     const on = this.active, w = 34; this.$('rows').innerHTML = `<text class="lbl start" x="-108" y="-57">${this.t.list}${this.jobs.length ? '' : `: ${this.t.empty}`}</text>${this.jobs.map((j, i) => { const x = this.together ? -108 + Math.floor(i / 2) * (w + 2) : -108 + i * (w + 2), y = this.together ? -52 + (i % 2) * 13 : -52, lit = on.includes(i); return `<g transform="translate(${x} ${y})"><rect width="${w}" height="11" rx="3" fill="${lit ? '#ffec17' : '#2b2a25'}"/><text class="lbl" x="${w / 2}" y="7.600" style="font-size:6px;fill:${lit ? '#111' : 'var(--ink)'}">${{ open: 'open', wait: 'wait', feed: 'feed', close: 'close' }[j]}</text></g>`; }).join('')}`;
   }
 }
