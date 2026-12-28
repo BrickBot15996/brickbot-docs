@@ -1,5 +1,5 @@
 import { Toy, clamp, holdPage, still } from '../lib/toy';
-import { put } from '../lib/shots';
+import { box, put } from '../lib/shots';
 import { spot } from '../lib/spin';
 import { WHEEL, shoot } from '../lib/flywheel';
 
@@ -41,7 +41,7 @@ class SqueezeBall extends Toy {
     const kind = this.value('roller') as keyof typeof ROLLER, s = Number(this.value('squeeze')), r = ROLLER[kind], room = 6 + r.soft * 12, press = s / room, grip = clamp(press * 1.25, 0, 1) * r.grip, load = clamp(press * press * 0.75, 0, 1), jam = press > 1.05, holds = grip > 0.34; this.text('squeeze', this.say('mm', { n: s }));
     const R = 30, B = 26, dent = Math.min(s, room), top = -R - B + s, cut = `M-100 -100H100V${(R - dent * 0.98).toFixed(1)}H-100Z`;
     const body = kind === 'gecko' ? put('gecko-face', 0, 0, (2 * R) / 49.14) : kind === 'tubing' ? Array.from({ length: 12 }, (_, i) => `<path class="roller__tube" d="M0 0L0 -${R}" transform="rotate(${i * 30})"/>`).join('') : `<circle class="roller__skin is-${kind}" r="${R}"/>${kind === 'compliant' ? Array.from({ length: 9 }, (_, i) => `<path class="roller__rib" d="M0 -11Q9 -18 3 -27" transform="rotate(${i * 40})"/>`).join('') : ''}<path class="roller__mark" d="M0 -${R - 6}V-${R - 13}"/>`;
-    this.$('scene').innerHTML = `<path class="ground" d="M-96 52H40"/><g transform="translate(-30 ${top + 26})"><clipPath id="squash"><path d="${cut}"/></clipPath><g clip-path="url(#squash)"><g transform="rotate(${this.a.toFixed(1)})">${body}</g></g>${kind === 'gecko' ? '' : '<circle class="roller__hub" r="9"/>'}</g><circle class="ball" cx="-30" cy="${52 - B}" r="${B}"/>${(['grip', 'load'] as const).map((k, i) => { const v = k === 'grip' ? grip : load; return `<text class="sk-text" x="50" y="${-22 + i * 38}" style="text-anchor:start">${this.t[k]}</text><rect class="meter" x="50" y="${-16 + i * 38}" width="60" height="7" rx="3.500"/><rect class="meter__on ${k === 'load' && v > 0.7 ? 'is-bad' : ''}" x="50" y="${-16 + i * 38}" width="${(60 * v).toFixed(1)}" height="7" rx="3.500"/>`; }).join('')}`;
+    this.$('scene').innerHTML = `<path class="ground" d="M-96 52H40"/><g transform="translate(-30 ${top + 26})"><clipPath id="squash"><path d="${cut}"/></clipPath><g clip-path="url(#squash)"><g transform="rotate(${this.a.toFixed(1)})">${body}</g></g>${kind === 'gecko' ? '' : '<circle class="roller__hub" r="9"/>'}</g>${put('bee-ball', -30, 52 - B, (2 * B) / box('bee-ball')[2])}${(['grip', 'load'] as const).map((k, i) => { const v = k === 'grip' ? grip : load; return `<text class="sk-text" x="50" y="${-22 + i * 38}" style="text-anchor:start">${this.t[k]}</text><rect class="meter" x="50" y="${-16 + i * 38}" width="60" height="7" rx="3.500"/><rect class="meter__on ${k === 'load' && v > 0.7 ? 'is-bad' : ''}" x="50" y="${-16 + i * 38}" width="${(60 * v).toFixed(1)}" height="7" rx="3.500"/>`; }).join('')}`;
     this.status(this.t[s === 0 ? 'touch' : jam ? 'jam' : holds ? 'holds' : 'slips']! + (s && !jam ? ` ${this.t[`about_${kind}`]}` : ''), jam ? 'bad' : holds ? 'good' : 'plain');
   }
 }

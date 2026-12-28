@@ -118,7 +118,7 @@ Introduces mecanum wheels, and odometry wheels that only measure.
 [play] Push it sideways :: Shove a normal wheel and a mecanum wheel from the side. One slides, one rolls.
 ## Wheels that grab
 Covers compliant wheels, Gecko wheels, surgical tubing and our own silicone rollers.
-[compare] Squeeze the ball :: The same ball goes through four kinds of roller. See how much each one bends and grips. {needs: CAD of a compliant wheel, a silicone tube roller and a pollen ball => replace the drawn ones; the gecko wheel is already real}
+[compare] Squeeze the ball :: The same ball goes through four kinds of roller. See how much each one bends and grips. {needs: CAD of a compliant wheel and a silicone tube roller => replace the drawn ones; the gecko wheel and the ball are already real}
 ## Wheels that throw
 Explains why a flywheel is heavy and what the grip on it does.
 [play] Heavy or light :: Choose a flywheel, shoot four balls in a row and watch the speed drop and recover.
