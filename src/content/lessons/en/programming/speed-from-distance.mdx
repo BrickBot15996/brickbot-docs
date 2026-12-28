@@ -1,0 +1,53 @@
+---
+title: The right speed from anywhere
+description: Turn test shots into a formula.
+---
+<Intro>
+
+From further away, the ball needs more speed. You could calculate it, but the real robot never quite agrees. So you ask the robot.
+
+</Intro>
+
+<Step id="collect-the-shots" title="Collect the shots">
+
+  Put the robot at a distance, change the speed until the ball goes in several times in a row, and write both numbers down. Five or six distances are enough. Then a curve fills in the rest.
+
+  <Play slot="toy" name="test-shots" />
+
+  <Fragment slot="remember">
+
+  Shoot from the nearest and the furthest place you’ll use. Outside your points, the curve only guesses.
+
+  </Fragment>
+</Step>
+
+<Step id="use-the-formula" title="Use the formula">
+
+  A few lines of Python find the curve. You only copy three numbers.
+
+  <Swap slot="toy" walk label="From the test shots to the robot" views={[
+    { label: '1. Write down your shots', say: 'Distance in inches, a comma, and the speed in ticks per second. Save it as shots.csv.' },
+    { label: '2. Let Python find the curve', say: 'polyfit looks for the curve that passes closest to all the points. The 2 stands for a curve with x².' },
+    { label: '3. Three numbers come out', say: 'They belong to these five shots. Yours will be different.' },
+    { label: '4. Put them into the robot', say: 'Now the robot has an answer for every distance. From 60 inches it’s about 1385 ticks per second.' },
+  ]}>
+    <Screen slot="0" title="shots.csv" lines={['30,1210', '50,1325', '70,1450', '90,1560', '110,1690']} />
+    <Java slot="1" lang="python" code={`import numpy as np
+
+x, y = np.loadtxt("shots.csv", delimiter=",").T
+a, b, c = np.polyfit(x, y, 2)
+print(f"{a:.4f}  {b:.2f}  {c:.1f}")`} />
+    <Screen slot="2" title="python3 fit.py" lines={[['0.0027  5.60  1039.7', 'hot']]} />
+    <Java slot="3" code={`double speedForDistance(double d) {
+    return 0.0027 * d * d
+         + 5.60 * d
+         + 1039.7;
+}`} />
+  </Swap>
+
+  <Fragment slot="remember">
+
+  New wheels, new balls or another hood angle? Then the old shots are worth nothing. Shoot again.
+
+  </Fragment>
+</Step>
