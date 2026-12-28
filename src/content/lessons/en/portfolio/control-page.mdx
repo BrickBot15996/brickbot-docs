@@ -1,0 +1,64 @@
+---
+title: The control page
+description: Sensors and code for people who don’t code.
+---
+<Intro>
+
+Your best code is invisible. This page makes it visible, also for a judge who has never written a line.
+
+</Intro>
+
+<Step id="challenge-part-solution" title="Challenge, part, solution">
+
+  The Control award asks for a list: which problems you had, which sensor or code solves each one, and how. Start with the problem.
+
+  <Sort slot="toy" label="Which problem does each part solve?" bins={['How many balls are inside?', 'Where is the robot?', 'Is the flywheel fast enough?', 'Is something stuck?']} ask="Which question does this part answer?" cards={[
+    ['Light sensor', 0, 'A ball breaks the beam, and the code counts it. Then the intake stops by itself at four.', 'beam'],
+    ['Odometry pod', 1, 'It rolls along the floor and measures every millimetre. That’s how the autonomous finds its way.', 'pod'],
+    ['The encoder inside the motor', 2, 'It measures the speed, and the code only shoots when it’s right.', 'motor-side'],
+    ['The hub, measuring current', 3, 'A stuck motor pulls much more current. The code notices it and turns the intake backwards.', 'hub'],
+    ['The computer for the pods, with a gyro', 1, 'It puts both wheels and the heading together into one position.', 'pinpoint'],
+  ]} />
+
+  <Fragment slot="remember">
+
+  List all of them in one table: the challenge, the part, what it does. For this award the list is required.
+
+  </Fragment>
+</Step>
+
+<Step id="draw-the-code" title="Draw the code">
+
+  Nobody reads code on paper. Draw what the robot notices, what it decides and what it does.
+
+  <Swap slot="toy" legend="The same behaviour" label="An automatic intake as code and as a drawing" views={[
+    { label: 'Code', mood: 'bad', say: 'Correct, but only programmers can enjoy it. Judges don’t need your full code.' },
+    { label: 'Drawing', mood: 'good', say: 'Now everyone understands it, and the next question will be a good one.' },
+  ]}>
+    <Java slot="0" code={`public void periodic() {
+    int balls = 0;
+    for (DigitalChannel beam : beams)
+        if (!beam.getState()) balls++;
+
+    boolean full = balls >= 4;
+    if (full && !wasFull) timer.reset();
+    wasFull = full;
+
+    if (full && timer.milliseconds() > 200)
+        state = State.OFF;
+    else if (motor.getCurrent(AMPS) > 7)
+        state = State.REVERSE;
+    else if (requested)
+        state = State.COLLECT;
+
+    motor.setPower(state.power);
+}`} />
+    <Flow slot="1" steps={[['beam', 'It sees', 'Four sensors count the balls.'], ['hub', 'It decides', 'Four for 0.2 seconds? Then we’re full.'], ['roller-side', 'It acts', 'The intake stops by itself.']]} />
+  </Swap>
+
+  <Fragment slot="remember">
+
+  It sees, it decides, it acts. Three pictures are enough for almost everything.
+
+  </Fragment>
+</Step>

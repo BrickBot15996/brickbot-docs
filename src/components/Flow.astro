@@ -1,0 +1,7 @@
+---
+/** What happens, one step after the other, with real parts.  steps: [picture, title, text] */
+import Shot from './Shot.astro';
+import type { ShotName } from '../lib/shots';
+interface Props { steps: [pic: ShotName, title: string, text: string][] }
+---
+<ol class="flow">{Astro.props.steps.map(([pic, title, text]) => <li><Shot name={pic} /><b>{title}</b><span>{text}</span></li>)}</ol>
