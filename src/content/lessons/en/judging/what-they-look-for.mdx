@@ -1,0 +1,50 @@
+---
+title: What judges look for
+description: They want a reason to pick you.
+---
+<Intro>
+
+Every judge has a list of awards in their head, and looks for teams that fit. The questions tell you which one it is.
+
+</Intro>
+
+<Step id="listen-for-the-award" title="Listen for the award">
+
+  Hear the question, guess the award, and you know which story to tell.
+
+  <Sort slot="toy" label="Which award is behind the question?" bins={['Innovate', 'Control', 'Design', 'Connect', 'Reach', 'Sustain', 'Think']} ask="Which award is the judge thinking of?" cards={[
+    ['“Which ideas did you throw away, and why?”', 6, 'They want to hear how you decide. Bring the comparison and the numbers.'],
+    ['“What does the robot do by itself?”', 1, 'Name a sensor, its problem, and what the code does with it.'],
+    ['“How do you pay for all this?”', 5, 'Show the two bars of your budget, and what you do if a sponsor leaves.'],
+    ['“Is there anything on it that nobody else has?”', 0, 'Show your most original mechanism, and say how you made it reliable.'],
+    ['“Who helps you when you get stuck?”', 3, 'Talk about a professional, what you learned, and what you changed because of it.'],
+    ['“Did anyone join FIRST because of you?”', 4, 'Tell them who, and what they’re doing now.'],
+    ['“How long does it take to change a motor?”', 2, 'It’s about building and repairing the whole robot. Show them, don’t only tell.'],
+    ['“How do new members learn all this?”', 5, 'Tell them who teaches whom, and what’s written down.'],
+    ['“What happens when a sensor fails in a match?”', 1, 'Reliable code has an answer. For example a button for the driver.'],
+    ['“What would you do differently?”', 6, 'A lesson, and what you already changed because of it.'],
+  ]} />
+
+  <Fragment slot="remember">
+
+  Don’t say “we want the Control award”. Give them the reasons, and they’ll think of it themselves.
+
+  </Fragment>
+</Step>
+
+<Step id="say-the-same-thing-twice" title="Say the same thing twice">
+
+  Judges compare notes. What you say in the room, what you say at the pit and what’s in the portfolio has to match.
+
+  <Ask slot="toy" label="A portfolio page, and three answers about it" ask="Three members answer. Who fits the portfolio?" done="So everybody reads the portfolio before the event. Really everybody." scenes={[
+    { who: 'Judge', line: 'How well does your intake work?', choices: [['“It gets basically every ball.”', 'The portfolio says 9 of 10. Now the judge asks which one is true.'], ['“9 of 10. We tested it with balls at the edges too.”', 'The same number, and one detail more. That’s perfect.', true], ['“I don’t know, I do the code.”', 'Honest, but the main numbers should be known by everyone.']] },
+  ]}>
+    <Sheet crop title="Our intake" foot="4" blocks={[{ pic: 'intake-front' }, { p: 'It collects 9 of 10 balls.' }]} />
+  </Ask>
+
+  <Fragment slot="remember">
+
+  Choose five numbers that everyone in the team knows by heart.
+
+  </Fragment>
+</Step>
