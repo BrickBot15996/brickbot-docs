@@ -1,0 +1,50 @@
+---
+title: The gamepad
+description: Sticks, triggers and buttons turned into actions.
+---
+<Intro>
+
+For the code, a gamepad is just a list of numbers that changes all the time.
+
+</Intro>
+
+<Step id="bindings" title="Bindings">
+
+  We keep all controls in one class called **Bindings**. If a driver wants another button, you know where to look.
+
+  <Play slot="toy" name="pad-live"><Java code={`robot.drive.setInput(
+    -gamepad1.left_stick_y,
+    gamepad1.left_stick_x
+);
+
+robot.intake.setRunning(gamepad1.right_trigger > 0.5);
+
+if (gamepad1.aWasPressed()) {
+    robot.shoot();
+}`} /></Play>
+
+  <Fragment slot="remember">
+
+  Bindings only say what the driver wants. How it’s done belongs in the mechanism’s own class.
+
+  </Fragment>
+</Step>
+
+<Step id="held-or-just-pressed" title="Held or just pressed">
+
+  The loop looks at the button many times a second. So even a short press is seen several times.
+
+  <Wrong slot="toy" label="Code that shoots too often" ask="The driver taps A once, and the robot tries to shoot again and again. Which line is wrong?" files={[['TeleOpBindings.java', [
+    ['robot.intake.setRunning(gamepad1.right_trigger > 0.5);', 'This one is right. The intake should run for as long as the trigger is held.'],
+    [' '],
+    ['if (gamepad1.a) {', '“a” is true in every loop while the button is down. “aWasPressed()” is true only once per press.', 'if (gamepad1.aWasPressed()) {'],
+    ['    robot.shoot();', 'Shooting is fine. The question is how often we ask for it.'],
+    ['}'],
+  ]]]} />
+
+  <Fragment slot="remember">
+
+  Runs while held: `gamepad1.a`. Happens once: `gamepad1.aWasPressed()`.
+
+  </Fragment>
+</Step>
