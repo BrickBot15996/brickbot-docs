@@ -1,0 +1,69 @@
+---
+title: Put it together
+description: Paths and commands in one routine.
+---
+<Intro>
+
+Thirty seconds, no driver. Now paths and commands work together.
+
+</Intro>
+
+<Step id="drive-and-act" title="Drive and act">
+
+  The robot doesn’t have to arrive before it does something. `completion()` tells you how much of the path is done, from 0 to 1, so the intake can start on the way.
+
+  <Play slot="toy" name="build-auto"><Java code={`follower.follow(toGarden);
+
+// later, in every loop:
+if (follower.completion() > 0.5)
+    robot.intake.setRunning(true);
+
+if (!follower.isBusy())
+    nextStep();`} /></Play>
+
+  <Fragment slot="remember">
+
+  First make a short autonomous that works every time. Then add the next piece.
+
+  </Fragment>
+</Step>
+
+<Step id="something-will-go-wrong" title="Something will go wrong">
+
+  A ball rolls away, a sensor gets no light. If the robot waits for something that never happens, it stands there until the end.
+
+  <Wrong slot="toy" label="An autonomous that waits forever" ask="The ball rolled away, and the robot is still waiting. Which line needs a way out?" files={[['MyAuto.java', [
+    ['new SequentialCommand("fetch",', 'A sequence is right here. But it can only go on when each part is done.'],
+    ['    new InstantCommand(() -> startIntake()),', 'This one is done at once.'],
+    ['    new WaitUntilCommand(() -> hasBall()),', 'Without a time limit it waits forever. After 1500 ms it now gives up, and the robot goes on with what it has.', '    new WaitUntilCommand("ball", () -> hasBall(), 1500),'],
+    ['    new InstantCommand(() -> stopIntake())', 'Fine, but the robot never gets here.'],
+    [')'],
+  ]]]} />
+
+  <Fragment slot="remember">
+
+  Every wait needs a time limit. Every single one.
+
+  </Fragment>
+</Step>
+
+<Step id="hand-over-to-the-driver" title="Hand over to the driver">
+
+  After the autonomous, another program starts. If it begins at zero, the robot forgets where it is, and the turret aims at nothing.
+
+  <Run slot="toy" label="The position is carried from one program to the next" ask="Play the autonomous first, then start the TeleOp." code={`// Autonomous, in every loop
+follower.update();
+RobotHardware.lastPose = follower.pose();
+
+// TeleOp, in onStart()
+follower.setPose(RobotHardware.lastPose);`} things={[['bot', 'The robot really is at', 'bot-top'], ['saved', 'lastPose', ''], ['knows', 'The program thinks', '']]} start={{ bot: '40, 7', saved: '–', knows: '40, 7' }} runs={[
+    { label: 'Autonomous', steps: [[[2], 'The robot starts next to the wall.', { bot: '40, 7', saved: '40, 7', knows: '40, 7' }], [[2, 3], 'It drives, and saves its pose in every loop.', { bot: '20, 40', saved: '20, 40', knows: '20, 40' }], [[3], 'Parked. The last pose is still in the box when the program ends.', { bot: '14, 104', saved: '14, 104', knows: '14, 104' }]] },
+    { label: 'TeleOp', steps: [[[], 'A new program starts, and it knows nothing.', { bot: '14, 104', saved: '14, 104', knows: '0, 0' }], [[6], 'It takes the saved pose. Now the turret can aim right away.', { knows: '14, 104' }]] },
+  ]} />
+
+  <Fragment slot="remember">
+
+  The value has to be `static`, and it’s gone if the robot is switched off. So keep the reset button too.
+
+  </Fragment>
+</Step>
