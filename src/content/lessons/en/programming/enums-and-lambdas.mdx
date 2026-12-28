@@ -1,0 +1,55 @@
+---
+title: Enums and lambdas
+description: Two bits of Java our code uses everywhere.
+---
+<Intro>
+
+You could write a whole robot without these two. But you’ll see them in every file of ours, so let’s get them out of the way.
+
+</Intro>
+
+<Step id="states-with-a-name" title="States with a name">
+
+  An **enum** is a list of allowed names. The intake can be OFF, ON or REVERSE, and nothing else.
+
+  <Run slot="toy" label="An intake with three states" ask="Choose a state for the intake." code={`enum IntakeState { OFF, ON, REVERSE }
+
+switch (state) {
+    case OFF:     setPowers(0.0, 0.0);   break;
+    case ON:      setPowers(1.0, 1.0);   break;
+    case REVERSE: setPowers(-1.0, -1.0); break;
+}`} things={[['state', 'state', ''], ['intake', 'intake', 'gecko-face', 'spin'], ['transfer', 'transfer', 'gecko-face', 'spin']]} start={{ state: 'OFF', intake: '0.0', transfer: '0.0' }} runs={[
+    { label: 'ON', steps: [[[5], 'Both rollers pull the ball in.', { state: 'ON', intake: '1.0', transfer: '1.0' }]] },
+    { label: 'REVERSE', steps: [[[6], 'Both push it out again. Everybody who reads the word REVERSE knows that.', { state: 'REVERSE', intake: '-1.0', transfer: '-1.0' }]] },
+    { label: 'OFF', steps: [[[4], 'Everything stands still.', { state: 'OFF', intake: '0.0', transfer: '0.0' }]] },
+  ]} />
+
+  <Fragment slot="remember">
+
+  `state = 2` compiles and nobody knows what it means. `IntakeState.REVERSE` explains itself.
+
+  </Fragment>
+</Step>
+
+<Step id="code-you-hand-over" title="Code you hand over">
+
+  The arrow `() ->` means “don’t do this now, keep it for later”. That’s a **lambda**. You give the code to somebody else, who runs it at the right moment.
+
+  <Run slot="toy" label="The same line run now and run later" ask="Run both and watch when the stopper opens." code={`// now
+stopper.setPosition(OPEN);
+
+// later
+schedule(new SequentialCommand(
+    new SleepCommand(300),
+    new InstantCommand(() -> stopper.setPosition(OPEN))
+));`} things={[['stopper', 'stopper', 'servo-side'], ['clock', 'time', '']]} start={{ stopper: 'closed', clock: '–' }} runs={[
+    { label: 'Now', steps: [[[2], 'The line runs, and the stopper opens at once.', { stopper: 'open', clock: '0 ms' }]] },
+    { label: 'Later', steps: [[[5], 'You hand over a list of jobs. Nothing moves yet.', { stopper: 'closed', clock: '0 ms' }], [[6], 'First job: wait. The rest of the robot keeps working.', { clock: '150 ms' }], [[7], 'Now it’s the turn of the code behind the arrow. The stopper opens.', { stopper: 'open', clock: '300 ms' }]] },
+  ]} />
+
+  <Fragment slot="remember">
+
+  If you forget the arrow, Java tries to run the line right away and shows you an error.
+
+  </Fragment>
+</Step>
