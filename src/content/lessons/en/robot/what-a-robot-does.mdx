@@ -1,0 +1,93 @@
+---
+title: What a robot has to do
+description: A match is short, the space is tight, and that decides almost everything about the design.
+---
+import Cover from '../../../../components/Cover.astro';
+import Step from '../../../../components/Step.astro';
+import Fold from '../../../../components/Fold.astro';
+import MatchPlay from '../../../../components/MatchPlay.astro';
+import FitBox from '../../../../components/FitBox.astro';
+import TenMatches from '../../../../components/TenMatches.astro';
+
+<div class="intro intro--lesson">
+  <div class="intro__text">
+    <h1>What a robot has to do</h1>
+    <p>A match is short and the space is tight. Those two things decide almost everything about a robot, so let’s start there.</p>
+  </div>
+  <Cover name="hero" />
+</div>
+
+<Step id="one-match" title="One match">
+
+  Two teams play together against two others. First the robots drive themselves, then drivers take over. The game changes every year, but those two parts stay.
+
+  Play this match, or drag the line to any moment.
+
+  <MatchPlay slot="toy" />
+
+  <Fragment slot="remember">
+
+  Most points come from doing one thing again and again. So a robot that needs less time for each trip beats one with more tricks.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="What are they doing in this game?">
+
+  Each team fills its hive with balls until it tips over. That’s worth 20 points, and then they start again on the other side. In the last minute they can also fill the flowers on the walls.
+
+  </Fold>
+  <Fold q="Why play with a team you don’t know?">
+
+  Partners are drawn for you in the first matches. Talk to them before the match: two robots that want the same ball get in each other’s way.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="fit" title="The box it has to fit in">
+
+  Before the match, the whole robot has to fit in a cube of 45.7 cm. Once it starts, the robot may unfold, up to a limit.
+
+  Drag the intake and the slides until this one is allowed to start. Then start the match and stretch out.
+
+  <FitBox slot="toy" />
+
+  <Fragment slot="remember">
+
+  This is why so much on a robot folds, slides or flips. Every mechanism has two shapes: one to start with, and one to work with.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="What else is limited?">
+
+  You get at most 8 motors and 8 servos this season. Four motors usually go to the wheels, so only four are left for everything else.
+
+  There’s no weight limit, but a heavy robot is slower and hits harder.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="simple" title="Fast, reliable, simple">
+
+  One robot always scores 40 points. The other one scores 100, but only when it works.
+
+  Play a few days of ten matches. Then find out how often the clever robot has to work before it’s the better choice.
+
+  <TenMatches slot="toy" />
+
+  <Fragment slot="remember">
+
+  Build the simple version first and make it work every time. Then make it clever.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Can you work it out without playing?">
+
+  Multiply the points by how often it works. 100 points in 3 matches out of 10 gives 30 per match on average, which is less than 40. The two are equal at 4 out of 10.
+
+  Real matches are harsher than this. Your partner is counting on you, and a robot that stops in the middle of the field is also in the way.
+
+  </Fold>
+  </Fragment>
+</Step>

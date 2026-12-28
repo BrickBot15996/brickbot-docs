@@ -1,0 +1,50 @@
+---
+title: From kickoff to competition
+description: The order in which a robot comes together, and where you will be in it.
+---
+import Cover from '../../../../components/Cover.astro';
+import Step from '../../../../components/Step.astro';
+import Fold from '../../../../components/Fold.astro';
+import Needs from '../../../../components/Needs.astro';
+import SeasonLine from '../../../../components/SeasonLine.astro';
+
+<div class="intro intro--lesson">
+  <div class="intro__text">
+    <h1>From kickoff to competition</h1>
+    <p>Every season starts with an empty field and ends with a robot on it. This is what happens in between, and where you come in.</p>
+  </div>
+  <Cover name="cad" />
+</div>
+
+<Step id="road" title="The whole road">
+
+  Drag the line from the first day to the last competition. Each step has its own lesson, so you can jump to the one you’ll be helping with.
+
+  <SeasonLine slot="toy" />
+
+  <Fragment slot="remember">
+
+  You don’t need to know all of this. Pick one step, get good at it, and help with the next one.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Does everyone wait for the step before?">
+
+  No, and that’s how you save weeks. While the plates are being cut, programmers can already write code for last year’s robot, and someone can prepare the cables.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="nothing-is-right-the-first-time" title="Nothing is right the first time">
+
+  The first version shows you what you got wrong. So finish it early, even if it’s ugly, and keep time for the second one.
+
+  <Needs slot="toy" title="Version 1 and version 4" />
+
+  <Fragment slot="remember">
+
+  An ugly robot that drives today teaches you more than a beautiful one that’s still on the screen.
+
+  </Fragment>
+</Step>

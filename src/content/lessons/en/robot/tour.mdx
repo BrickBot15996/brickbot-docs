@@ -1,0 +1,57 @@
+---
+title: Take our robots apart
+description: Two robots for two kinds of game, one that picks and places, one that shoots.
+---
+import Cover from '../../../../components/Cover.astro';
+import Step from '../../../../components/Step.astro';
+import Fold from '../../../../components/Fold.astro';
+import Needs from '../../../../components/Needs.astro';
+import BallPath from '../../../../components/BallPath.astro';
+
+<div class="intro intro--lesson">
+  <div class="intro__text">
+    <h1>Take our robots apart</h1>
+    <p>A robot looks complicated until you follow one ball through it. Then it’s just a few simple machines, passing something along.</p>
+  </div>
+  <Cover name="panels" />
+</div>
+
+<Step id="shooter" title="The shooter">
+
+  This robot picks balls up from the floor and throws them. Drag the ball along the dotted line and see who does what.
+
+  <BallPath slot="toy" />
+
+  <Fragment slot="remember">
+
+  Intake, transfer, turret, flywheel. Each one has a single job, and hands the ball to the next.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="What happens when one of them is slow?">
+
+  The whole robot is as slow as its slowest part. A fast intake doesn’t help if the balls then wait for the flywheel to get its speed back. So before you improve something, find out which part the others are waiting for.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="the-pick-and-place-robot" title="The pick-and-place robot">
+
+  Other games ask you to put things somewhere exactly, not to throw them. The path of the game piece is longer: slides reach out, a small intake grabs it, a claw takes over, and other slides lift it up.
+
+  <Needs slot="toy" title="Follow the sample" />
+</Step>
+
+<Step id="same-bones" title="Same bones, different game">
+
+  Take away what touches the game piece, and the two robots are almost the same: four mecanum wheels, two side plates, a battery and the hubs.
+
+  <Needs slot="toy" title="Swap the robot" />
+
+  <Fragment slot="remember">
+
+  Learn the bones once, and you can use them every year.
+
+  </Fragment>
+</Step>
