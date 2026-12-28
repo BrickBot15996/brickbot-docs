@@ -271,3 +271,4 @@ one-number .sk-plate { fill: #636363 !important; stroke: #fff !important; } one-
 /* black wheels on a black page */
 .things img[src*='gecko-face'], power-number image, ignores-me image, build-shot [data-ref='belt'] image, full-intake :is([data-ref='roller'], [data-ref='belt']) image { filter: brightness(2.4); }
 .java .line[data-off] { opacity: 0.35; text-decoration: line-through; }
+@media (max-width: 480px) { .toy .drive__controls { grid-template-columns: 1fr; } }

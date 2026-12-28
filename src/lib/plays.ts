@@ -105,5 +105,10 @@ export const PLAYS = plays({
   'jump-glide': { file: 'control', view: '-108 -62 216 124', two: true, controls: [['slide', 'top', 40, 160, 100, 10, true], ['slide', 'push', 50, 600, 200, 25, true], ['go', ['go']], ['out', ['time']]] },
   'hold-speed': { file: 'control', view: '-108 -62 216 124', two: true, controls: [['slide', 'f', 0, 6, 0, 0.1, true], ['slide', 'p', 0, 60, 0, 1, true], ['go', ['go']], ['out', ['hits']]] },
   'full-power': { file: 'control', view: '-108 -62 216 124', two: true, controls: [['slide', 'under', 20, 200, 60, 10, true], ['go', ['go']], ['out', ['with_', 'without']]] },
+  'dead-wheels': { file: 'auto', view: '-108 -62 216 124', two: true, controls: [['slide', 'turn', 0, 360, 0, 15, true], ['out', ['fwd', 'side']], ['out', ['x', 'y', 'h']], ['go', ['zero']]] },
+  'find-pose': { file: 'auto', view: '-92 -80 184 160', two: true, controls: [['slide', 'turn', 0, 345, 0, 15, true], ['go', ['check']], ['go', ['c0=x', 'c1=x', 'c2=x']]] },
+  'drift-reset': { file: 'auto', view: '-92 -80 184 160', controls: [['out', ['cycles', 'error']], ['go', ['cycle', 'corner=x', 'anywhere=x']]] },
+  'three-turns': { file: 'auto', view: '-108 -52 216 104', controls: [['go', ['go']]] },
+  'build-auto': { file: 'auto', view: '-92 -80 184 172', controls: [['tick', ['shoot', 'fetch', 'park'], ['shoot', 'fetch']], ['slide', 'start', 0, 100, 100, 5, true], ['go', ['go']], ['out', ['time', 'balls']]] },
 });
 export type PlayName = keyof typeof PLAYS;

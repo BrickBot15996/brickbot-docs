@@ -1,0 +1,48 @@
+---
+title: Where am I?
+description: Everything starts with knowing your position.
+---
+<Intro>
+
+In autonomous nobody steers. So the robot has to know, at every moment, where it is and where it’s looking. That’s called its **pose**.
+
+</Intro>
+
+<Step id="two-wheels-and-a-gyro" title="Two wheels and a gyro">
+
+  Two small wheels without a motor roll along on the floor: one forward, one sideways. They sit in **odometry pods**. A **gyro** adds the heading, and together they give the position.
+
+  <Play slot="toy" name="dead-wheels" />
+
+  <Fragment slot="remember">
+
+  The drive wheels can slip. The small wheels only measure, so they keep telling the truth.
+
+  </Fragment>
+</Step>
+
+<Step id="the-field-has-coordinates" title="The field has coordinates">
+
+  A pose is three numbers: **x**, **y** and **heading**. We count in inches, and the corner of our own garden is zero.
+
+  <Play slot="toy" name="find-pose" />
+
+  <Fragment slot="remember">
+
+  The field looks the same if you turn it by 180°. So the same numbers work for red and for blue.
+
+  </Fragment>
+</Step>
+
+<Step id="errors-add-up" title="Errors add up">
+
+  No wheel measures perfectly. Every cycle adds a tiny mistake, and nobody takes it away again. Unless you do.
+
+  <Play slot="toy" name="drift-reset" />
+
+  <Fragment slot="remember">
+
+  Give the driver a button for it: back into the corner, press, drive on.
+
+  </Fragment>
+</Step>
