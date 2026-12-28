@@ -1,0 +1,42 @@
+---
+title: Draw a path
+description: Lines and curves the robot can follow.
+---
+<Intro>
+
+You don’t tell the robot “drive for two seconds”. You draw a line on the field, and **Pedro Pathing** keeps the robot on it.
+
+</Intro>
+
+<Step id="lines-and-curves" title="Lines and curves">
+
+  A line needs two points. A curve needs a few more in between, and they pull at it like magnets. Drag them, and watch the code change with them.
+
+  <PathDrive slot="toy" />
+
+  <Fragment slot="remember">
+
+  Use as few points as you can. A calm curve is a fast curve.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Why do so many tutorials look different?">
+
+  Version 3 of Pedro Pathing was written from scratch, and most tutorials online are older. If you see `PathChain` or `pathBuilder`, that’s the old way. Look for `Paths.line` and `Paths.curve`.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="which-way-to-face" title="Which way to face">
+
+  A mecanum robot can look anywhere while it drives. So every path also says what the heading should do.
+
+  <Play slot="toy" name="three-turns" />
+
+  <Fragment slot="remember">
+
+  In the code that’s one word at the end of the path: `.constant(…)`, `.linear(…)` or `.tangent()`.
+
+  </Fragment>
+</Step>
