@@ -1,0 +1,6 @@
+---
+/** Something said out loud, and what the judge writes down. */
+interface Props { who?: string; text: string; note?: string; noteBy?: string }
+const { who, text, note, noteBy } = Astro.props;
+---
+<div class="said"><p class="say">{who && <small>{who}</small>}{text}</p>{note && <p class="said__note"><small>{noteBy}</small>{note}</p>}</div>

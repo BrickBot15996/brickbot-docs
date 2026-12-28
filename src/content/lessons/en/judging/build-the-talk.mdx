@@ -1,0 +1,77 @@
+---
+title: Build the talk
+description: A story with a robot in it.
+---
+<Intro>
+
+Five minutes sound short, but they’re long enough for one good story. They’re much too short for everything.
+
+</Intro>
+
+<Step id="what-to-put-in" title="What to put in">
+
+  The judges want to see the robot, the team, and the people you helped. Choose what goes in.
+
+  <Fill slot="toy" label="Blocks for a five-minute talk" cap={5} unit="min" room={0.5} blocks={[
+    { label: 'Who we are', size: 0.5, on: true },
+    { label: 'Our best idea on the robot', size: 1, on: true, must: 'Where’s the robot? Your best idea has to be in there.' },
+    { label: 'What failed, and what we learned', size: 1, must: 'You only talk about what went well. Judges want to hear how you got there.' },
+    { label: 'Every mechanism in detail', size: 2, on: true },
+    { label: 'What the robot does by itself', size: 0.5 },
+    { label: 'The people we helped', size: 1, must: 'The robot is in, but what about the people around you?' },
+    { label: 'All events of the year', size: 1.5, on: true },
+    { label: 'How the team goes on', size: 0.5 },
+  ]} says={{ empty: 'Choose the first block.', good: 'That fits, with {left} minutes to breathe. The rest is in the portfolio, and they can ask.', over: '{over} minutes too long. What can they also read in the portfolio?', room: 'Full to the last second. In the room everything takes longer, so keep half a minute free.' }} />
+
+  <Fragment slot="remember">
+
+  What you leave out isn’t lost. It becomes the answer to a question.
+
+  </Fragment>
+</Step>
+
+<Step id="start-with-something-they-ll-remember" title="Start with something they’ll remember">
+
+  The judges have heard ten teams before you. Read these four first sentences. After which one would you put down your pen and listen?
+
+  <Swap slot="toy" legend="First sentence" label="Four ways to begin a talk" views={[
+    { label: 'One', mood: 'bad', say: 'The start they hear all day. It’s not wrong, but it’s forgotten after a minute.' },
+    { label: 'Two', mood: 'good', say: 'A small story with a problem. Everybody wants to know how it goes on.' },
+    { label: 'Three', mood: 'bad', say: 'Big words that fit every team. Nobody can picture anything.' },
+    { label: 'Four', mood: 'good', say: 'Something to hold, and a riddle. All eyes are on you.' },
+  ]}>
+    <Say slot="0" text="Hello, we’re a team from Romania, and today we’re going to present our robot." />
+    <Say slot="1" text="Two weeks before our first meet, our robot threw every third ball back out." />
+    <Say slot="2" text="We’re passionate about innovation, teamwork and excellence." />
+    <Say slot="3" text="This wheel cost us three weeks. Please, take it in your hand." />
+  </Swap>
+
+  <Fragment slot="remember">
+
+  Say your name and your number too. Just not as the first thing.
+
+  </Fragment>
+</Step>
+
+<Step id="the-robot-is-your-best-slide" title="The robot is your best slide">
+
+  Don’t describe parts, touch them. For every sentence about the robot there should be a hand that points to it.
+
+  <Swap slot="toy" walk label="Four sentences and what the hands do" views={[
+    { label: '“This is our robot.”', say: 'Step aside, so everyone can see it. Then wait for a second.' },
+    { label: '“These rollers grab the ball.”', say: 'Hold a real ball against them and turn the wheel by hand.' },
+    { label: '“Here it gets its speed.”', say: 'Point with your whole hand, and stay there until the sentence is over.' },
+    { label: '“And this plate broke twice.”', say: 'Give them the broken one to hold. While they look at it, you tell the story.' },
+  ]}>
+    <Point slot="0" />
+    <Point slot="1" x={0.33} y={0.64} r={0.17} />
+    <Point slot="2" x={0.62} y={0.28} r={0.24} />
+    <Point slot="3" x={0.8} y={0.8} r={0.14} />
+  </Swap>
+
+  <Fragment slot="remember">
+
+  Bring old versions in a small box. A part in the hand is worth ten slides.
+
+  </Fragment>
+</Step>

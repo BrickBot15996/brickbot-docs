@@ -1,0 +1,7 @@
+---
+/** The robot, with a ring around what you're pointing at.  x, y, r: from 0 to 1 across the picture. Without them the whole robot counts. */
+import { box, lay } from '../lib/shots';
+interface Props { x?: number; y?: number; r?: number }
+const { x, y, r = 0.13 } = Astro.props, [bx, by, w, h] = box('bot-corner');
+---
+<svg viewBox={`${bx - 10} ${by - 10} ${w + 20} ${h + 20}`} aria-hidden="true"><g set:html={lay('bot-corner')} opacity={x === undefined ? 1 : 0.4} />{x !== undefined && y !== undefined && <g><clipPath id={`pt-${x}-${y}`}><circle cx={bx + x * w} cy={by + y * h} r={r * w} /></clipPath><g clip-path={`url(#pt-${x}-${y})`} set:html={lay('bot-corner')} /><circle cx={bx + x * w} cy={by + y * h} r={r * w} fill="none" stroke="#ffec17" stroke-width="6" /></g>}</svg>
