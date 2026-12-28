@@ -1,0 +1,42 @@
+---
+title: Never make the loop wait
+description: The rule that saves you the most trouble.
+---
+<Intro>
+
+The robot does everything in one loop: driving, aiming, collecting. If one part of the code stands still, all of them do.
+
+</Intro>
+
+<Step id="why-sleep-is-forbidden" title="Why sleep() is forbidden">
+
+  Sometimes a mechanism has to wait a moment. `sleep()` looks like the easy way. Try both while you’re driving.
+
+  <Play slot="toy" name="robot-froze" />
+
+  <Fragment slot="remember">
+
+  No `sleep()` and no long `while`. Use a command that waits, and the loop goes on.
+
+  </Fragment>
+</Step>
+
+<Step id="fast-loops" title="Fast loops">
+
+  Every question to a hub, and every order, is a message that takes time. Fewer messages make a faster loop.
+
+  <Play slot="toy" name="loop-rate" />
+
+  <Fragment slot="remember">
+
+  Read everything once, at the start of the loop. Only write when something has changed.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="What does our quickstart already do?">
+
+  It reads all encoders and digital sensors of a hub with a single message per loop. And its motors skip a change of power that’s too small to matter. Sensors on the I2C ports are not part of that single message, so each of them still costs extra time.
+
+  </Fold>
+  </Fragment>
+</Step>
