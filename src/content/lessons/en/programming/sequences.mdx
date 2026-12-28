@@ -1,0 +1,48 @@
+---
+title: One after another, or all at once
+description: Build a routine from small commands.
+---
+<Intro>
+
+Small commands are like bricks. Put them together in the right order, and the robot does something clever.
+
+</Intro>
+
+<Step id="sequential-and-parallel" title="Sequential and parallel">
+
+  A **sequential** group runs its commands one after another. A **parallel** group starts them all at once and is done when the last one is. Build a shot yourself.
+
+  <Play slot="toy" name="build-shot" />
+
+  <Fragment slot="remember">
+
+  Does the next job need the last one to be finished? Then it’s sequential. If not, do both at once and save time.
+
+  </Fragment>
+</Step>
+
+<Step id="the-real-shot" title="The real shot">
+
+  On our robot, one button starts the shot and the same button ends it. The flywheel turns during the whole match, so nobody has to wait for it.
+
+  <Run slot="toy" label="Our shooting sequence, line by line" ask="Start the shot, wait until it runs, and then end it." code={`new SequentialCommand("shoot",
+    new InstantCommand(() -> openStopper()),
+    new SleepCommand(FEED_DELAY),
+    new InstantCommand(() -> startFeeding()),
+    new SleepCommand(MIN_SHOOT_TIME)
+)
+
+new SequentialCommand("stop",
+    new InstantCommand(() -> closeStopper()),
+    new InstantCommand(() -> stopFeeding())
+)`} things={[['wheel', 'Flywheel', 'flywheel', 'spin'], ['gate', 'Stopper', 'servo-face'], ['belt', 'Intake and transfer', 'gecko-face', 'spin'], ['balls', 'Balls', 'ball-purple']]} start={{ wheel: '1.0', gate: 'closed', belt: '0', balls: '4' }} runs={[
+    { label: 'Press: shoot', steps: [[[2], 'The stopper opens first.', { gate: 'open', belt: '0', balls: '4' }], [[3], 'A short wait. If the balls came now, they’d hit the stopper and lose their speed.'], [[4], 'The way is free, so the rollers push the balls into the flywheel.', { belt: '1', balls: '2' }], [[5], 'A press during this time is ignored. That way nobody ends the shot too early.', { balls: '0' }]] },
+    { label: 'Press again: stop', steps: [[[9], 'The stopper closes…', { gate: 'closed' }], [[10], '…and the rollers stop in the very next moment. The intake stays off until the driver wants it.', { belt: '0', balls: '0' }]] },
+  ]} />
+
+  <Fragment slot="remember">
+
+  The names `FEED_DELAY` and `MIN_SHOOT_TIME` stand for numbers we tune on the real robot.
+
+  </Fragment>
+</Step>
