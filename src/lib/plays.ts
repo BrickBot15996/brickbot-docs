@@ -80,5 +80,7 @@ export const PLAYS = plays({
   'lose-grams': { file: 'better', view: '-240 -310 480 320', controls: [['tick', ['pockets', 'screws', 'brackets', 'cables', 'gearbox', 'axles']], ['out', ['sum']]] },
   'practice-curve': { file: 'better', view: '-108 -54 216 104', two: true, controls: [['slide', 'h', 0, 40, 0, 1, true], ['out', ['drive', 'make']]] },
   'field-drill': { file: 'better', view: '-108 -64 216 128', controls: [['pick', 'drill', ['stop', 'eight', 'fetch', 'call']]] },
+  // Programming
+  'git-tree': { file: 'code', view: '-108 -44 216 88', controls: [['go', ['branch', 'commit', 'push=x', 'merge=x', 'again=x']]] },
 });
 export type PlayName = keyof typeof PLAYS;

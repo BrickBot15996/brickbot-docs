@@ -1,0 +1,52 @@
+---
+title: Work together with Git
+description: Four people, one code, nothing lost.
+---
+<Intro>
+
+Git remembers every version of the code and who changed what. So you can try anything, because you can always go back.
+
+</Intro>
+
+<Step id="branch-commit-push" title="Branch, commit, push">
+
+  A **commit** is a saved version. A **branch** is your own line of versions, next to everybody else’s. Try the buttons.
+
+  <Play slot="toy" name="git-tree" />
+
+  <Fragment slot="remember">
+
+  Commit small and often. “Fix intake direction” is a good message. “Stuff” isn’t.
+
+  </Fragment>
+</Step>
+
+<Step id="when-two-people-change-the-same-line" title="When two people change the same line">
+
+  Then Git doesn’t know who’s right, and asks you. It’s called a **merge conflict**, and nothing is broken. This one is about how fast the intake turns.
+
+  <Swap slot="toy" label="Solving a merge conflict" views={[
+    { label: 'The conflict', say: 'Above the line is your version, below it is your teammate’s. Git added the marks.' },
+    { label: 'Keep mine', say: 'It works, but your teammate had a reason for 0.8. Did you ask?' },
+    { label: 'Keep theirs', say: 'Also possible. But then the new constant you added is gone.', mood: 'bad' },
+    { label: 'Use both', say: 'You talked for a minute: 0.8 is right because the balls jumped out, and the new line stays. That’s how it should go.', mood: 'good' },
+  ]}>
+  <Java slot="0" on={[1, 2, 3, 4]} code={`<<<<<<< HEAD
+public static double intakePower = 1.0;
+public static double ejectPower = -0.6;
+=======
+public static double intakePower = 0.8;
+>>>>>>> slower-intake`} />
+  <Java slot="1" code={`public static double intakePower = 1.0;
+public static double ejectPower = -0.6;`} />
+  <Java slot="2" code={`public static double intakePower = 0.8;`} />
+  <Java slot="3" code={`public static double intakePower = 0.8;
+public static double ejectPower = -0.6;`} />
+  </Swap>
+
+  <Fragment slot="remember">
+
+  Delete the marks, run the code once, then commit. Never solve a conflict by guessing.
+
+  </Fragment>
+</Step>
