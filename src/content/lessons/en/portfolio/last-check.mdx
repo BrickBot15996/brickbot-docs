@@ -1,0 +1,47 @@
+---
+title: The last check
+description: Fresh eyes find everything.
+---
+<Intro>
+
+After three weeks you can’t see your own mistakes any more. Somebody else can.
+
+</Intro>
+
+<Step id="read-it-like-a-judge" title="Read it like a judge">
+
+  Give the pages to someone who doesn’t know the robot. Every question they ask is a mistake on the page. Now it’s your turn: five things are wrong here.
+
+  <Spots slot="toy" find label="A page with five mistakes" ask="Tap the five mistakes." done="All five. Now read your own pages like this." spots={[
+    [42, 8, 'A typing mistake', '“Shoter”. In the title of all places! Read the big words twice, nobody else does.'],
+    [26, 18, 'A missing unit', '9 what? Metres, balls, seconds? A number without a unit says nothing.'],
+    [70, 18, 'A claim nobody can prove', '“The best shooter in the country”. Say what it can do, and leave the judging to the judges.'],
+    [50, 47, 'The wrong picture', 'The text is about the shooter, but this is a wheel of the drivetrain.'],
+    [45, 59, 'Two different numbers', 'Above it says 9, and here 8 of 10. A judge will ask which one is true.'],
+  ]}>
+    <Sheet title="Our shoter" foot="8" blocks={[{ big: '9', cap: 'from the far line', half: true }, { p: 'It’s the best shooter in the whole country.', half: true }, { pic: 'mecanum' }, { h: 'Test', p: 'From the far line it hits 8 of 10. We tested it with a full battery.' }]} />
+  </Spots>
+
+  <Fragment slot="remember">
+
+  One person for the facts, one for the language, and one who has never seen the robot.
+
+  </Fragment>
+</Step>
+
+<Step id="before-you-print" title="Before you print">
+
+  The last evening is always short. This list helps you to forget nothing. It remembers your ticks on this device.
+
+  <Ticks slot="toy" id="portfolio" label="The last list for the portfolio" groups={[
+    ['The pages', [['Team number on the cover', 'Big enough to find it in a pile.'], ['At most 15 pages plus the cover', 'Count them in the finished file, not in the design app.'], ['No text under 10 points', 'Also check labels and tables.'], ['No full names of students', 'Look at photos and shirts as well.'], ['AI is credited', 'If it helped you with the portfolio.']]],
+    ['The facts', [['Every number has a unit and a source', 'Someone in the team can explain each one.'], ['The same numbers everywhere', 'In the portfolio, in the talk and at the pit.'], ['Only this season', 'Older things only in a sentence, to show how you grew.']]],
+    ['File and paper', [['The PDF is under 15 MB', 'And it opens on another computer.'], ['A4 or US Letter', 'Print at 100%, or the small text gets even smaller.'], ['One copy for the judges, one for the pit', 'And one that stays in the bag, just in case.'], ['Someone turned every page', 'Printers like to swallow one.']]],
+  ]} />
+
+  <Fragment slot="remember">
+
+  Print two days earlier. The printer knows when you’re in a hurry.
+
+  </Fragment>
+</Step>
