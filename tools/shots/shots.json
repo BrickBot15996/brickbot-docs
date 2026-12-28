@@ -77,5 +77,22 @@
  "screw-side": {"take":"Left Wheel <6>.*M4 x 0.7mm \\(20mm\\) #0","view":"front","box":[[-170,-100],[44,110],[111,175]],"px":300},
  "nut-side": {"take":"2812-0004.*#0","view":"front","px":260},
  "chassis-side": {"take":"^Drivetrain","drop":"Part (62|32|48|49|50|51|3|2|27|28) #","view":"left","px":900},
- "bot-open": {"view":"left","drop":"Artifact|Part 62 |Part 32 |Part 5 |Part 4 #|Left Wheel|Right Wheel|3110-0001|REV Hub|Servo Hub|^Molded","box":[[-107,400],[0,500],[-300,300]]}
+ "bot-open": {"view":"left","drop":"Artifact|Part 62 |Part 32 |Part 5 |Part 4 #|Left Wheel|Right Wheel|3110-0001|REV Hub|Servo Hub|^Molded","box":[[-107,400],[0,500],[-300,300]]},
+ "bee-corner": {"file":"BioBuzz robot.gltf","view":"corner","px":1300},
+ "bee-back": {"file":"BioBuzz robot.gltf","view":"back","px":1100},
+ "bee-side": {"file":"BioBuzz robot.gltf","view":"left","px":1100},
+ "bee-top": {"file":"BioBuzz robot.gltf","view":"top","px":1100},
+ "bee-inside": {"file":"BioBuzz robot.gltf","view":"left","px":1300,"box":[[-60,45],[-50,500],[-50,500]],"drop":"Part (3|4|5|29|32|37|51|52|53|20) #|Motor|Hub \\("},
+ "bee-turret-top": {"file":"BioBuzz robot.gltf","take":"^X Contact","view":"top","pivot":[0,0,118],"turn":34,"px":900},
+ "bee-turret-side": {"file":"BioBuzz robot.gltf","take":"^X Contact","view":"left","pivot":[0,0,118],"turn":34,"px":900},
+ "bee-turret-corner": {"file":"BioBuzz robot.gltf","take":"^X Contact","view":"corner","px":900},
+ "bee-lane": {"file":"BioBuzz robot.gltf","view":"left","px":1300,"box":[[-60,45],[-50,185],[-50,345]],"drop":"Part (3|4|5|17|29|32|37|51|52|53|20) #|Motor|Hub \\(|Pollen|X Contact|Battery|/ Wheel #|1143|Part 4[4-7] #|1516"},
+ "bee-row": {"file":"BioBuzz robot.gltf","view":"left","px":300,"box":[[-60,45],[50,115],[345,398]],"drop":"Pollen|Belt","pivot":[0,83.6,373.3]},
+ "bee-roller": {"file":"BioBuzz robot.gltf","take":"/ Wheel #","view":"left","px":300,"box":[[-20,20],[135,150],[50,70]],"pivot":[0,144.3,59.3]},
+ "bee-wheel": {"file":"BioBuzz robot.gltf","take":"Flywheel","view":"left","px":400,"pivot":[-8.7,265.8,131],"turn":34},
+ "bee-ball": {"file":"BioBuzz robot.gltf","take":"Pollen","view":"left","px":300,"box":[[-50,50],[0,90],[300,340]],"pivot":[0,40.9,321.5]},
+ "bee-gate": {"file":"BioBuzz robot.gltf","take":"Part 17 #","view":"left","px":300},
+ "bee-gate-open": {"file":"BioBuzz robot.gltf","take":"Part 17 #","view":"left","px":300,"pivot":[68,0,94],"turn":60},
+ "bee-base-top": {"file":"BioBuzz robot.gltf","view":"top","pivot":[0,0,118],"px":900,"drop":"^X Contact|Pollen"},
+ "bee-shooter": {"file":"BioBuzz robot.gltf","take":"^X Contact","view":"left","pivot":[0,0,118],"turn":34,"px":900,"drop":"Flywheel|Plate left|Hood left|Motor|Servo|Belt|Pulley|Collar|Standoff E|Part (18|19|20) #|Left Guide"}
 }

@@ -94,7 +94,7 @@ export const PLAYS = plays({
   'servo-fight': { file: 'hardware', view: '-112 -50 224 100', two: true, controls: [['slide', 'offset', -4, 6, -2, 0.5, true], ['out', ['amps']]] },
   'ball-count': { file: 'hardware', view: '-108 -66 216 126', controls: [['out', ['count', 'intake', 'transfer']], ['go', ['add', 'take=x']]] },
   'intake-machine': { file: 'subsystems', view: '-108 -60 216 120', controls: [['out', ['intake', 'transfer', 'dropdown']], ['go', ['run', 'back=x', 'fourth=x', 'shot=x']]] },
-  'full-intake': { file: 'subsystems', view: '-120 -66 200 130', controls: [['tick', ['hold', 'full', 'raise'], ['hold', 'full', 'raise']], ['go', ['add', 'empty=x']]] },
+  'full-intake': { file: 'subsystems', view: '-114 -54 184 122', controls: [['tick', ['hold', 'full', 'raise'], ['hold', 'full', 'raise']], ['go', ['add', 'empty=x']]] },
   'mecanum-code': { file: 'mecanum', view: '-108 -62 216 124', controls: [['out', ['forward', 'sideways', 'turning_', 'fl', 'fr', 'bl', 'br']]] },
   'two-drivers': { file: 'subsystems', view: '-108 -62 216 124', two: true, controls: [['slide', 'heading', 0, 180, 180, 15, true], ['go', ['away', 'reset=x']]] },
   'done-yet': { file: 'commands', view: '-108 -50 216 100', controls: [['go', ['go']]] },

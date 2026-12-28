@@ -48,7 +48,7 @@ class ServoFight extends Toy {
 customElements.define('servo-fight', ServoFight);
 
 /** The four places a ball can sit, each with its break beam. Balls travel to the top, so the highest place fills first. */
-export const lane = () => `<path d="M-100 34L60 -34" stroke="#55524a" stroke-width="3" transform="translate(0 22)"/>${[0, 1, 2, 3].map((i) => `<g transform="translate(${-72 + i * 40} ${26 - i * 17})"><g data-ref="ball">${fit('ball-purple', 32)}</g><path data-ref="beam" d="M0 -25V24" stroke-width="2"/><circle data-ref="lamp" cy="-29" r="4.500"/><text class="lbl" y="-37">sensor${i + 1}</text></g>`).join('')}`;
+export const lane = () => `<path d="M-100 34L60 -34" stroke="#55524a" stroke-width="3" transform="translate(0 22)"/>${[0, 1, 2, 3].map((i) => `<g transform="translate(${-72 + i * 40} ${26 - i * 17})"><g data-ref="ball">${fit('bee-ball', 32)}</g><path data-ref="beam" d="M0 -25V24" stroke-width="2"/><circle data-ref="lamp" cy="-29" r="4.500"/><text class="lbl" y="-37">sensor${i + 1}</text></g>`).join('')}`;
 export const fill = (toy: Toy, n: number) => [0, 1, 2, 3].forEach((i) => { const on = i >= 4 - n; toy.$$('ball')[i]!.style.display = on ? '' : 'none'; toy.$$('beam')[i]!.style.stroke = on ? 'none' : '#ff5a3c'; toy.$$('lamp')[i]!.style.fill = on ? '#ffec17' : '#3a3933'; });
 class BallCount extends Toy {
   n = 0; drop = 1;

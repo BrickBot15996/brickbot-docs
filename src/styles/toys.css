@@ -269,7 +269,8 @@ one-number .sk-plate { fill: #636363 !important; stroke: #fff !important; } one-
 .spots:has(> svg) { width: 560px; } .spots > svg { display: block; width: 100%; }
 .things { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 45%), 1fr)); gap: 10px; min-width: 0; } .things > div { display: grid; justify-items: center; align-content: end; gap: 10px; padding: 14px 10px 12px; border: 1.5px solid var(--line); border-radius: var(--r-btn); transition: border-color 0.2s; } .things > div[data-on] { border-color: var(--yellow); } .things img { height: 84px; width: 100%; object-fit: contain; } .things [data-spin] img { width: 84px; } .things p { text-align: center; color: var(--ink-2); font-size: 0.95rem; line-height: 1.3; } .things b { display: block; font: 700 1.05rem/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--ink); } .things [data-on] b { color: var(--yellow); }
 /* black wheels on a black page */
-.things img[src*='gecko-face'], power-number image, ignores-me image, three-suspects [data-ref="scene"] > g:nth-of-type(3) image, build-shot [data-ref='belt'] image, full-intake :is([data-ref='roller'], [data-ref='belt']) image { filter: brightness(2.4); }
+.things img[src*='gecko-face'], power-number image, ignores-me image, three-suspects [data-ref="scene"] > g:nth-of-type(3) image, :is(build-shot, full-intake) :is([data-ref='roller'], [data-ref='belt']) image { filter: brightness(2.4); }
+build-shot :is([data-ref='gate'], [data-ref='aside']) image { filter: brightness(4) sepia(1) saturate(9) hue-rotate(-6deg); }
 .java .line[data-off] { opacity: 0.35; text-decoration: line-through; }
 @media (max-width: 480px) { .toy .drive__controls { grid-template-columns: 1fr; } }
 /* Portfolio pages on paper. Everything inside grows with the page. */
@@ -301,4 +302,4 @@ read-aloud .toy__controls + .buttons { margin-top: 18px; } question-deck .button
 .bench__top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px; align-items: center; } .bench__top > svg { width: 100%; } .bench__pic { min-height: 0; } .bench__pic img { max-height: 210px; } .bench__spot { visibility: hidden; } .bench__spot[data-on] { visibility: visible; }
 .bench { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; } .bench button { display: grid; grid-template-rows: 62px auto; justify-items: center; align-items: center; gap: 6px; padding: 10px 6px; border: 1.5px solid var(--line); border-radius: var(--r-sm); corner-shape: squircle; background: none; font-weight: 600; font-size: 0.95rem; line-height: 1.15; cursor: pointer; } .bench button:hover, .bench button[aria-pressed='true'] { border-color: var(--yellow); } .bench button img { max-width: 62px; max-height: 58px; width: auto; height: auto; }
 .hub__real { max-height: 170px; width: auto; margin: 0 auto 18px; }
-squeeze-ball image { filter: brightness(2.1); } squeeze-ball .toy__controls--two { grid-template-columns: 1fr; }
+squeeze-ball image[href*='gecko'] { filter: brightness(2.1); } squeeze-ball .toy__controls--two { grid-template-columns: 1fr; }

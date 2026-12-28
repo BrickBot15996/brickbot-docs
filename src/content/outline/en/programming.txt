@@ -111,7 +111,7 @@ Explains why buttons change states and never touch motors.
 [play] The intake machine :: States as circles, buttons as arrows. Press the buttons and follow the dot. {needs: the final button layout from the driver => shows the real buttons on the arrows}
 ## Four balls and stop
 Builds the real rule: four balls stop the intake and lift the front.
-[code] The full intake :: Feed balls to the real intake code. Break the rule by deleting a line and see what happens. {needs: a side view of the new intake from CAD => replaces the drawn ball lane with the real one}
+[code] The full intake :: Feed balls to the real intake code. Break the rule by deleting a line and see what happens.
 -- mecanum-code | Drive a mecanum robot | From two sticks to four motors.
 ## Mix the sticks
 Explains how forward, sideways and turn become four powers.

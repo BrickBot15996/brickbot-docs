@@ -9,7 +9,7 @@ shots = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 # where the camera looks to, and which way is up, in the robot's axes
 VIEWS = {'left': ((1, 0, 0), (0, 1, 0)), 'right': ((-1, 0, 0), (0, 1, 0)), 'front': ((0, 0, -1), (0, 1, 0)), 'back': ((0, 0, 1), (0, 1, 0)), 'top': ((0, -1, 0), (0, 0, 1)), 'under': ((0, 1, 0), (0, 0, 1)), 'corner': ((-.62, -.48, -.62), (0, 1, 0))}
 lin = lambda h: tuple((int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4))
-LOOKS = {'carbon': dict(color=(.035, .035, .038), rough=.36, coat=.6), 'printed': dict(color=(.045, .045, .048), rough=.55), 'aluminium': dict(color=(.74, .75, .77), metal=1, rough=.36), 'steel': dict(color=(.55, .55, .57), metal=1, rough=.26), 'rubber': dict(color=(.03, .03, .032), rough=.7), 'silicone': dict(color=(.30, .06, .62), rough=.42), 'poly': dict(color=(.85, .9, .95), rough=.05, alpha=.16)}
+LOOKS = {'carbon': dict(color=(.035, .035, .038), rough=.36, coat=.6), 'printed': dict(color=(.045, .045, .048), rough=.55), 'aluminium': dict(color=(.74, .75, .77), metal=1, rough=.36), 'steel': dict(color=(.55, .55, .57), metal=1, rough=.26), 'rubber': dict(color=(.03, .03, .032), rough=.7), 'silicone': dict(color=(.30, .06, .62), rough=.42), 'poly': dict(color=(.85, .9, .95), rough=.05, alpha=.16), 'poly-back': dict(color=(.85, .9, .95), rough=.05, alpha=.16), 'birch': dict(color=(.71, .49, .27), rough=.55)}
 
 def scene():
     bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.samples = 48; s.cycles.use_denoising = True; s.cycles.max_bounces = 5; s.render.film_transparent = True; s.view_settings.view_transform = 'Khronos PBR Neutral'
@@ -19,6 +19,16 @@ def scene():
 def material(key):
     k = LOOKS.get(key) or dict(color=lin(key[8:14]), rough=.42); m = bpy.data.materials.new(key); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (*k['color'], 1); b.inputs['Metallic'].default_value = k.get('metal', 0); b.inputs['Roughness'].default_value = k['rough']; b.inputs['Coat Weight'].default_value = k.get('coat', 0); b.inputs['Alpha'].default_value = k.get('alpha', 1); return m
+def decal(plate):
+    """The print on the back plate: a second face just outside it, as on last season's robot in tools/robot/render.py."""
+    n, up = z_up((0, 0, -1)), Vector((0, 0, 1)); right = up.cross(n); vs, faces, at = plate.data.vertices, [], []
+    for f in plate.data.polygons:
+        if f.normal.dot(n) > .9: faces.append(range(len(at), len(at) + len(f.vertices))); at += [vs[i].co + n * .0003 for i in f.vertices]
+    us, hs = [q.dot(right) for q in at], [q.z for q in at]; me = bpy.data.meshes.new('decal'); me.from_pydata(at, [], [tuple(f) for f in faces]); uv = me.uv_layers.new()
+    for l in me.loops: uv.data[l.index].uv = ((us[l.vertex_index] - min(us)) / (max(us) - min(us)), (hs[l.vertex_index] - min(hs)) / (max(hs) - min(hs)))
+    m = material('plastic-111111'); node, l = m.node_tree.nodes, m.node_tree.links; t = node.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(f'{os.path.abspath(src)}/decal-back.png'); b = node['Principled BSDF']; b.inputs['Coat Weight'].default_value = .3; b.inputs['Emission Strength'].default_value = .12
+    for i in ('Base Color', 'Emission Color'): l.new(t.outputs['Color'], b.inputs[i])
+    o = bpy.data.objects.new('decal', me); me.materials.append(m); bpy.context.scene.collection.objects.link(o); return o
 z_up = lambda v: Vector((v[0], -v[2], v[1]))
 
 boxes = {}
@@ -29,6 +39,8 @@ for name, shot in shots.items():
     spin = Matrix.Rotation(math.radians(shot.get('turn', 0)), 4, 'Z')  # about the vertical, for things that sit at an angle on the robot
     tip = Matrix.Rotation(math.radians(shot.get('roll', 0)), 4, look)
     pts = []
+    for o in list(parts):
+        if o.name.startswith('poly-back'): o.data.transform(o.matrix_world); o.parent = None; o.matrix_world = Matrix(); d = decal(o); d.data.transform(tip @ spin)
     for o in parts:
         key = o.name.split('.')[0]; o.data.transform(tip @ spin @ o.matrix_world); o.parent = None; o.matrix_world = Matrix(); o.data.materials.clear(); o.data.materials.append(material(key))
         bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.shade_smooth_by_angle(angle=math.radians(32)); o.select_set(False); pts += [v.co for v in o.data.vertices]

@@ -2,7 +2,7 @@ import { Toy, clamp, still } from '../lib/toy';
 import { put } from '../lib/shots';
 import { stick } from '../lib/stick';
 import { fieldToRobot } from '../lib/mecanum';
-import { fill, fit, lane } from './hardware';
+import { BALL, FLOOR, bee, beeTop, way } from './bee';
 
 const at = (el: Element, x: number, y: number, a = 0) => el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a.toFixed(2)})`);
 
@@ -25,18 +25,25 @@ class IntakeMachine extends Toy {
 customElements.define('intake-machine', IntakeMachine);
 
 class FullIntake extends Toy {
-  n = 0; fifth = false; a = 0; lift = 0;
+  n = 0; fifth = false; a = 0; lift = 0; way = Array(5).fill(-9 * BALL) as number[];
   setup() {
-    this.$('scene').innerHTML = `<path class="ground" d="M-118 62H78"/>${lane()}<g data-ref="next">${fit('ball-purple', 32)}</g><g data-ref="arm"><g data-ref="roller">${fit('gecko-face', 30)}</g></g><g transform="translate(66 -14)"><g data-ref="belt">${fit('gecko-face', 26)}</g><circle data-ref="hot" r="16" fill="#ff5a3c" style="filter:blur(4px)"/></g>`;
+    this.$('scene').innerHTML = `<path class="ground" d="M-118 62H78"/><g transform="translate(-110 ${62 - FLOOR * 0.34}) scale(.34)">${bee(5)}<circle data-ref="hot" cx="176.9" cy="-144.3" r="40" fill="#ff5a3c" style="filter:blur(9px)"/></g>`; this.$('aside').style.display = 'none';
     this.$('add').addEventListener('click', () => { if (this.n < 4) this.n++; else this.fifth = true; this.draw(); }); this.$('empty').addEventListener('click', () => { this.n = 0; this.fifth = false; this.draw(); this.status(this.t.ask!); }); this.onChange(() => { this.n = 0; this.fifth = false; this.draw(); this.status(this.t.ask!); }); this.draw(); this.status(this.t.ask!);
   }
   has(k: string) { return this.querySelector<HTMLInputElement>(`input[name="${k}"]`)!.checked; }
   /** The same rules as the code next to it. */
   get now() { const full = this.n === 4, stopped = full && this.has('full'); return { intake: stopped ? 0 : 1, transfer: stopped || (this.n > 0 && this.has('hold')) ? 0 : 1, up: full && this.has('raise') }; }
-  tick(dt: number) { const s = this.now, to = s.up ? 1 : 0; this.lift += (to - this.lift) * (still.matches ? 1 : Math.min(1, dt * 8)); if (!still.matches) this.a += dt * 260; const stalled = this.n > 0 && s.transfer > 0; this.place(); if (s.intake) this.$('roller').setAttribute('transform', `rotate(${this.a.toFixed(1)})`); if (s.transfer) this.$('belt').setAttribute('transform', `rotate(${(stalled ? Math.sin(this.a / 9) * 4 : this.a).toFixed(1)})`); return Math.abs(to - this.lift) > 0.01 || (!still.matches && !!(s.intake || s.transfer)); }
-  place() { at(this.$('arm'), -104, 10 - this.lift * 14); }
+  /** Where each ball belongs; the fifth is dragged under the front roller unless that is off and up. */
+  goal(i: number) { const s = this.now; return i < this.n ? -i * BALL : i === 4 && this.fifth ? (s.intake || !s.up ? -4 : -5.2) * BALL : -9 * BALL; }
+  tick(dt: number) {
+    const s = this.now, to = s.up ? 1 : 0, stalled = this.n > 0 && s.transfer > 0; let moving = false; this.lift += (to - this.lift) * (still.matches ? 1 : Math.min(1, dt * 8)); if (!still.matches) this.a += dt * 260;
+    this.way = this.way.map((w, i) => { const g = this.goal(i); if (g < -8 * BALL || still.matches) return g; const next = Math.min(g, w + dt * 900); moving ||= next !== g; return w > g ? g : next; }); this.place();
+    if (s.intake) at(this.$('roller'), 0, 0, this.a); if (s.transfer) this.$$('belt').forEach((b) => at(b, 0, 0, (stalled ? Math.sin(this.a / 9) * 4 : this.a) * (b.hasAttribute('data-back') ? -1 : 1)));
+    return moving || Math.abs(to - this.lift) > 0.01 || (!still.matches && !!(s.intake || s.transfer));
+  }
+  place() { at(this.$('row'), 373.3, -83.6 - this.lift * 14); this.$$('ball').forEach((b, i) => { const w = this.way[i]!; b.style.display = w < -8 * BALL ? 'none' : ''; at(b, ...way(w), w * 0.7); }); }
   draw() {
-    fill(this, this.n); const s = this.now, stalled = this.n > 0 && s.transfer > 0; at(this.$('next'), this.fifth && (s.intake || !s.up) ? -100 : -128, 46); this.$('next').style.display = this.fifth ? '' : 'none'; this.$('hot').style.opacity = stalled ? '.6' : '0'; this.place();
+    const s = this.now, stalled = this.n > 0 && s.transfer > 0; this.way = this.way.map((w, i) => this.goal(i) < -8 * BALL ? this.goal(i) : Math.max(w, -6 * BALL)); this.$('hot').style.opacity = stalled ? '.6' : '0'; this.place();
     const off = [...(this.has('hold') ? [] : [5, 6]), ...(this.has('full') ? [] : [9, 10]), ...(this.has('raise') ? [] : [11])]; this.querySelectorAll('.java .line').forEach((l, i) => l.toggleAttribute('data-off', off.includes(i + 1))); this.lines(...[2, 3, ...(this.n ? [5, 6] : []), ...(this.n === 4 ? [8, 9, 10, 11] : [])].filter((l) => !off.includes(l)));
     const say = this.n === 4 && s.intake ? 'fifth' : this.n === 4 && !s.up ? 'touch' : stalled ? 'stall' : this.fifth ? 'outside' : this.n === 4 ? 'done' : this.n === 1 ? 'top' : 'going'; if (this.n) this.status(this.t[say]!, ['fifth', 'touch', 'stall'].includes(say) ? 'bad' : ['done', 'outside'].includes(say) ? 'good' : 'plain'); this.wake();
   }
@@ -46,7 +53,7 @@ customElements.define('full-intake', FullIntake);
 class TwoDrivers extends Toy {
   static lazy = true; p = [[-62, 6], [30, 6]]; r = 0; f = 0; auto = 0;
   setup() {
-    this.$('scene').innerHTML = `${[-106, -14].map((x) => `<rect x="${x}" y="-46" width="88" height="104" rx="3" fill="#26251f"/><path class="thin" opacity=".5" d="M${x + 29.3} -46V58M${x + 58.6} -46V58M${x} -11.300H${x + 88}M${x} 23.300H${x + 88}"/>`).join('')}<text class="lbl" x="-62" y="-51">${this.t.robot}</text><text class="lbl" x="30" y="-51">${this.t.fieldc}</text>${[0, 1].map(() => `<g data-ref="bot">${put('bot-top', 0, 0, 0.055)}<path d="M0 -17V-25M-3.500 -21.500L0 -25L3.500 -21.500" class="hot" stroke-width="2" fill="none"/></g>`).join('')}<g data-ref="stick" transform="translate(92 34)" aria-label="${this.t.stick}"></g>`;
+    this.$('scene').innerHTML = `${[-106, -14].map((x) => `<rect x="${x}" y="-46" width="88" height="104" rx="3" fill="#26251f"/><path class="thin" opacity=".5" d="M${x + 29.3} -46V58M${x + 58.6} -46V58M${x} -11.300H${x + 88}M${x} 23.300H${x + 88}"/>`).join('')}<text class="lbl" x="-62" y="-51">${this.t.robot}</text><text class="lbl" x="30" y="-51">${this.t.fieldc}</text>${[0, 1].map(() => `<g data-ref="bot">${beeTop(23)}<path d="M0 -17V-25M-3.500 -21.500L0 -25L3.500 -21.500" class="hot" stroke-width="2" fill="none"/></g>`).join('')}<g data-ref="stick" transform="translate(92 34)" aria-label="${this.t.stick}"></g>`;
     stick(this.$<SVGGElement>('stick'), (r, u) => { this.r = r; this.f = u; this.go(); }, 11); this.onChange(() => { this.home(); this.draw(); this.status(this.t.ask!); }); this.$('away').addEventListener('click', () => { this.home(); this.auto = 0.9; this.go(); }); this.$('reset').addEventListener('click', () => { this.home(); this.draw(); }); this.draw(); this.status(this.t.ask!);
   }
   home() { this.p = [[-62, 6], [30, 6]]; }
