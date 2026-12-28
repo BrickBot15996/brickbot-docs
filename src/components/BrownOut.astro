@@ -1,0 +1,7 @@
+---
+import ToyBox from './ToyBox.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'brown');
+---
+<ToyBox tag="brown-out" t={t} view="-108 -48 216 100"><dl class="out"><div><dt>{t.ampsL}</dt><dd data-ref="amps"></dd></div><div><dt>{t.voltsL}</dt><dd data-ref="volts"></dd></div></dl><div class="fill__blocks" role="group" aria-label={t.limit}>{(['drive', 'intake', 'lift', 'fly'] as const).map((k) => <label><input type="checkbox" name={k} autocomplete="off" /><span><b>{t[k]}</b><small>{t[`${k}_n`]}</small></span></label>)}</div></ToyBox>
+<script>import '../toys/power';</script>

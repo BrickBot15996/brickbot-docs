@@ -1,0 +1,12 @@
+---
+/** A limited amount of something, and more wishes than fit.  blocks: `must` holds what you hear when it's left out. `says.good` may use {left}, `says.over` {over}. */
+import { strings } from '../i18n';
+interface Props { label: string; cap: number; unit: string; blocks: { label: string; size: number; must?: string; on?: boolean }[]; says: { empty: string; good: string; over: string; room?: string }; room?: number }
+const { label, cap, unit, blocks, says, room = 0 } = Astro.props, t = strings(Astro.currentLocale, 'cards');
+---
+<fill-up class="toy" data-t={JSON.stringify({ ...t, ...says, unit })} data-cap={cap} data-room={room} role="group" aria-label={label}>
+  <div class="fill"><p><b data-ref="sum"></b> <span>{t.of} {cap} {unit}</span></p><div class="fill__bar" aria-hidden="true">{blocks.map(() => <i data-ref="part" />)}</div></div>
+  <p class="toy__status" data-ref="status" aria-live="polite"></p>
+  <div class="fill__blocks">{blocks.map((b) => <label><input type="checkbox" data-ref="block" value={b.size} data-must={b.must} checked={b.on} autocomplete="off" /><span><b>{b.label}</b><small>{b.size} {unit}</small></span></label>)}</div>
+</fill-up>
+<script>import '../toys/cards';</script>

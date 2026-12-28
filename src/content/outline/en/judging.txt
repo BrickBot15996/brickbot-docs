@@ -9,7 +9,7 @@ Explains why judges come back, and what they want then.
 [play] A judge walks up :: They ask about one thing. Choose who answers, and see if the talk stays on topic.
 ## Always on
 Explains that kindness and calm get noticed all day.
-[explore] The pit, seen from outside :: A drawing of our pit. Tap what a visitor sees first, good and bad. {needs: one photo of your pit at a competition}
+[explore] The pit, seen from outside :: A drawing of our pit. Tap what a visitor sees first, good and bad. {needs: a photo of your pit at a competition => becomes the picture you tap, instead of a drawn table}
 -- what-they-look-for | What judges look for | They want a reason to pick you.
 ## Listen for the award
 Shows how the first question tells you which award it is about.
@@ -52,7 +52,7 @@ Explains how to say it honestly and bring in the right person.
 -- practise | Practise with cards | Fifteen minutes before every meeting.
 ## Draw a card
 Collects the questions we have been asked, and similar ones.
-[play] The question deck :: Draw a random question, choose a topic or a difficulty, and start the clock. {needs: questions you remember from past competitions}
+[play] The question deck :: Draw a random question, choose a topic or a difficulty, and start the clock. {needs: questions judges asked you at past competitions => go into the deck marked “asked for real”}
 ## The hard ones
 Prepares for "which award do you deserve?" and "anything else?".
 [explore] What they really want to know :: Turn over each hard question to see what is behind it.

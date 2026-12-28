@@ -6,12 +6,13 @@
  *   ~~ heading                      the lessons after it, until the next stage, are extra ones
  *   ## part of a lesson
  *   A sentence about what the text will say.
- *   [kind] visual :: what it does {needs: something from the team} {demo: name}
+ *   [kind] visual :: what it does {needs: something from the team => what it is for | another thing => what for} {demo: name}
  *   > go deeper | what it is about
  */
 export const KINDS = ['play', 'explore', 'watch', 'compare', 'fix', 'code'] as const;
 export type Kind = (typeof KINDS)[number];
-export interface Visual { kind: Kind; title: string; does: string; needs?: string; demo?: string }
+export interface Need { what: string; why: string }
+export interface Visual { kind: Kind; title: string; does: string; needs: Need[]; demo?: string }
 export interface Part { id: string; title: string; text: string; visuals: Visual[] }
 export interface Lesson { slug: string; title: string; summary: string; cover: string; extra: boolean; parts: Part[]; deeper: { title: string; text: string }[] }
 export interface Stage { id: string; title: string; text: string; cover: string; finish: string; extra: string; lessons: Lesson[] }
@@ -42,7 +43,8 @@ export function parseOutline(source: string, file = 'outline'): Course {
       const [, kind, title, body] = line.match(/^\[(\w+)\]\s*(.+?)\s*::\s*(.+)$/) ?? [];
       if (!KINDS.includes(kind as Kind)) return fail(`a visual looks like "[kind] title :: what it does", where kind is one of ${KINDS.join(', ')}`);
       const tag = (name: string) => body!.match(new RegExp(`\\{${name}:\\s*([^}]+)\\}`))?.[1]?.trim();
-      part.visuals.push({ kind: kind as Kind, title: title!, does: body!.replace(/\s*\{\w+:[^}]*\}\s*/g, ' ').trim(), needs: tag('needs'), demo: tag('demo') });
+      const needs = (tag('needs') ?? '').split('|').filter((n) => n.trim()).map((n) => { const [what, why] = n.split('=>').map((x) => x.trim()); if (!what || !why) fail('a need looks like "{needs: what => what it is for}"'); return { what: what!, why: why! }; });
+      part.visuals.push({ kind: kind as Kind, title: title!, does: body!.replace(/\s*\{\w+:[^}]*\}\s*/g, ' ').trim(), needs, demo: tag('demo') });
     } else part.text = `${part.text} ${line}`.trim();
   });
   if (!course) throw new Error(`${file}: the first line must describe the course (#)`);

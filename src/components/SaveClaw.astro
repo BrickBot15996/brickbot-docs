@@ -1,0 +1,8 @@
+---
+import ToyBox from './ToyBox.astro';
+import Segmented from './Segmented.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'save');
+---
+<ToyBox tag="save-claw" t={t} view="-108 -58 216 116"><Segmented name="how" legend={t.how} value="none" options={(['none', 'soft', 'slip', 'fold'] as const).map((v) => ({ value: v, label: t[v] }))} /><div class="buttons"><button class="btn btn--primary btn--sm" type="button" data-ref="go">{t.go}</button></div></ToyBox>
+<script>import '../toys/power';</script>

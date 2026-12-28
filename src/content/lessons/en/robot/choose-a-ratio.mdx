@@ -1,0 +1,68 @@
+---
+title: Pick a motor and a ratio
+description: Work out the ratio instead of guessing it.
+---
+<Intro>
+
+You know how heavy it is and how fast it should move. The rest is a short calculation, and it saves you from building the wrong thing first.
+
+</Intro>
+
+<Step id="trade-speed-for-strength" title="Trade speed for strength">
+
+  A small gear on the motor and a big one on the spool: slower, but stronger. Find the fastest way to lift each brick.
+
+  <LiftLab slot="toy" />
+
+  <Fragment slot="remember">
+
+  Too fast a ratio and it stalls. Too strong a ratio and it crawls. The best one is where the motor runs at about half speed.
+
+  </Fragment>
+</Step>
+
+<Step id="work-it-out" title="Work it out">
+
+  For a **slide**, you need three numbers: the weight, how far it goes, and the spool. The table tries every motor for you.
+
+  For a **flywheel**, start from how fast the ball should leave.
+
+  <Fragment slot="toy">
+  <RatioCalc />
+  <FlyCalc />
+  </Fragment>
+
+  <Fragment slot="remember">
+
+  Pick the fastest motor that uses half of its strength or less.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="How do I do it by hand?">
+
+  1. Torque needed = weight × spool radius. 4 kg on a 2 cm radius is 8 kg·cm.
+  2. Add a quarter for friction: about 10.
+  3. Double it, so the motor works at half its strength: 20 kg·cm.
+  4. Take the fastest motor that has at least that much. The 312 RPM one has 24.
+
+  </Fold>
+  <Fold q="What if no motor fits?">
+
+  Change the spool first: half the diameter needs half the torque. Then add gears or a belt between the motor and the spool. Two motors on one shaft also work, and share the current.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="leave-some-room" title="Leave some room">
+
+  The real thing is always slower than the calculation. The string rubs, the slides rub, and the battery isn’t full.
+
+  <PaperReal slot="toy" />
+
+  <Fragment slot="remember">
+
+  If it only just works on paper, it won’t work on the robot.
+
+  </Fragment>
+</Step>

@@ -6,7 +6,7 @@ Lists what to install, and what each program is for.
 [explore] What talks to what :: Laptop, Control Hub, Driver Station and gamepad, with the connections between them. Tap one to see its job.
 ## Get the quickstart
 Shows how to clone the team's quickstart and open it.
-[watch] Clone, open, wait for Gradle :: The clicks in order, with the usual error messages and their fixes. {needs: screenshots from one installation}
+[watch] Clone, open, wait for Gradle :: The clicks in order, with the usual error messages and their fixes. {needs: screenshots from one installation => show the real windows next to each step}
 -- the-project | Find your way around the project | Lots of folders, and you will only touch two of them.
 ## Two folders that matter
 Shows where the season's code lives, and where the quickstart framework lives.
@@ -166,7 +166,7 @@ Shows how full power below a threshold brings the speed back sooner.
 -- panels | Tune live with Panels | Change numbers while the robot runs.
 ## See and change
 Shows how a constants class appears in Panels, and how graphs help.
-[explore] A tour of Panels :: The real dashboard with spots to tap: fields, graphs, field view, gamepad. {needs: screenshots of Panels with this season's robot}
+[explore] A tour of Panels :: The real dashboard with spots to tap: fields, graphs, field view, gamepad. {needs: a screenshot of Panels with this season’s robot => becomes the dashboard you tap, instead of a drawn one}
 ## Not at competitions
 Explains why the robot must work the same without the dashboard.
 [play] Switch it off :: Pull the plug on the dashboard and see which code still works.
@@ -191,7 +191,7 @@ Covers constant, changing and path-following heading.
 -- tune-pedro | Tune Pedro Pathing | An hour of tuning saves a week of guessing.
 ## In this order
 Lists the tuners and what each one measures.
-[explore] The tuning road :: Every tuner in order, with what the robot will do, how much space it needs and what a good result looks like. {needs: your tuned values and the order you use}
+[explore] The tuning road :: Every tuner in order, with what the robot will do, how much space it needs and what a good result looks like. {needs: your tuned Pedro values and the order you tune in => shown as an example of a good result at each stop}
 ## Good or bad?
 Shows what a badly tuned robot looks like on the field.
 [fix] Which number is wrong? :: The robot overshoots, wobbles or cuts corners. Match each one with its cause.

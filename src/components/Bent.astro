@@ -1,0 +1,11 @@
+---
+/** A slide that ran into a wall, and what gave way. n: 0 the rails, 1 the string, 2 the motor turned back, 3 a soft tip. */
+import { box, url } from '../lib/shots';
+interface Props { n: number }
+const { n } = Astro.props, [x, y, w, h] = box('chassis-side'), back = n === 2 ? 26 : 0;
+---
+<svg viewBox="-108 -46 216 108" aria-hidden="true"><path class="ground" d="M-104 52H104" /><path d="M88 -40H102V52H88Z" class="solidpart" /><image href={url('chassis-side')} x={x} y={y} width={w} height={h} transform="translate(-68 52) scale(.2)" />
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-84 -12H-14" stroke="#8f8d86" stroke-width="6" /><path d={n === 0 ? 'M-34 -12Q10 -14 28 -30' : `M${-34 - back} -12H28`} stroke="#c9c5b8" stroke-width="5" /><path d={n === 0 ? 'M20 -24Q50 -40 86 -6' : `M${14 - back} -12H${n === 3 ? 70 : 86}`} stroke="#e4e2da" stroke-width="4" />
+    {n === 3 && <path d="M70 -12Q78 -26 86 -18T84 0" class="hot" stroke-width="4" />}
+    <path class={n === 1 ? 'bad' : 'thin'} stroke-width="1.5" d={n === 1 ? 'M-84 -20H-26q8 4 4 12M4 -20q-6 8 2 14M8 -20H60' : ''} />
+    {n === 2 && <path class="hot" stroke-width="3" d="M52 -28H18M26 -35L18 -28L26 -21" />}</g></svg>

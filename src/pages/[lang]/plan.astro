@@ -4,23 +4,27 @@ import Base from '../../layouts/Base.astro';
 import KindArt from '../../components/KindArt.astro';
 import { strings } from '../../i18n';
 import { KINDS } from '../../lib/outline';
-import { LANGS, courses, lessonsOf } from '../../lib/courses';
+import { LANGS, courses, lessonsOf, works } from '../../lib/courses';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.currentLocale!, kinds = strings(lang, 'kinds'), all = courses(lang), places = all.flatMap(lessonsOf);
-const visuals = places.flatMap((p) => p.lesson.parts.flatMap((part) => part.visuals.map((v) => ({ ...p, part, v })))), needs = visuals.filter((x) => x.v.needs);
+const visuals = places.flatMap((p) => p.lesson.parts.flatMap((part) => part.visuals.map((v) => ({ ...p, part, v, ok: works(lang, p.course.id, p.lesson.slug, v) })))), working = visuals.filter((x) => x.ok), open = visuals.filter((x) => x.v.needs.length);
+/** The same thing often helps several visuals, so the list goes by thing. The ones that hold a visual back come first. */
+const things = new Map<string, (typeof visuals[number] & { why: string })[]>();
+for (const x of open) for (const n of x.v.needs) things.set(n.what, [...(things.get(n.what) ?? []), { ...x, why: n.why }]);
+const needs = [...things].sort(([, a], [, b]) => Number(a.every((x) => x.ok)) - Number(b.every((x) => x.ok)) || b.length - a.length);
 const what: Record<string, string> = { play: 'You drag, slide or tap something and it reacts.', explore: 'You open it up or tap its parts to see what they are.', watch: 'A short loop or a few steps. Nothing to do but look.', compare: 'Two or more versions side by side, or one slider between them.', fix: 'Something is broken and you work out why.', code: 'Real code next to the thing it moves.' };
 ---
 <Base title="The whole plan" description="Every lesson and visual planned for BrickDocs, and what the team needs to provide.">
   <div class="plan">
     <h1>The whole plan</h1>
-    <p class="plan__lead">{places.length} lessons and {visuals.length} visuals. Every lesson has its own page with the visuals described in place.</p>
+    <p class="plan__lead">{places.length} lessons and {visuals.length} visuals. {working.length} visuals work already, and {working.filter((x) => !x.v.needs.length).length} of those are finished.</p>
     <h2>Kinds of visuals</h2>
     <ul class="plan__kinds">{KINDS.map((k) => <li><KindArt kind={k} small /><b>{kinds[k]}</b><span>{what[k]}</span><i>{visuals.filter((x) => x.v.kind === k).length}</i></li>)}</ul>
     <h2 id="needs">What we need from the team</h2>
-    <p>{needs.length} of the {visuals.length} visuals need something first. The rest can be made with what we already have.</p>
-    <ul class="plan__needs">{needs.map(({ course, lesson, part, v }) => <li><b>{v.needs![0]!.toUpperCase() + v.needs!.slice(1)}</b><a href={`/${lang}/${course.id}/${lesson.slug}#${part.id}`}>{lesson.title}: {v.title}</a></li>)}</ul>
+    <p>{needs.length} things, for {open.length} visuals. {open.filter((x) => !x.ok).length} of those visuals can’t start without them. The others work with a drawing or an estimate for now, and get the real thing when it’s here.</p>
+    <ul class="plan__needs">{needs.map(([thing, list]) => <li><b>{thing}</b><ul>{list.map((x) => <li><a href={`/${lang}/${x.course.id}/${x.lesson.slug}#${x.part.id}`}>{x.lesson.title}: {x.v.title}</a><span>{x.why}</span><i data-ok={x.ok}>{x.ok ? 'works for now' : 'waiting'}</i></li>)}</ul></li>)}</ul>
     {all.map((c) => <section><h2><a href={`/${lang}/${c.id}`}>{c.title}</a></h2>
       {c.stages.map((s) => <details><summary><b>{s.title}</b><span>{s.lessons.length} lessons</span></summary>
-        <ul>{s.lessons.map((l) => <li><a href={`/${lang}/${c.id}/${l.slug}`}>{l.title}</a><ul>{l.parts.map((p) => <li><p>{p.text}</p>{p.visuals.map((v) => <p class="plan__visual"><KindArt kind={v.kind} small /><span><b>{v.title}.</b> {v.does}</span></p>)}</li>)}{l.deeper.map((d) => <li><p>Go deeper: {d.title}. {d.text}</p></li>)}</ul></li>)}</ul></details>)}</section>)}
+        <ul>{s.lessons.map((l) => <li><a href={`/${lang}/${c.id}/${l.slug}`}>{l.title}</a><ul>{l.parts.map((p) => <li><p>{p.text}</p>{p.visuals.map((v) => <p class="plan__visual"><KindArt kind={v.kind} small /><span><b>{v.title}.</b> {v.does} <i data-ok={works(lang, c.id, l.slug, v)}>{!works(lang, c.id, l.slug, v) ? (v.needs.length ? 'waiting' : 'to build') : v.needs.length ? 'works for now' : 'finished'}</i></span></p>)}</li>)}{l.deeper.map((d) => <li><p>Go deeper: {d.title}. {d.text}</p></li>)}</ul></li>)}</ul></details>)}</section>)}
   </div>
 </Base>

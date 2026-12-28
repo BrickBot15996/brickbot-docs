@@ -1,0 +1,12 @@
+---
+import Segmented from './Segmented.astro';
+import Shot from './Shot.astro';
+import Slider from './Slider.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'flycalc');
+---
+<fly-calc class="toy" data-t={JSON.stringify(t)} role="group" aria-label={t.label}>
+  <div class="toy__side"><Shot name="s-gecko" class="calc__pic" /><div><Slider name="v" label={t.v} min={3} max={12} step={0.5} value={7} low="3 m/s" high="12 m/s" out="vOut" /><Segmented name="mm" legend={t.wheel} value="72" options={[{ value: '48', label: '48 mm' }, { value: '72', label: '72 mm' }, { value: '96', label: '96 mm' }]} /><dl class="out"><div><dt>{t.rpmL}</dt><dd data-ref="rpm"></dd></div><div><dt>{t.ratioL}</dt><dd data-ref="ratio"></dd></div></dl></div></div>
+  <p class="toy__status" data-ref="status" aria-live="polite"></p><p class="toy__small">{t.small}</p>
+</fly-calc>
+<script>import '../toys/power';</script>

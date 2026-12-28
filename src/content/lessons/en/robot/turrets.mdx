@@ -1,0 +1,40 @@
+---
+title: Turrets
+description: Aim without turning the robot.
+---
+<Intro>
+
+With a turret, the driver can keep driving while the robot keeps aiming. It’s one of the hardest mechanisms to build, and one of the most fun to watch.
+
+</Intro>
+
+<Step id="a-ring-that-turns" title="A ring that turns">
+
+  The whole shooter stands on one big bearing with a gear around it. The balls come up through the hole in the middle.
+
+  <Swap slot="toy" walk label="The turret, lifted off layer by layer" views={[
+    { label: 'The whole turret', say: 'Everything you see here turns together.', pic: 'turret-corner' },
+    { label: 'The motors', say: 'Even the flywheel motors ride along. That’s why the ring has to be strong.', pic: 'turret-motors' },
+    { label: 'The base', say: 'A plate carries it all. It’s screwed to the ring in many places, so it can’t bend.', pic: 'turret-base' },
+    { label: 'The ring', say: 'And this carries the base. A small gear next to it turns the ring, and everything on top follows.', pic: 'turret-ring' },
+  ]} />
+
+  <Fragment slot="remember">
+
+  A big ring with a small gear is slow and strong. For aiming, strong isn’t enough: it must have no play.
+
+  </Fragment>
+</Step>
+
+<Step id="wires-don-t-like-turning" title="Wires don’t like turning">
+
+  The motors on the turret need wires, and wires wind up. So a turret can’t turn forever. At some point it has to swing back the long way.
+
+  <Play slot="toy" name="rip-cable" />
+
+  <Fragment slot="remember">
+
+  Let it turn a little further than half a turn each way. Then it doesn’t swing back and forth right at the limit.
+
+  </Fragment>
+</Step>

@@ -12,6 +12,12 @@ export abstract class Toy extends HTMLElement {
 
   connectedCallback() {
     this.t = JSON.parse(this.dataset.t ?? '{}');
+    if ((this.constructor as typeof Toy).lazy) { this.soon = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; this.soon!.disconnect(); this.boot(); this.dataset.ready = ''; }, { rootMargin: '900px' }); this.soon.observe(this); }
+    else this.boot();
+  }
+  /** For toys full of pictures: set up only when the reader gets near, so a long lesson doesn't load them all at once. */
+  static lazy = false;
+  private boot() {
     this.setup();
     this.watcher = new IntersectionObserver(([e]) => { this.seen = e.isIntersecting; this.wake(); }, { rootMargin: '80px' });
     this.watcher.observe(this);
@@ -53,6 +59,8 @@ export abstract class Toy extends HTMLElement {
     const el = this.querySelector<HTMLInputElement>(`input[data-name="${name}"]:is([type="range"], :checked)`)!;
     return el.value;
   }
+  /** Light these lines (from 1) of the toy's code. */
+  lines(...on: number[]) { this.querySelectorAll('.java .line').forEach((l, i) => l.toggleAttribute('data-on', on.includes(i + 1))); }
   onChange(fn: () => void) { this.addEventListener('input', fn); }
 }
 

@@ -1,0 +1,8 @@
+---
+import ToyBox from './ToyBox.astro';
+import Slider from './Slider.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'paper');
+---
+<ToyBox tag="paper-real" t={t} view="-108 -62 216 128"><Slider name="loss" label={t.loss} min={0} max={50} step={5} value={25} low={t.low} high={t.high} out="lossOut" /><div class="buttons"><button class="btn btn--primary btn--sm" type="button" data-ref="go">{t.go}</button></div></ToyBox>
+<script>import '../toys/power';</script>

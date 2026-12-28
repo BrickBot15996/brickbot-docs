@@ -1,0 +1,8 @@
+---
+/** What a visual still needs before it is finished, and what for. Sits right under the visual; the same list, sorted by thing, is on the plan page. */
+import { strings } from '../i18n';
+import type { Need } from '../lib/outline';
+interface Props { needs: Need[]; title: string }
+const { needs, title } = Astro.props, t = strings(Astro.currentLocale, 'ui');
+---
+<aside class="finish" aria-label={`${t.toFinish} ${title}`}><b>{t.toFinish}</b><ul>{needs.map((n) => <li><strong>{n.what}</strong><span>{n.why}</span></li>)}</ul></aside>

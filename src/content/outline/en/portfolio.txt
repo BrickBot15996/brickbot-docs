@@ -28,7 +28,7 @@ Gives the note for robot work: problem, options, decision, result, next step.
 [play] Fill one in :: A messy story from the workshop. Pull the facts into the five lines.
 ## Photos that help
 Explains what to photograph, and why every prototype counts.
-[compare] The photo you need :: Two photos of the same test. One of them can go in the portfolio. {needs: two photos of the same prototype, one good and one bad}
+[compare] The photo you need :: Two photos of the same test. One of them can go in the portfolio. {needs: two photos of the same prototype, one good and one bad => take the place of the two renders}
 -- numbers | Numbers you can defend | A judge will ask how you know.
 ## Measure the robot
 Shows which numbers are worth writing down during tests.
@@ -40,7 +40,7 @@ Explains reached, mentored, started and the other official words.
 -- tell-the-engineering | Tell the engineering | Problem, choice, proof.
 ## Why this and not that
 Shows how to present a choice between ideas.
-[explore] One page, opened up :: A finished mechanism page. Tap each area to see the job it does. {needs: one page from a past portfolio}
+[explore] One page, opened up :: A finished mechanism page. Tap each area to see the job it does. {needs: a mechanism page from a past portfolio => takes the place of the page we made up}
 ## Versions
 Explains how to show several versions in one row.
 [compare] A row of versions :: The same story as a paragraph and as a strip of pictures.

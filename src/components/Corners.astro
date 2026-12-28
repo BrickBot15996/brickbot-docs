@@ -1,0 +1,6 @@
+---
+/** The drivetrain from above, for tapping its corners. */
+import { box, url, type ShotName } from '../lib/shots';
+const at = (name: ShotName) => { const [x, y, width, height] = box(name); return { x, y, width, height, href: url(name) }; };
+---
+<svg viewBox="-190 -190 380 380" class="corners" aria-hidden="true"><image {...at('chassis-top')} />{[[-146, -111], [146, -111], [-146, 114], [146, 114]].map(([x, y], i) => <g transform={`translate(${x} ${y})${i % 2 ? '' : ' scale(-1 1)'}${i === 0 ? ' rotate(7)' : ''}`}><image {...at(i < 2 ? 'wheel-top-a' : 'wheel-top-b')} /></g>)}</svg>

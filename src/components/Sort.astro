@@ -1,0 +1,14 @@
+---
+/** Cards that come one by one; you say where each belongs and hear why.  cards: [text, right bin (0…), why, picture?] */
+import { url, type ShotName } from '../lib/shots';
+import { strings } from '../i18n';
+interface Props { label: string; bins: string[]; cards: [text: string, bin: number, why: string, pic?: ShotName][]; code?: boolean; ask?: string }
+const { label, bins, cards, code, ask } = Astro.props, t = strings(Astro.currentLocale, 'cards');
+---
+<sort-cards class="toy" data-t={JSON.stringify(t)} data-cards={JSON.stringify(cards.map(([text, bin, why, pic]) => ({ text, bin, why, pic: pic && url(pic) })))}>
+  <div class="sort" role="group" aria-label={label}><p class="sort__count" data-ref="count"></p><img data-ref="pic" alt="" hidden /><p class:list={['sort__text', code && 'sort__text--code']} data-ref="text" aria-live="polite"></p></div>
+  <div class="sort__bins" style={`--n: ${bins.length}`}>{bins.map((b, i) => <button type="button" data-ref="bin" data-bin={i}>{b}</button>)}</div>
+  <p class="toy__status" data-ref="status" aria-live="polite">{ask}</p>
+  <button class="btn btn--primary btn--sm" type="button" data-ref="next" disabled>{t.next}</button>
+</sort-cards>
+<script>import '../toys/cards';</script>

@@ -1,0 +1,7 @@
+---
+/** The top of a lesson: its title and picture from the outline, with the lesson's own opening line in the slot. */
+import Cover from './Cover.astro';
+import { courses } from '../lib/courses';
+const [lang, course, slug] = Astro.url.pathname.split('/').filter(Boolean), lesson = courses(lang).find((c) => c.id === course)!.stages.flatMap((s) => s.lessons).find((l) => l.slug === slug)!;
+---
+<div class="intro intro--lesson"><div class="intro__text"><h1>{lesson.title}</h1><slot /></div>{lesson.cover !== 'none' && <Cover name={lesson.cover} />}</div>

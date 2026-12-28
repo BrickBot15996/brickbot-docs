@@ -1,0 +1,15 @@
+---
+/** Put the steps in order by tapping them.  steps in the right order: [text, what you hear when it is tapped too early] */
+import { strings } from '../i18n';
+interface Props { label: string; steps: [text: string, early: string][]; done: string }
+const { label, steps, done } = Astro.props, t = strings(Astro.currentLocale, 'cards'), n = steps.length;
+// always the same mix, and never the right order
+const mixed = steps.map((s, i) => ({ s, i })).sort((a, b) => ((a.i * 7 + 3) % (n + 0.5)) - ((b.i * 7 + 3) % (n + 0.5)));
+---
+<put-in-order class="toy" data-t={JSON.stringify({ ...t, done })} role="group" aria-label={label}>
+  <ol class="order" data-ref="list">{steps.map(() => <li data-ref="slot" />)}</ol>
+  <p class="toy__status" data-ref="status" aria-live="polite">{t.first}</p>
+  <div class="order__mix">{mixed.map(({ s: [text, early], i }) => <button type="button" data-ref="step" data-i={i} data-early={early}>{text}</button>)}</div>
+  <button class="btn btn--ghost btn--sm" type="button" data-ref="again">{t.again}</button>
+</put-in-order>
+<script>import '../toys/cards';</script>

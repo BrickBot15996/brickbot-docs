@@ -1,0 +1,75 @@
+---
+title: Arms and virtual four-bars
+description: Swing something over the robot and keep it pointing the right way.
+---
+<Intro>
+
+A slide goes up and down. An arm goes over. It’s often the shortest way from the front of the robot to the back.
+
+</Intro>
+
+<Step id="an-arm-is-a-lever" title="An arm is a lever">
+
+  The further out the weight, the harder it is to hold. That pull has a name: **torque**. It’s the weight times the distance.
+
+  <Play slot="toy" name="hold-out" />
+
+  <Fragment slot="remember">
+
+  Size the motor for the arm held flat. That’s the worst moment.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Which motor can hold it?">
+
+  Take the number from the toy and divide it by what the motor gives. A 312 RPM motor stalls at about 24 kg·cm, and you should use less than half of that. So 35 kg·cm needs a ratio of at least 3:1. The arm itself weighs something too.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="the-virtual-four-bar" title="The virtual four-bar">
+
+  When an arm swings, the claw at its end tilts with it. A belt can turn it back. One pulley is fixed to the robot and never turns. The other one is on the claw.
+
+  <Play slot="toy" name="keep-level" />
+
+  <Fragment slot="remember">
+
+  Two equal pulleys, one of them fixed. That’s all a virtual four-bar is.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="What if the claw should tilt?">
+
+  Turn the pulley you thought was fixed. Put it on its own servo and you can tilt the claw at any arm position.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="the-real-four-bar" title="The real four-bar">
+
+  Two equal bars, one above the other, do the same without a belt. It’s simple and stiff, but it takes more room and can’t swing all the way over.
+
+  <Play slot="toy" name="belt-bars" />
+
+  <Fragment slot="remember">
+
+  Use bars for a short, strong move. Use the belt to go over the top.
+
+  </Fragment>
+</Step>
+
+<Step id="let-a-spring-do-the-work" title="Let a spring do the work">
+
+  A motor that holds an arm up gets hot and drains the battery, without moving anything. A spring or a rubber band can hold it for free.
+
+  <Play slot="toy" name="add-spring" />
+
+  <Fragment slot="remember">
+
+  The right spring makes the arm float: let go of it, and it stays where it is.
+
+  </Fragment>
+</Step>

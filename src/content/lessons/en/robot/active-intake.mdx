@@ -1,0 +1,72 @@
+---
+title: The Into the Deep intake
+description: A small active intake that grabs a sample from the pile.
+---
+<Intro>
+
+In Into the Deep, the samples were bricks lying in a pile, in three colours, in the middle of the field. You had to reach in, take the right one and get out fast.
+
+</Intro>
+
+<Step id="reach-drop-grab" title="Reach, drop, grab">
+
+  An **active** intake has something that spins and pulls. You don’t have to aim exactly, you just have to touch.
+
+  Go through one cycle.
+
+  <Play slot="toy" name="one-cycle" />
+
+  <Fragment slot="remember">
+
+  Travel high, work low. The intake is only down while it grabs.
+
+  </Fragment>
+</Step>
+
+<Step id="rollers-and-tubing" title="Rollers and tubing">
+
+  Short pieces of surgical tubing on a shaft act like fingers. They bend around whatever they touch, so it doesn’t matter which way the sample lies.
+
+  Find a length and a speed that work.
+
+  <Play slot="toy" name="tube-length" />
+
+  <Fragment slot="remember">
+
+  The tubing should bend when it touches, and be straight again before its next turn.
+
+  </Fragment>
+</Step>
+
+<Step id="grab-only-the-right-one" title="Grab only the right one">
+
+  A colour sensor looks at each sample as it comes in. The robot decides faster than a driver could.
+
+  <Play slot="toy" name="yes-no" />
+
+  <Fragment slot="remember">
+
+  Put the sensor where the sample always passes close by. Colours are only reliable up close.
+
+  </Fragment>
+</Step>
+
+<Step id="how-it-breaks" title="How it breaks">
+
+  The rollers stopped and a sample is stuck halfway in. What do you do?
+
+  <Swap slot="toy" label="A jammed intake and four things to try" views={[
+    { label: 'What happened', say: 'Two samples went in side by side, and the opening is as wide as one. They hold each other tight.', mood: 'bad' },
+    { label: 'Push harder', say: 'More power only presses them together harder. The motor stalls and gets hot.', mood: 'bad' },
+    { label: 'Reverse', say: 'Half a second backwards and both fall out. Then go in again. This is why every intake needs a reverse button.', mood: 'good' },
+    { label: 'Prevent it', say: 'A narrower mouth lets only one in. And when the motor’s current jumps, the code can reverse by itself, before the driver even notices.', mood: 'good' },
+  ]}>
+    <Jam slot="0" n={0} /><Jam slot="1" n={1} /><Jam slot="2" n={2} /><Jam slot="3" n={3} />
+  </Swap>
+
+  <Fragment slot="remember">
+
+  Every intake jams sooner or later. Good ones get free by themselves.
+
+  </Fragment>
+</Step>

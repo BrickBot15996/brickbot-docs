@@ -7,6 +7,8 @@ import Visual from '../../../components/Visual.astro';
 import { strings } from '../../../i18n';
 import { dives } from '../../../lib/dives';
 import { LANGS, courses, lessonsOf, written } from '../../../lib/courses';
+/** Every component, by name, so a lesson can use them without importing each one. */
+const parts = Object.fromEntries(Object.entries(import.meta.glob<{ default: any }>('../../../components/*.astro', { eager: true })).map(([f, m]) => [f.split('/').at(-1)!.slice(0, -6), m.default]));
 export async function getStaticPaths() {
   return (await Promise.all(LANGS.map(async (lang) => {
     const done = await written(lang);
@@ -20,7 +22,7 @@ if (!page && !lesson.parts.length) throw new Error(`The lesson "${lesson.slug}" 
 ---
 <Base title={lesson.title} description={page?.data.description ?? lesson.summary} course={course.id}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href={`/${lang}/${course.id}`}>{course.title}</a><a href={`/${lang}/${course.id}#${stage.id}`}>{stage.title}</a></nav>
-  {Content ? <Content /> : <>
+  {Content ? <Content components={parts} /> : <>
     <div class="intro intro--lesson"><div class="intro__text"><h1>{lesson.title}</h1><p>{lesson.summary}</p></div>{lesson.cover !== 'none' && <Cover name={lesson.cover} />}</div>
     <p class="notice">{t.outline} <a href={`/${lang}/plan`}>{t.outlineLink}</a></p>
     {lesson.parts.map((p) => <Step id={p.id} title={p.title}><p>{p.text}</p><div slot="toy" class="visuals">{p.visuals.map((v) => <Visual visual={v} />)}</div></Step>)}

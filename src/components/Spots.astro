@@ -1,0 +1,15 @@
+---
+/** A picture with places to tap: a part (`pic`), or whatever is in the slot.  spots: [x %, y %, title, text]. With `find`, the places are hidden until you find them. */
+import Shot from './Shot.astro';
+import { strings } from '../i18n';
+import type { ShotName } from '../lib/shots';
+interface Props { label: string; spots: [x: number, y: number, title: string, text: string][]; pic?: ShotName; find?: boolean; ask?: string; done?: string }
+const { label, spots, pic, find, ask, done } = Astro.props, t = strings(Astro.currentLocale, 'cards');
+---
+<tap-spots class="toy" data-t={JSON.stringify({ ...t, done })} data-find={find ? '' : undefined} role="group" aria-label={label}>
+  <div class="spots">{pic ? <Shot name={pic} /> : <slot />}{spots.map(([x, y, title, text], i) => <button type="button" data-ref="spot" style={`left:${x}%;top:${y}%`} data-title={title} data-text={text} aria-label={find ? `${t.place} ${i + 1}` : title} aria-pressed="false"><i>{find ? '' : i + 1}</i></button>)}</div>
+  <p class="toy__status" data-ref="status" aria-live="polite">{ask ?? (find ? t.find : t.tap)}</p>
+  {find ? <div class="buttons"><span class="spots__count" data-ref="count">0 / {spots.length}</span><button class="btn btn--ghost btn--sm" type="button" data-ref="show">{t.show}</button></div>
+    : <div class="chips">{spots.map(([, , title], i) => <button type="button" data-ref="chip" data-i={i} aria-pressed="false">{title}</button>)}</div>}
+</tap-spots>
+<script>import '../toys/cards';</script>

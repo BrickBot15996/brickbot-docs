@@ -1,0 +1,50 @@
+/**
+ * The toys made of a drawing with controls under it: which file in src/toys holds each, what the drawing's viewBox is, and its controls. The words are in src/i18n/play.ts.
+ *   slide: name, from, to, start, step, show the value       pick: name, choices, which one is on       tick: boxes, the ones that start ticked
+ *   out: numbers the toy fills in ("speed" is labelled by the word "speedL")       go: buttons (name, or name=forward right turn)       stops: a row of names
+ */
+export type Control = ['slide', string, number, number, number, number?, boolean?] | ['pick', string, string[], number?] | ['tick', string[], string[]?] | ['out', string[]] | ['go', string[]] | ['stops'];
+interface Play { file: string; view?: string; two?: boolean; bleed?: boolean; controls: Control[] }
+const plays = <T extends Record<string, Play>>(p: T) => p as { [K in keyof T]: Play };
+export const PLAYS = plays({
+  // Mecanum drivetrain
+  'mecanum-drive': { file: 'mecanum', view: '-108 -62 216 124', controls: [['go', ['ahead1=1 0 0', 'side1=0 1 0', 'diagonal1=1 1 0', 'spin1=0 0 1']]] },
+  'move-weight': { file: 'mecanum', view: '-108 -46 216 118', two: true, controls: [['slide', 'x', -55, 55, -50], ['slide', 'y', 5, 72, 40], ['pick', 'drive', ['go', 'still', 'stop'], 1]] },
+  'lift-pod': { file: 'mecanum', view: '-108 -50 216 104', two: true, controls: [['pick', 'pod', ['loose', 'sprung']], ['out', ['real', 'think']], ['go', ['go']]] },
+  // Slides
+  'pull-string': { file: 'slides', view: '-108 -96 216 160', controls: [['slide', 'pull', 0, 100, 0], ['out', ['out']]] },
+  'next-pulley': { file: 'slides', view: '-108 -62 216 124', controls: [['go', ['again']]] },
+  'up-down': { file: 'slides', view: '-108 -62 216 134', two: true, controls: [['slide', 'h', 0, 100, 40], ['slide', 'd', 20, 60, 28, 2, true]] },
+  'beat-clock': { file: 'slides', view: '-108 -96 216 160', two: true, controls: [['pick', 'rpm', ['1150', '435', '312', '223', '117'], 4], ['slide', 'mm', 20, 70, 30, 2, true], ['pick', 'n', ['1', '2']], ['go', ['go']]] },
+  'reach-out': { file: 'slides', view: '-108 -50 216 112', two: true, controls: [['slide', 'out', 0, 100, 30], ['slide', 'over', 10, 80, 15, 5, true], ['out', ['reach', 'sag']]] },
+  'in-out': { file: 'slides', view: '-108 -40 216 90', controls: [['slide', 'out', 0, 100, 0]] },
+  // The Into the Deep intake
+  'one-cycle': { file: 'sample', view: '-108 -46 216 108', controls: [['stops'], ['slide', 'at', 0, 100, 0], ['go', ['go']]] },
+  'tube-length': { file: 'sample', view: '-108 -50 216 104', two: true, controls: [['slide', 'len', 15, 55, 20, 1, true], ['slide', 'speed', 10, 100, 60]] },
+  'yes-no': { file: 'sample', view: '-108 -52 216 96', two: true, controls: [['pick', 'team', ['red', 'blue']], ['go', ['go']]] },
+  // The DECODE intake and transfers
+  'faster-than': { file: 'decode', view: '-108 -66 216 128', two: true, controls: [['slide', 'roll', 2, 40, 10, 1, true], ['slide', 'drive', 2, 20, 15, 1, true]] },
+  'the-gap': { file: 'decode', view: '-108 -78 216 140', controls: [['slide', 'mm', 0, 30, 2, 1, true]] },
+  'to-centre': { file: 'decode', view: '-86 -72 216 166', controls: [['slide', 'at', 0, 100, 0]] },
+  'four-enough': { file: 'decode', view: '-108 -76 216 138', controls: [['go', ['feed', 'reset']]] },
+  'four-tower': { file: 'decode', view: '-108 -76 216 138', controls: [['go', ['feed', 'shoot']]] },
+  // Claws
+  'pick-up': { file: 'claw', view: '-108 -56 216 118', two: true, controls: [['pick', 'shape', ['flat', 'vee', 'soft']], ['go', ['go']]] },
+  'two-fingers': { file: 'claw', view: '-108 -74 216 138', controls: [['slide', 'open', 0, 40, 25, 1, true]] },
+  'turn-wrist': { file: 'claw', view: '-108 -98 216 160', two: true, controls: [['slide', 'swing', 0, 100, 0], ['pick', 'joint', ['none', 'pitch', 'roll']]] },
+  'hand-over': { file: 'claw', view: '-108 -50 216 112', two: true, controls: [['slide', 'open', 10, 90, 30, 5, true], ['slide', 'close', 10, 90, 50, 5, true], ['go', ['go']]] },
+  // Shooters and turrets
+  'launch-it': { file: 'shooter', view: '-108 -62 216 128', two: true, controls: [['slide', 'v', 40, 80, 50, 1, true], ['slide', 'a', 35, 75, 45, 1, true], ['go', ['go']]] },
+  'four-shots': { file: 'shooter', view: '-108 -52 216 108', two: true, controls: [['pick', 'mass', ['light', 'heavy']], ['pick', 'drive', ['bit', 'full']], ['go', ['go']]] },
+  'turret-open': { file: 'shooter', view: '-108 -114 216 206', controls: [['slide', 'open', 0, 100, 0], ['go', ['see_hood', 'see_flywheel', 'see_motors', 'see_base', 'see_ring']]] },
+  'draw-curve': { file: 'shooter', view: '-108 -54 216 114', two: true, controls: [['slide', 'm', 10, 40, 15, 5, true], ['out', ['says']], ['go', ['go', 'bad', 'clear']]] },
+  'rip-cable': { file: 'shooter', view: '-108 -76 216 152', two: true, controls: [['slide', 'round', -360, 360, 0, 5], ['slide', 'limit', 180, 270, 200, 10, true], ['out', ['angle']]] },
+  // Arms and dropdowns
+  'hold-out': { file: 'arms', view: '-108 -106 216 170', two: true, controls: [['slide', 'r', 5, 40, 35, 1, true], ['slide', 'a', 0, 90, 0, 1, true], ['out', ['torque']]] },
+  'keep-level': { file: 'arms', view: '-108 -92 216 156', two: true, controls: [['slide', 'a', 0, 150, 40, 1, true], ['pick', 'belt', ['none', 'same', 'big', 'half']], ['out', ['tilt']]] },
+  'belt-bars': { file: 'arms', view: '-108 -46 216 110', controls: [['slide', 'a', -25, 125, 30]] },
+  'add-spring': { file: 'arms', view: '-108 -104 216 168', two: true, controls: [['slide', 'a', 0, 85, 10], ['slide', 'k', 0, 120, 0, 5], ['out', ['motor']]] },
+  'pivot-link': { file: 'arms', view: '-108 -72 216 134', two: true, controls: [['slide', 'down', 0, 100, 0], ['pick', 'how', ['pivot', 'link']]] },
+  'uneven-floor': { file: 'arms', view: '-108 -58 216 120', two: true, controls: [['slide', 'x', 0, 100, 0], ['pick', 'how', ['stiff', 'soft']]] },
+});
+export type PlayName = keyof typeof PLAYS;

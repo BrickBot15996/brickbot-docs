@@ -1,0 +1,7 @@
+---
+/** One real part as a plain picture. */
+import { box, url, type ShotName } from '../lib/shots';
+interface Props { name: ShotName; alt?: string; class?: string }
+const { name, alt = '', class: cls } = Astro.props, [, , w, h] = box(name), k = 480 / Math.max(w, h);
+---
+<img class={cls} src={url(name)} width={Math.round(w * k)} height={Math.round(h * k)} alt={alt} loading="lazy" decoding="async" />

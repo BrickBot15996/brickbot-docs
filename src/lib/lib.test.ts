@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { TAU, loop, meshAngle, pitchRadius, wheelAngles } from './geom.ts';
-import { lift } from './motor.ts';
+import { lift, pickMotor, pull, volts } from './motor.ts';
+import { fitCurve } from './fit.ts';
+import { fieldToRobot, mix, sum } from './mecanum.ts';
 import { beltLength, shaftDistance } from './belt.ts';
 import { LAST, PATHS, pose } from './match.ts';
 
@@ -51,3 +53,14 @@ test('belt lengths', () => {
   for (const n of [60, 75, 91]) assert.ok(Math.abs(beltLength(20, 40, 5, shaftDistance(20, 40, 5, n)!) - n * 5) < 1e-6);
   assert.equal(shaftDistance(20, 40, 5, 20), undefined);
 });
+test('the motor calculator picks a motor that has room to spare, and friction only slows it down', () => {
+  const [rpm, stall] = pickMotor(4, 40, 1, 0.2)!, free = pull(rpm, stall, 4, 60, 40), real = pull(rpm, stall, 4, 60, 40, 1, 0.2);
+  assert(real.load <= 0.5 && real.seconds > free.seconds); assert.equal(pull(1620, 5.4, 20, 60, 40).seconds, Infinity); assert.equal(pickMotor(500, 60, 1, 0.3), undefined);
+});
+test('eight stalled motors pull the battery below what the hubs need, and limiting the drive and the intake saves it', () => { assert(volts(8 * 9.2) < 8); assert(volts(4 * 5 + 5 + 3 * 9.2) > 8); assert(volts(4 * 5 + 4 * 9.2) < 8); });
+test('mecanum: four pushes add up to where the sticks point', () => {
+  const near = (a: number[], b: number[]) => a.forEach((x, i) => assert(Math.abs(x - b[i]!) < 1e-9, `${a} is not ${b}`));
+  near(sum(mix(1, 0, 0)), [0, 2]); near(sum(mix(0, 1, 0)), [2, 0]); near(sum(mix(0, 0, 1)), [0, 0]); assert(mix(1, 1, 1).every((p) => Math.abs(p) <= 1));
+  near(fieldToRobot(1, 0, 0), [1, 0]); near(fieldToRobot(1, 0, Math.PI / 2), [0, 1]); // facing left, "away from me" is to the robot's right
+});
+test('the curve through test shots gives back the numbers it was made from', () => { const c = fitCurve([1, 1.7, 2.4, 3, 4].map((x) => [x, 900 + 210 * x - 12 * x * x])); [900, 210, -12].forEach((v, i) => assert(Math.abs(c[i]! - v) < 1e-6)); });

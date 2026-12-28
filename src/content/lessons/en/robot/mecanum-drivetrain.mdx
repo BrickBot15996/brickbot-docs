@@ -1,0 +1,92 @@
+---
+title: Mecanum drivetrain
+description: Four wheels with slanted rollers that drive a robot in any direction without turning.
+---
+<Intro>
+
+A normal car has to steer before it can go sideways. A mecanum robot just goes. That saves seconds in every single cycle, so almost every FTC team uses it.
+
+</Intro>
+
+<Step id="how-it-moves-sideways" title="How it moves sideways">
+
+  Each wheel has loose rollers around it, set at 45°. So a wheel never pushes straight ahead. It pushes at an angle, half forward and half to the side.
+
+  Four wheels, four angled pushes. Choose which ones turn forward and you choose the direction.
+
+  <Play slot="toy" name="mecanum-drive" />
+
+  <Fragment slot="remember">
+
+  Seen from above, the rollers must point at the middle of the robot, like an X. Swap two wheels and it won’t go sideways anymore.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Why is it slower sideways?">
+
+  Going sideways, the rollers themselves have to spin, and their small bearings rub. Most robots lose something like a tenth to a fifth of their speed.
+
+  </Fold>
+  <Fold q="What does it cost?">
+
+  Grip. The rollers that let you slide sideways also let others push you. A robot with normal wheels wins a shoving match, but it can’t slip away from one.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="what-to-decide" title="What to decide">
+
+  - **Wheels far apart**, front to back and side to side. It’s harder to tip and turns more predictably.
+  - **A ratio** of about 300 to 435 RPM at the wheel. Faster is only better if your driver can control it.
+  - **Weight in the middle, and low.** A wheel that isn’t pressed down can’t push.
+
+  Move the heavy part and see who still grips.
+
+  <Play slot="toy" name="move-weight" />
+
+  <Fragment slot="remember">
+
+  Mecanum needs all four wheels on the floor. Three good ones make the robot drive crooked.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="How high should the plates be off the floor?">
+
+  High enough for the edges of the field tiles and whatever this season puts on the floor, and not more. 5 to 10 mm is common. Check the game manual for ramps or bars first.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="knowing-where-you-are" title="Knowing where you are">
+
+  Drive wheels slip, so counting their turns gives a wrong answer. An **odometry pod** is a small free wheel that only measures. We use two, one for each direction, and a gyro for the angle.
+
+  <Play slot="toy" name="lift-pod" />
+
+  <Fragment slot="remember">
+
+  An odometry wheel must touch the floor all the time. That’s what its spring is for.
+
+  </Fragment>
+</Step>
+
+<Step id="how-it-breaks" title="How it breaks">
+
+  You push the stick forward and the robot pulls to the left. Look at the corners before you touch the code.
+
+  <Spots slot="toy" label="The drivetrain from above with its four corners" ask="It pulls to the left, so the left side is weaker. Which corner is guilty?" spots={[
+    [12, 22, 'Front left', 'Found it. The wheel wobbles and turns a little on its shaft: the hub screws are loose. It slips, so this side pushes less. Tighten them, with threadlocker this time.'],
+    [88, 22, 'Front right', 'The wheel is firm, the rollers spin freely. This one is fine.'],
+    [12, 79, 'Back left', 'Firm on its shaft, no play, and the belt side looks good. It isn’t this one.'],
+    [88, 79, 'Back right', 'One roller is a bit worn, so note it down. But a worn roller doesn’t pull the robot to the other side.'],
+    [50, 50, 'The plate', 'Put a ruler on it. A bent plate lifts one wheel off the floor, and that feels just like this. Ours is straight.'],
+  ]}><Corners /></Spots>
+
+  <Fragment slot="remember">
+
+  Lift the robot, spin each wheel by hand and try to wiggle it. It takes a minute and finds most problems.
+
+  </Fragment>
+</Step>

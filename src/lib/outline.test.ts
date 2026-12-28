@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { parseOutline } from './outline.ts';
 import { search, type Entry } from './search.ts';
 import { cubic } from './bezier.ts';
@@ -28,3 +28,12 @@ test('a path starts and ends on its outer points, heading for the next one', () 
   const p = [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 10, y: 10 }, { x: 20, y: 10 }] as const;
   assert.deepEqual(cubic(p, 0), { x: 0, y: 0, angle: 0 }); assert.equal(cubic(p, 1).x, 20); assert.equal(cubic(p, 0.5).y, 5);
 });
+test('a written lesson has the parts of its outline, so what each visual still needs shows up under it', () => {
+  const root = new URL('../content/lessons/en/', import.meta.url);
+  for (const { c, l } of lessons) {
+    const file = new URL(`${c.id}/${l.slug}.mdx`, root); if (!existsSync(file)) continue;
+    const steps = [...readFileSync(file, 'utf8').matchAll(/<Step id="([^"]+)" title="([^"]+)"/g)].map((m) => `${m[1]} ${m[2]}`);
+    for (const p of l.parts) assert(steps.includes(`${p.id} ${p.title.replace(/’/g, "'")}`) || steps.includes(`${p.id} ${p.title}`), `${c.id}/${l.slug} has no step "${p.id}" "${p.title}"`);
+  }
+});
+test('a need says what it is for', () => { assert.throws(() => parseOutline('# a | A | text | hero\n== s | S | text | hero | You can.\n-- one | One | text\n## Part\n[play] Title :: what {needs: a photo}'), /line 5: a need looks like/); });

@@ -1,0 +1,13 @@
+---
+import Segmented from './Segmented.astro';
+import Slider from './Slider.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'calc');
+---
+<ratio-calc class="toy" data-t={JSON.stringify(t)} role="group" aria-label={t.label}>
+  <div class="toy__two"><Slider name="kg" label={t.kg} min={0.5} max={12} step={0.5} value={4} low="0.5 kg" high="12 kg" out="kgOut" /><Slider name="cm" label={t.cm} min={20} max={120} step={5} value={60} low="20 cm" high="120 cm" out="cmOut" /><Slider name="mm" label={t.mm} min={20} max={70} step={2} value={40} low="20 mm" high="70 mm" out="mmOut" /><Segmented name="n" legend={t.n} value="1" options={[{ value: '1', label: '1' }, { value: '2', label: '2' }]} /></div>
+  <p class="toy__status" data-ref="status" aria-live="polite"></p>
+  <table class="grid"><thead><tr><th scope="col">{t.motor}</th><th scope="col">{t.time}</th><th scope="col">{t.load}</th><th scope="col">{t.amps}</th></tr></thead><tbody data-ref="rows"></tbody></table>
+  <p class="toy__small">{t.small}</p>
+</ratio-calc>
+<script>import '../toys/power';</script>

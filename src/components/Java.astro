@@ -1,0 +1,7 @@
+---
+/** Code next to a toy. The toy lights its lines with `lines(1, 4)`; `on` lights some from the start. */
+import { Code } from 'astro:components';
+interface Props { code: string; lang?: 'java' | 'python' | 'text' | 'bash'; on?: number[] }
+const { code, lang = 'java', on = [] } = Astro.props;
+---
+<div class="java" data-ref="java" data-first={on.join(' ')}><Code code={code.replace(/^\n+|\s+$/g, '')} lang={lang} theme="vitesse-black" /></div>

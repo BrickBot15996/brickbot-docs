@@ -1,0 +1,8 @@
+---
+import ToyBox from './ToyBox.astro';
+import Slider from './Slider.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'holdBack');
+---
+<ToyBox tag="hold-back" t={t} view="-108 -62 216 124"><Slider name="grip" label={t.grip} min={0} max={100} value={0} low={t.low} high={t.high} /><dl class="out"><div><dt>{t.speedL}</dt><dd data-ref="speed"></dd></div><div><dt>{t.forceL}</dt><dd data-ref="force"></dd></div><div><dt>{t.ampsL}</dt><dd data-ref="amps"></dd></div></dl></ToyBox>
+<script>import '../toys/power';</script>

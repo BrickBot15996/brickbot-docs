@@ -1,0 +1,8 @@
+---
+import ToyBox from './ToyBox.astro';
+import Slider from './Slider.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'sweet');
+---
+<ToyBox tag="sweet-spot" t={t} view="-106 -54 212 108"><Slider name="load" label={t.load} min={0} max={100} value={15} low={t.low} high={t.high} /><dl class="out"><div><dt>{t.outL}</dt><dd data-ref="out"></dd></div></dl></ToyBox>
+<script>import '../toys/power';</script>

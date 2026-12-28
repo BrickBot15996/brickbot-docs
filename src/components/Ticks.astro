@@ -1,0 +1,12 @@
+---
+/** A checklist that remembers what you ticked on this device, and prints.  groups: [title, [item, why][]] */
+import { strings } from '../i18n';
+interface Props { id: string; label: string; groups: [title: string, items: [text: string, why: string][]][] }
+const { id, label, groups } = Astro.props, t = strings(Astro.currentLocale, 'cards');
+---
+<tick-list class="toy" data-t={JSON.stringify(t)} data-id={id} role="group" aria-label={label}>
+  {groups.map(([title, items]) => <fieldset class="ticks"><legend>{title}</legend>{items.map(([text, why]) => <label><input type="checkbox" data-ref="tick" autocomplete="off" /><span><b>{text}</b><small>{why}</small></span></label>)}</fieldset>)}
+  <p class="toy__status" data-ref="status" aria-live="polite"></p>
+  <div class="buttons"><button class="btn btn--primary btn--sm" type="button" data-ref="print">{t.print}</button><button class="btn btn--ghost btn--sm" type="button" data-ref="clear">{t.clear}</button></div>
+</tick-list>
+<script>import '../toys/cards';</script>

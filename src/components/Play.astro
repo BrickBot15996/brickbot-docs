@@ -1,0 +1,31 @@
+---
+/** A toy from src/lib/plays.ts, by name. Its code (src/toys) is fetched when the reader gets near. With code in the slot, the code stands next to it. */
+import Segmented from './Segmented.astro';
+import Slider from './Slider.astro';
+import { strings } from '../i18n';
+import { PLAYS, type PlayName } from '../lib/plays';
+interface Props { name: PlayName }
+const { name } = Astro.props, { file, view, two, bleed, controls } = PLAYS[name], t = strings(Astro.currentLocale, 'play')[name] as Record<string, any>, Tag = name as any;
+if (!t) throw new Error(`The toy "${name}" has no words in src/i18n/play.ts`);
+const word = (k: string) => { if (t[k] === undefined) throw new Error(`The toy "${name}" has no word for "${k}" in src/i18n/play.ts`); return t[k] as string; };
+const code = Astro.slots.has('default');
+---
+<Tag class="toy" data-t={JSON.stringify(t)} data-play={file}>
+  <div class:list={[code && 'toy__side']}>
+    {view && <div class:list={['toy__scene', bleed && 'toy__scene--bleed']}>{t.hint && <p class="toy__hint">{t.hint}</p>}<svg viewBox={view} class="fit" role="img" aria-label={word('label')}><g data-ref="scene" /></svg></div>}
+    {code && <slot />}
+  </div>
+  <p class="toy__status" data-ref="status" aria-live="polite"></p>
+  {controls.length > 0 && <div class:list={['toy__controls', two && 'toy__controls--two']}>{controls.map((c) =>
+    c[0] === 'slide' ? <Slider name={c[1]} label={word(c[1])} min={c[2]} max={c[3]} value={c[4]} step={c[5] ?? 1} low={t[`${c[1]}Low`] ?? String(c[2])} high={t[`${c[1]}High`] ?? String(c[3])} out={c[6] ? `${c[1]}Out` : undefined} />
+    : c[0] === 'pick' ? <Segmented name={c[1]} legend={word(c[1])} value={c[2][c[3] ?? 0]!} options={c[2].map((v) => ({ value: v, label: t[`${c[1]}_${v}`] ?? (Number.isNaN(Number(v)) ? word(v) : v), note: t[`${v}_note`] }))} />
+    : c[0] === 'tick' ? <div class="fill__blocks" role="group" aria-label={t.ticks ?? word('label')}>{c[1].map((v) => <label><input type="checkbox" name={v} autocomplete="off" checked={c[2]?.includes(v)} /><span><b>{word(v)}</b>{t[`${v}_note`] && <small>{t[`${v}_note`]}</small>}</span></label>)}</div>
+    : c[0] === 'out' ? <dl class="out">{c[1].map((v) => <div><dt>{word(`${v}L`)}</dt><dd data-ref={v} /></div>)}</dl>
+    : c[0] === 'stops' ? <ol class="ball__stops" aria-hidden="true">{(word('stops') as unknown as string[]).map((s) => <li data-ref="stop">{s}</li>)}</ol>
+    : <div class="buttons">{c[1].map((v, i) => { const [ref, go] = v.split('='); return <button class:list={['btn btn--sm', i || go || ref!.startsWith('see_') ? 'btn--ghost' : 'btn--primary']} type="button" data-ref={ref} data-go={go}>{word(ref!)}</button>; })}</div>)}</div>}
+  {t.small && <p class="toy__small">{t.small}</p>}
+</Tag>
+<script>
+  const files = import.meta.glob('../toys/*.ts'), near = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { near.unobserve(e.target); files[`../toys/${(e.target as HTMLElement).dataset.play}.ts`]!(); } }, { rootMargin: '1200px' });
+  document.querySelectorAll('[data-play]').forEach((el) => near.observe(el));
+</script>

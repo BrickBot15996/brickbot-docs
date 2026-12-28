@@ -1,12 +1,16 @@
 ---
 /**
  * One part of a lesson: a heading, a line or two, something to play with, and what to remember.
- * `more` holds the folds.
+ * `more` holds the folds. What the visual still needs comes from the outline: from the part with the same title.
  *   <Step id="spin" title="Spin it"> text  <GearTrain slot="toy" />  <p slot="remember">…</p> </Step>
  */
 import { strings } from '../i18n';
+import { courses, works } from '../lib/courses';
+import Finish from './Finish.astro';
 interface Props { id: string; title: string }
-const { id, title } = Astro.props, t = strings(Astro.currentLocale, 'ui');
+const { id, title } = Astro.props, t = strings(Astro.currentLocale, 'ui'), [lang, course, lesson] = Astro.url.pathname.split('/').filter(Boolean) as [string, string, string];
+const part = courses(lang).find((c) => c.id === course)?.stages.flatMap((s) => s.lessons).find((l) => l.slug === lesson)?.parts.find((p) => p.title === title.replace(/'/g, '’'));
+const open = (part?.visuals ?? []).filter((v) => v.needs.length && works(lang, course, lesson, v));
 ---
 <section class="step" id={id} aria-labelledby={`${id}-h`}>
   <div class="step__text">
@@ -15,7 +19,7 @@ const { id, title } = Astro.props, t = strings(Astro.currentLocale, 'ui');
     </h2>
     <slot />
   </div>
-  <div class="step__toy"><slot name="toy" /></div>
+  <div class="step__toy"><slot name="toy" />{open.map((v) => <Finish title={v.title} needs={v.needs} />)}</div>
   {Astro.slots.has('more') && <div class="step__more"><slot name="more" /></div>}
   {Astro.slots.has('remember') && <div class="step__remember"><slot name="remember" /></div>}
 </section>

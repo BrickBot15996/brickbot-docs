@@ -1,0 +1,55 @@
+---
+title: Horizontal slides
+description: Reach out over the field with strung slides that don’t sag.
+---
+<Intro>
+
+It’s the same slide as before, lying down. That changes two things: gravity now bends it, and gravity won’t bring it back.
+
+</Intro>
+
+<Step id="the-same-string-on-its-side" title="The same string, on its side">
+
+  Each rail is held only by the part that’s still inside the one before. The less overlap, the further you reach, and the more it sags.
+
+  <Play slot="toy" name="reach-out" />
+
+  <Fragment slot="remember">
+
+  Keep about a third of every rail inside the one before it.
+
+  </Fragment>
+</Step>
+
+<Step id="in-as-fast-as-out" title="In as fast as out">
+
+  One string pulls it out, another one pulls it in. Both sit on the same spool, wound opposite ways.
+
+  <Play slot="toy" name="in-out" />
+
+  <Fragment slot="remember">
+
+  Coming back is half of the cycle. Make it just as fast.
+
+  </Fragment>
+</Step>
+
+<Step id="hit-a-wall-and-survive" title="Hit a wall and survive">
+
+  Sooner or later someone drives into a wall with the slide out. Something will give way. You choose what.
+
+  <Swap slot="toy" label="A slide that hit the wall and what could give way" views={[
+    { label: 'The rails', say: 'Nothing was planned, so the rails bend. A bent rail never slides well again.', mood: 'bad' },
+    { label: 'The string', say: 'It snaps. The rails are fine, but you need twenty minutes to string it again.', mood: 'bad' },
+    { label: 'The motor', say: 'It lets itself be pushed back. A strong gear ratio doesn’t allow that, so it only works on a fast slide.' },
+    { label: 'A soft tip', say: 'A flexible polycarbonate nose takes the hit and springs back. If it ever breaks, it’s one cheap part and two screws.', mood: 'good' },
+  ]}>
+    <Bent slot="0" n={0} /><Bent slot="1" n={1} /><Bent slot="2" n={2} /><Bent slot="3" n={3} />
+  </Swap>
+
+  <Fragment slot="remember">
+
+  Always decide which part breaks first. Make it cheap and easy to reach.
+
+  </Fragment>
+</Step>
