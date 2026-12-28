@@ -1,0 +1,55 @@
+---
+title: Methods and classes
+description: Give a name to a job, and to a thing.
+---
+<Intro>
+
+A robot’s code has thousands of lines. Nobody keeps that in their head. So we give names to pieces of it, and think in names.
+
+</Intro>
+
+<Step id="methods" title="Methods">
+
+  A **method** is a job with a name. Write its lines once, then call it from anywhere.
+
+  <Run slot="toy" label="One method called from two places" ask="Press a button and follow the lines." code={`void feed() {
+    stopper.setPosition(OPEN);
+    intake.setPower(1.0);
+    transfer.setPower(1.0);
+}
+
+if (gamepad1.aWasPressed()) feed();
+if (robotIsAiming()) feed();`} things={[['stopper', 'stopper', 'servo-side'], ['intake', 'intake', 'gecko-face', 'spin'], ['transfer', 'transfer', 'gecko-face', 'spin']]} start={{ stopper: 'closed', intake: '0.0', transfer: '0.0' }} runs={[
+    { label: 'Press A', steps: [[[7], 'The button was pressed, so the code jumps to feed().', { stopper: 'closed', intake: '0.0', transfer: '0.0' }], [[2], 'First line of the job.', { stopper: 'open' }], [[3], 'Second line.', { intake: '1.0' }], [[4], 'Third line. Then it jumps back to where it came from.', { transfer: '1.0' }], [[7], 'Back in line 7. The job is done.']] },
+    { label: 'Aim at the goal', steps: [[[8], 'Another place, the same job.', { stopper: 'closed', intake: '0.0', transfer: '0.0' }], [[2], 'Exactly the same three lines.', { stopper: 'open' }], [[3], 'Nobody had to write them twice.', { intake: '1.0' }], [[4], 'And if you fix a mistake here, it’s fixed for both.', { transfer: '1.0' }], [[8], 'Back in line 8.']] },
+  ]} />
+
+  <Fragment slot="remember">
+
+  If you’re about to copy lines, make a method instead.
+
+  </Fragment>
+</Step>
+
+<Step id="classes-and-objects" title="Classes and objects">
+
+  A **class** is like a CAD drawing. An **object** is a part made from it. One drawing, many parts, and each one lives its own life.
+
+  <Run slot="toy" label="Four motors made from one class" ask="All four come from the class BrickMotor. Give power to one of them." code={`BrickMotor frontLeft  = new BrickMotor("frontLeft");
+BrickMotor frontRight = new BrickMotor("frontRight");
+BrickMotor rearLeft   = new BrickMotor("rearLeft");
+BrickMotor rearRight  = new BrickMotor("rearRight");
+
+frontLeft.setPower(0.5);
+rearRight.setPower(-0.3);`} things={[['a', 'frontLeft', 'mecanum', 'spin'], ['b', 'frontRight', 'mecanum', 'spin'], ['c', 'rearLeft', 'mecanum', 'spin'], ['d', 'rearRight', 'mecanum', 'spin']]} start={{ a: '0.0', b: '0.0', c: '0.0', d: '0.0' }} runs={[
+    { label: 'Run line 6', steps: [[[6], 'Only frontLeft turns. The other three don’t know about it.', { a: '0.5' }]] },
+    { label: 'Run line 7', steps: [[[7], 'Now rearRight has its own power. The same class, another value.', { d: '-0.3' }]] },
+    { label: 'Start again', steps: [[[1, 2, 3, 4], '“new” makes one more object from the drawing.', { a: '0.0', b: '0.0', c: '0.0', d: '0.0' }]] },
+  ]} />
+
+  <Fragment slot="remember">
+
+  Read the dot as “tell this one to”: tell frontLeft to set its power to 0.5.
+
+  </Fragment>
+</Step>
