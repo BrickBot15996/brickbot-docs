@@ -411,14 +411,14 @@ Shows how we give out ports, and why everything we read goes to the Control Hub.
 [play] Plug it in :: Connect motors, encoders, servos and sensors to the hubs. It tells you when a sensor ends up on the slow side.
 ## Name every cable
 Explains a wiring map the programmers can use too.
-[explore] Our wiring map :: The list of ports from this season, linked to the names in the code.
+[explore] Our wiring map :: The list of ports from this season, linked to the names in the code. {needs: this season's real port list (hub, port, name in the code) => replaces the example ports in the table}
 -- connectors | Connectors and crimping | A bad crimp works perfectly until the match starts.
 ## The connectors we use
 Introduces each connector with the plugs it fits.
-[explore] Which plug is which :: Tap a connector to see both halves, the pins and where it lives on the robot.
+[explore] Which plug is which :: Tap a connector to see both halves, the pins and where it lives on the robot. {needs: CAD or close-up photos of an XT30, JST VH, JST PH and servo plug => replaces the drawn connectors}
 ## A good crimp
 Shows a good crimp and the usual bad ones.
-[compare] Cut open :: Three crimps in cross-section: too loose, right, crushed.
+[compare] Cut open :: Three crimps in cross-section: too loose, right, crushed. {needs: close-up photos of a good, a loose and a crushed crimp => replaces the drawn cross-sections}
 ## Test before it goes in
 Explains the pull test and the continuity test.
 [watch] Ten seconds of testing :: Pull, beep, done.
@@ -436,7 +436,7 @@ Shows how to leave slack, bundle by mechanism and label both ends.
 -- moving-cables | Cables that move | Slides and turrets need wires that travel with them.
 ## On a slide
 Compares cable chain, coiled cable and retractors.
-[play] Extend it :: Run the slide out with each solution and see which one snags.
+[play] Extend it :: Run the slide out with each solution and see which one snags. {needs: CAD of a slide with a cable chain => replaces the drawn slide and chain}
 ## On a turret
 Explains how to leave a loop for the rotation, and where to stop.
 [play] Turn, turn, snap :: Turn the turret and watch the loop get shorter. The end of the loop is your software limit.

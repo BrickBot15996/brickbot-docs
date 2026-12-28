@@ -1,0 +1,69 @@
+---
+title: How it all connects
+description: Follow the power from the battery to the last sensor.
+---
+<Intro>
+
+A robot has about forty cables. It looks like chaos until you see that there are only a few kinds, and that they all start at the battery.
+
+</Intro>
+
+<Step id="from-the-battery-out" title="From the battery out">
+
+  One battery, one main switch, then the hubs. From there, thick wires go to the motors and thin ones to servos and sensors.
+
+  <Play slot="toy" name="turn-on" />
+
+  <Fragment slot="remember">
+
+  Thick wire, much current. Thin wire, information.
+
+  </Fragment>
+</Step>
+
+<Step id="which-port-goes-where" title="Which port goes where">
+
+  The code runs on the Control Hub. It reads its own ports directly, but has to ask the Expansion Hub over a cable, and waits for the answer. Give the fast ports to what you read all the time.
+
+  <Sort slot="toy" label="Devices and the hub they should be plugged into" ask="Where would you plug it in?" bins={['Control Hub', 'Expansion Hub', 'Either one']} cards={[
+    ['The odometry computer', 0, 'We read it in every loop, and driving depends on it. It gets the fastest port.', 'pinpoint'],
+    ['The flywheel motor, with its encoder', 0, 'The code corrects its speed all the time, so it needs fresh numbers.', 'flywheel-side'],
+    ['A motor that only runs at full power, without an encoder', 2, 'Nobody reads anything from it. Put it where a port is free.', 'motor-side'],
+    ['The slide motor, whose encoder we read', 0, 'If there’s room. A late reading makes the slide overshoot.', 's-motor'],
+    ['A servo that opens a claw', 2, 'Servos only listen, they never answer. Any servo port will do.', 'servo-side'],
+    ['The intake motor, when the Control Hub is full', 1, 'Something has to go there. The intake is a good choice, because nobody reads its position.', 'intake-front'],
+  ]} />
+
+  <Fragment slot="remember">
+
+  Everything the code reads in every loop goes to the Control Hub.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="How much slower is the Expansion Hub?">
+
+  Reading it costs a few milliseconds more each time. That sounds like nothing, but a loop should take about 10. Two or three slow reads make the whole robot react later.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="name-every-cable" title="Name every cable">
+
+  Write down what’s in every port. The names must be the same three times: on the label, in the robot’s configuration, and in the code. The names here are from our own example code, the ports are just an example.
+
+  <Table slot="toy" caption="A wiring map" heads={['Name in the code', 'Plugged into', 'What it does']} rows={[
+    ['Motor', 'frontLeft', 'Control Hub, motor 0', 'Front left wheel'],
+    ['Motor', 'frontRight', 'Control Hub, motor 1', 'Front right wheel'],
+    ['Motor', 'rearLeft', 'Control Hub, motor 2', 'Back left wheel'],
+    ['Motor', 'rearRight', 'Control Hub, motor 3', 'Back right wheel'],
+    ['Motor', 'intakeMotor', 'Expansion Hub, motor 0', 'Intake rollers'],
+    ['I2C', 'pinpoint', 'Control Hub, I2C 1', 'Where the robot is'],
+  ]} />
+
+  <Fragment slot="remember">
+
+  One wrong letter in a name, and the program stops before it starts.
+
+  </Fragment>
+</Step>

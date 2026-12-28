@@ -64,5 +64,12 @@ export const PLAYS = plays({
   'layer-pull': { file: 'make', view: '-108 -60 216 126', two: true, controls: [['slide', 'turn', 0, 90, 0, 15, true], ['out', ['holds']], ['go', ['go']]] },
   'right-gap': { file: 'make', view: '-108 -46 216 96', controls: [['slide', 'gap', -10, 60, 0, 5, true]] },
   'air-holes': { file: 'make', view: '-108 -52 216 106', controls: [['tick', ['left', 'middle', 'right']], ['go', ['go']]] },
+  // Wiring
+  'turn-on': { file: 'wires', view: '-108 -66 216 132', controls: [['go', ['go', 'see_main', 'see_feed', 'see_motor', 'see_servo', 'see_sensor']]] },
+  'find-way': { file: 'wires', view: '-108 -62 216 124', controls: [['go', ['again', 'show']]] },
+  'tug-it': { file: 'wires', view: '-108 -40 216 80', two: true, controls: [['slide', 'force', 0, 100, 0], ['pick', 'clamp', ['no', 'yes']]] },
+  'cable-slide': { file: 'wires', view: '-108 -50 216 106', two: true, controls: [['slide', 'out', 0, 100, 0], ['pick', 'how', ['loose', 'chain', 'coil', 'reel']]] },
+  'turn-snap': { file: 'wires', view: '-108 -62 216 124', two: true, controls: [['slide', 'a', -300, 300, 0, 5, true], ['out', ['left']], ['go', ['again']]] },
+  'probe-it': { file: 'wires', view: '-112 -62 224 104', controls: [['go', ['again']]] },
 });
 export type PlayName = keyof typeof PLAYS;
