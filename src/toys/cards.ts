@@ -80,6 +80,21 @@ class WrongLine extends Toy {
 }
 customElements.define('wrong-line', WrongLine);
 
+/** A page for a few seconds, then a question about it. After the answer the page comes back. */
+class QuickLook extends Toy {
+  i = 0; left = 0; answered = false;
+  setup() {
+    this.$('go').addEventListener('click', () => { if (this.answered) { this.answered = false; if (++this.i === this.$$('view').length) { this.i = 0; this.show(); this.text('go', this.t.look!); return this.status(this.t.start!); } } this.left = Number(this.dataset.seconds); this.show('view'); this.$<HTMLButtonElement>('go').disabled = true; this.status(this.t.hurry!); this.wake(); });
+    this.$$('ask').forEach((a) => a.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => this.pick(b))));
+  }
+  show(what?: 'view' | 'ask') { this.$('cover').toggleAttribute('data-on', !what); for (const k of ['view', 'ask'] as const) this.$$(k).forEach((el, n) => el.toggleAttribute('data-on', k === what && n === this.i)); }
+  tick(dt: number) { if (this.left <= 0) return false; this.left -= dt; this.$('bar').style.width = `${Math.max(0, this.left / Number(this.dataset.seconds)) * 100}%`; if (this.left > 0) return true; this.show('ask'); this.status(''); this.$$('ask')[this.i]!.querySelector('button')!.focus({ preventScroll: true }); return false; }
+  pick(b: HTMLButtonElement) {
+    const ok = 'ok' in b.dataset, end = this.i + 1 === this.$$('view').length, go = this.$<HTMLButtonElement>('go'); this.answered = true; this.show('view'); this.status(`${b.dataset.say}${end ? ` ${this.t.done}` : ''}`, ok ? 'good' : 'bad'); go.disabled = false; go.textContent = this.t[end ? 'again' : 'nextPage']!; go.focus({ preventScroll: true });
+  }
+}
+customElements.define('quick-look', QuickLook);
+
 type RunStep = [lines: number[], say: string, set?: Record<string, string>];
 /** Runs code line by line. Each button plays its steps from wherever the parts are now. */
 class RunCode extends Toy {

@@ -1,0 +1,17 @@
+---
+/** A portfolio page on paper, made up for an example. `crop` shows only its top, for pages side by side.
+ *  blocks: h heading, p text, pic a part with `cap`, big a number with `cap`, rows a table, list, qr. `half` puts two next to each other, `mark` highlights. */
+import Shot from './Shot.astro';
+import type { ShotName } from '../lib/shots';
+export interface Block { h?: string; p?: string; pic?: ShotName; big?: string; cap?: string; rows?: string[][]; list?: string[]; qr?: boolean; half?: boolean; tiny?: boolean; mark?: boolean }
+interface Props { title?: string; foot?: string; crop?: boolean; dense?: boolean; blocks: Block[] }
+const { title, foot, crop, dense, blocks } = Astro.props;
+---
+<div class="sheet" data-crop={crop} data-dense={dense}><div class="sheet__in">
+  {title && <p class="sheet__title">{title}</p>}
+  {blocks.map((b) => <div class="sheet__b" data-half={b.half} data-tiny={b.tiny} data-mark={b.mark}>
+    {b.h && <p class="sheet__h">{b.h}</p>}{b.pic && <Shot name={b.pic} />}{b.big && <p class="sheet__big">{b.big}</p>}{b.p && <p>{b.p}</p>}
+    {b.list && <ul>{b.list.map((l) => <li>{l}</li>)}</ul>}{b.rows && <table>{b.rows.map((r, i) => <tr>{r.map((c) => (i ? <td>{c}</td> : <th>{c}</th>))}</tr>)}</table>}
+    {b.qr && <svg viewBox="0 0 9 9" width="90" height="90" aria-hidden="true"><path d="M0 0h3v3H0zM6 0h3v3H6zM0 6h3v3H0zM4 0h1v2H4zM4 3h2v1H4zM0 4h2v1H0zM7 4h2v1H7zM3 5h1v2H3zM5 5h2v1H5zM4 7h2v1H4zM7 7h1v2H7zM3 8h1v1H3zM8 6h1v1H8z" /><path d="M1 1h1v1H1zM7 1h1v1H7zM1 7h1v1H1z" fill="#fff" /></svg>}
+    {b.cap && <p class="sheet__cap">{b.cap}</p>}</div>)}
+</div>{foot && <p class="sheet__foot">{foot}</p>}</div>

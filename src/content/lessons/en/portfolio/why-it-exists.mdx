@@ -1,0 +1,65 @@
+---
+title: Why it exists
+description: Judges meet dozens of teams. This is what stays on their table.
+---
+<Intro>
+
+You leave the room after ten minutes. The portfolio stays, and it goes on talking for you.
+
+</Intro>
+
+<Step id="read-in-minutes" title="Read in minutes">
+
+  Judges read a whole pile of portfolios in one day. Try it yourself: three pages from made-up teams, eight seconds each.
+
+  <Glance slot="toy" label="Three portfolio pages, each shown for eight seconds" seconds={8} start="You’re the judge, and there are three pages to go." done="So which team would you like to visit at the pit?" asks={[
+    { ask: 'What was wrong with their first intake?', choices: [['It was too heavy', 'No. It let every third ball escape. The answer was there, in the middle of all that text.'], ['It lost every third ball', 'You found it! It was hidden in the middle of the text, and a tired judge would have missed it.', true], ['It was too slow', 'No. It let every third ball escape. The answer was there, in the middle of all that text.']] },
+    { ask: 'What problem did they solve?', choices: [['Balls got stuck', 'The page never says so. It looks great, but there’s nothing to remember.'], ['The robot was too slow', 'The page never says so. It looks great, but there’s nothing to remember.'], ['The page doesn’t say', 'Right! It looks great, but it says nothing. No judge can give an award for that.', true]] },
+    { ask: 'How much better did their intake get?', choices: [['From 6 to 9 balls out of 10', 'Exactly. One problem, one change, one number. That stays.', true], ['Twice as fast', 'Look again: from 6 to 9 balls out of 10. It’s the biggest thing on the page.'], ['The page doesn’t say', 'Look again: from 6 to 9 balls out of 10. It’s the biggest thing on the page.']] },
+  ]}>
+    <Sheet slot="0" title="Our intake" dense foot="4" blocks={[
+      { p: 'At the beginning of the season our team met and talked about the robot and about what we wanted to do this year. After a long discussion with a lot of good ideas we decided that we would need an intake, because without an intake the robot can’t pick up balls, and balls are important in this game.' },
+      { p: 'We then started to work on the design in CAD. This took us several weeks because we also had school, but everybody helped. The first version was made from birch and had one roller with silicone wheels. It was attached to the front of the robot with four screws and driven by a motor over a belt.' },
+      { p: 'When we tested the first version we noticed several things. The belt was a bit loose at first, which we fixed. We also noticed that every third ball escaped at the side, because the wheels were too far apart. Somebody then had the idea to move the wheels closer to each other, and we also talked about other wheels and about a different motor.' },
+      { p: 'After this we made a second version, which was also tested. It was made from aluminium, because aluminium is stronger than birch. We had to wait for the parts, which took some time. While we were waiting we worked on the shooter and on the code, which are described on other pages.' },
+      { p: 'The second version worked better than the first one, and we were all very happy with it. We learned a lot while we were building it, for example how important it is to work together as a team and to plan everything early. We would like to thank everyone who helped us with this part of the robot.' },
+      { p: 'In the future we would like to improve the intake even more. There are many ideas for this, such as different wheels, a different shape or a sensor. We will discuss these ideas in one of our next meetings and then decide what we want to do.' },
+    ]} />
+    <Sheet slot="1" title="INTAKE" foot="4" blocks={[{ pic: 'intake-front' }, { h: 'Fast. Strong. Revolutionary.' }, { pic: 'gecko-face', half: true }, { pic: 'roller-side', half: true }, { p: 'Passion drives us. Innovation defines us. Together we go beyond every limit.' }]} />
+    <Sheet slot="2" title="An intake that doesn’t lose balls" foot="4" blocks={[{ h: 'Problem', p: 'Every third ball escaped at the side.' }, { pic: 'intake-front' }, { h: 'Change', p: 'We moved the wheels closer together.', half: true }, { big: '6 → 9', cap: 'balls collected out of 10', half: true, mark: true }, { h: 'Lesson', p: 'Test with balls at the edges. The middle always works.' }]} />
+  </Glance>
+
+  <Fragment slot="remember">
+
+  One page, one thing the judge should still know tomorrow.
+
+  </Fragment>
+</Step>
+
+<Step id="portfolio-or-notebook" title="Portfolio or notebook">
+
+  The **notebook** is our own record. Everything goes in there, also what failed. The **portfolio** is a small selection of it for the judges. In Romania it’s called *Caiet Tehnic*.
+
+  <Swap slot="toy" walk label="A season of notes, and the pages that came out of it" views={[
+    { label: 'The notebook', say: 'A whole season of notes. Tests, sketches, meetings, visits, mistakes. Nobody has to like them, but nothing gets lost.' },
+    { label: 'Choose', say: 'In winter you go through all of it and pick the few things that show who you are.' },
+    { label: 'The portfolio', say: 'A cover and fifteen pages. Behind every one of them stands a real note with a date.' },
+  ]}>
+    <Shelf slot="0" n={0} />
+    <Shelf slot="1" n={1} />
+    <Shelf slot="2" n={2} />
+  </Swap>
+
+  <Fragment slot="remember">
+
+  You can’t choose what you never wrote down.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Do judges want to see the notebook?">
+
+  No. The rules of this season only speak of the portfolio and the interview. But keep the notebook close: when a judge asks how you know something, you can look it up.
+
+  </Fold>
+  </Fragment>
+</Step>

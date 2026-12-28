@@ -1,0 +1,15 @@
+---
+/** Pages you see for a few seconds only, each followed by a question. The slots "0", "1"… hold the pages.  asks: { ask, choices: [text, what you hear, right?] } */
+import { strings } from '../i18n';
+interface Props { label: string; seconds: number; start: string; done: string; asks: { ask: string; choices: [text: string, say: string, ok?: boolean][] }[] }
+const { label, seconds, start, done, asks } = Astro.props, t = strings(Astro.currentLocale, 'cards');
+const pages = await Promise.all(asks.map((_, i) => Astro.slots.render(String(i))));
+---
+<quick-look class="toy" data-t={JSON.stringify({ ...t, start, done })} data-seconds={seconds} role="group" aria-label={label}>
+  <div class="glance"><div class="glance__bar" aria-hidden="true"><i data-ref="bar"></i></div>
+    <div class="swap"><div class="swap__view" data-ref="cover" data-on><div class="sheet sheet--back"><b>?</b></div></div>{pages.map((p) => <div class="swap__view" data-ref="view"><Fragment set:html={p} /></div>)}
+      {asks.map((a) => <div class="swap__view glance__ask" data-ref="ask"><h3>{a.ask}</h3><div class="glance__picks">{a.choices.map(([text, say, ok]) => <button type="button" data-ref="choice" data-say={say} data-ok={ok ? '' : undefined}>{text}</button>)}</div></div>)}</div></div>
+  <p class="toy__status" data-ref="status" aria-live="polite">{start}</p>
+  <button class="btn btn--primary btn--sm" type="button" data-ref="go">{t.look}</button>
+</quick-look>
+<script>import '../toys/cards';</script>

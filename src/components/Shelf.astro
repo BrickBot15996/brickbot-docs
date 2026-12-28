@@ -1,0 +1,10 @@
+---
+/** A season of notes as small pages. n: 0 all of them, 1 the ones that were picked, 2 the cover and fifteen pages. */
+import { box, put, type ShotName } from '../lib/shots';
+interface Props { n: number }
+const { n } = Astro.props, PICS: ShotName[] = ['bot-corner', 'chassis-top', 'intake-side', 'flywheel', 'turret-corner', 'mecanum', 'hub', 'gear-face', 'roller-side', 'plate', 'pinpoint', 'motor-side', 'intake-front', 'turret-side', 'beam', 'bot-top'];
+const COLS = 16, picked = PICS.map((_, i) => i * 8 + ((i * 5) % 7));
+const fit = (name: ShotName, to: number) => { const [, , w, h] = box(name); return put(name, 0, 0, to / Math.max(w, h)); };
+---
+<svg viewBox="-108 -66 216 132" aria-hidden="true">{n < 2 ? Array.from({ length: 128 }, (_, i) => { const p = picked.indexOf(i), on = p >= 0; return <g transform={`translate(${(i % COLS) * 13 - 97.5} ${Math.floor(i / COLS) * 16 - 56})`} opacity={n === 1 && !on ? 0.22 : 1}><rect x="-5" y="-6.500" width="10" height="13" rx="1" fill={n === 1 && on ? '#ffec17' : '#d8d4c8'} /><path d={`M-3 -4H${(i * 3) % 4}M-3 -1.500H3M-3 1H${2 + ((i * 7) % 2)}M-3 3.500H${(i * 5) % 3}`} stroke="#6f6c62" stroke-width=".7" /></g>; })
+  : PICS.map((name, i) => <g transform={`translate(${(i % 8) * 26 - 91} ${i < 8 ? -30 : 30})`}><rect x="-11.500" y="-16" width="23" height="32" rx="1.500" fill={i ? '#f4f1e8' : '#ffec17'} /><g transform="translate(0 -4)" set:html={fit(name, 17)} /><path d={i ? 'M-8 8H8M-8 11H4' : 'M-8 9H8'} stroke="#55524a" stroke-width={i ? 1 : 2} /></g>)}</svg>

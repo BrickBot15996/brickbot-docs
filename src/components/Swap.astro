@@ -4,15 +4,16 @@ import Shot from './Shot.astro';
 import Segmented from './Segmented.astro';
 import { strings } from '../i18n';
 import type { ShotName } from '../lib/shots';
-interface Props { label: string; legend?: string; walk?: boolean; views: { label: string; note?: string; say: string; mood?: 'good' | 'bad'; pic?: ShotName }[] }
-const { label, legend = label, walk, views } = Astro.props, t = strings(Astro.currentLocale, 'cards');
+interface Props { label: string; legend?: string; /** Several rows of choices: a title, and how many views belong to it. */ groups?: [title: string, count: number][]; walk?: boolean; views: { label: string; note?: string; say: string; mood?: 'good' | 'bad'; pic?: ShotName }[] }
+const { label, legend = label, groups, walk, views } = Astro.props, t = strings(Astro.currentLocale, 'cards');
 const panels = await Promise.all(views.map((_, i) => Astro.slots.has(String(i)) ? Astro.slots.render(String(i)) : ''));
+const options = views.map((v, i) => ({ value: String(i), label: v.label, note: v.note })), id = `view-${Math.random().toString(36).slice(2, 7)}`, rows = (groups ?? [[legend, views.length] as const]).map(([title, n], i, all) => { const from = all.slice(0, i).reduce((s, g) => s + g[1], 0); return { title, options: options.slice(from, from + n) }; });
 ---
 <swap-view class="toy" data-t={JSON.stringify(t)} data-says={JSON.stringify(views.map((v) => [v.say, v.mood ?? 'plain']))} role="group" aria-label={label}>
   <div class="swap">{views.map((v, i) => <div class="swap__view" data-ref="view" data-on={i === 0 ? '' : undefined}>{walk && <h3>{v.label}</h3>}{v.pic ? <Shot name={v.pic} /> : <Fragment set:html={panels[i]} />}</div>)}</div>
   <p class="toy__status" data-ref="status" aria-live="polite">{views[0]!.say}</p>
   {walk
     ? <div class="walk"><button class="btn btn--ghost btn--sm" type="button" data-ref="back" disabled>{t.back}</button><ol aria-hidden="true">{views.map((_, i) => <li data-ref="dot" data-on={i === 0 ? '' : undefined} />)}</ol><button class="btn btn--primary btn--sm" type="button" data-ref="next">{t.next}</button></div>
-    : <div class="toy__controls"><Segmented name="view" legend={legend} hideLegend={legend === label} value="0" options={views.map((v, i) => ({ value: String(i), label: v.label, note: v.note }))} /></div>}
+    : <div class="toy__controls">{rows.map((r) => <Segmented {id} name="view" legend={r.title} hideLegend={r.title === label} value="0" options={r.options} />)}</div>}
 </swap-view>
 <script>import '../toys/cards';</script>

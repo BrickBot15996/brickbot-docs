@@ -1,8 +1,7 @@
 ---
 /** A row of choices (radio buttons). Toys read it by `name`. */
-interface Props { name: string; legend: string; value: string; options: { value: string; label: string; note?: string }[]; hideLegend?: boolean }
-const { name, legend, value, options, hideLegend } = Astro.props;
-const id = `${name}-${Math.random().toString(36).slice(2, 7)}`;
+interface Props { name: string; legend: string; value: string; options: { value: string; label: string; note?: string }[]; hideLegend?: boolean; /** The same id joins several rows into one choice. */ id?: string }
+const { name, legend, value, options, hideLegend, id = `${name}-${Math.random().toString(36).slice(2, 7)}` } = Astro.props;
 ---
 <fieldset class="seg">
   <legend class:list={[hideLegend && 'sr-only']}>{legend}</legend>
