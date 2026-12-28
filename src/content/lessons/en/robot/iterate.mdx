@@ -1,0 +1,41 @@
+---
+title: Iterate
+description: How version four gets its shape.
+---
+<Intro>
+
+No good part was good the first time. The trick is to be wrong quickly and to remember why.
+
+</Intro>
+
+<Step id="build-test-write-down-repeat" title="Build, test, write down, repeat">
+
+  Each version answers one question. Write down the question, what happened, and what you’ll change. The last one here is a real plate from our robot. The way to get there is an example.
+
+  <Swap slot="toy" label="Five versions of one plate" views={[
+    { label: '1', note: 'card', say: 'Cut from cardboard. Does everything fit? No: the belt touched the edge. It cost ten minutes to find out.' },
+    { label: '2', note: 'solid', say: 'It holds, but it weighs 595 grams.' },
+    { label: '3', note: 'triangles', say: 'Lighter. But some ribs end in the middle of nowhere and carry nothing.' },
+    { label: '4', note: 'thin ribs', say: 'Even lighter, and it cracked at a bearing. Now we know where the limit is.', mood: 'bad' },
+    { label: '5', note: 'final', say: '256 grams. Every rib goes from one hole to the next.', mood: 'good' },
+  ]}><Plate slot="0" step={2} /><Plate slot="1" pattern={0} /><Plate slot="2" pattern={1} /><Plate slot="3" pattern={3} /><Plate slot="4" pattern={2} /></Swap>
+
+  <Fragment slot="remember">
+
+  Keep the broken ones and take photos. They’re the best pages of your portfolio.
+
+  </Fragment>
+</Step>
+
+<Step id="when-to-stop" title="When to stop">
+
+  There’s always a better version. But every day you build, nobody drives. Here are the last three weeks before a competition.
+
+  <Play slot="toy" name="three-weeks" />
+
+  <Fragment slot="remember">
+
+  Agree on a day after which nothing new goes on the robot. Then only fix what’s broken.
+
+  </Fragment>
+</Step>
