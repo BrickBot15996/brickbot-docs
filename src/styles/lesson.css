@@ -7,8 +7,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 body { font-size: 1.125rem; line-height: 1.55; font-optical-sizing: auto; }
 .top { max-width: 1280px; margin: 0 auto; padding: 18px var(--gutter); }
-.top__brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; font-stretch: 116%; text-decoration: none; padding: 6px 0; }
-.top__brand img { translate: 0 -1px; }
+.top__brand { display: inline-flex; padding: 6px 0; }
 main { max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter) clamp(72px, 9vw, 130px); }
 h1, h2 { font-stretch: 116%; letter-spacing: -0.012em; }
 h1 { font-size: clamp(2.5rem, 5.2vw, 4.4rem); line-height: 0.98; }

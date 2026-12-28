@@ -25,7 +25,7 @@ const { title, description, course, home } = Astro.props, lang = Astro.currentLo
   <body class:list={{ home }}>
     <a class="skip-link" href="#content">{t.skip}</a>
     <header class="top">
-      <a href={`/${lang}`} class="top__brand" aria-label={t.home}><img src="/brand/brickdocs-icon.svg" alt="" width="23" height="26" />BrickDocs</a>
+      <a href={`/${lang}`} class="top__brand" aria-label={t.home}><img src="/brand/brickdocs-wordmark.svg" alt="" width="133" height="32" /></a>
       <nav class="top__nav" aria-label={t.courses}>{courses(lang).map((c) => <a href={`/${lang}/${c.id}`} aria-current={c.id === course ? 'true' : undefined}>{c.title}</a>)}</nav>
       {home ? <a class="btn btn--primary top__start" href={`/${lang}/robot`}>{strings(lang, 'home').start}<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7" /></svg></a> : <Search />}
     </header>
