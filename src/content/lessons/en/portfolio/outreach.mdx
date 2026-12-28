@@ -1,0 +1,49 @@
+---
+title: Outreach
+description: What changed for the people you met?
+---
+<Intro>
+
+Outreach is everything you do for people outside the team. Judges don’t count your events. They want to know what stayed.
+
+</Intro>
+
+<Step id="results-before-events" title="Results before events">
+
+  Two pages from the same made-up team, about the same year.
+
+  <Swap slot="toy" legend="The same year" label="Five events as a list and as a story" views={[
+    { label: 'A list', mood: 'bad', say: 'Five events. And then? Nobody knows if it helped anyone.' },
+    { label: 'A story', mood: 'good', say: 'One school instead of five events. You see what they wanted, what they did and what came out of it.' },
+  ]}>
+    <Sheet slot="0" title="Our outreach" foot="11" blocks={[{ list: ['Visit to a school, February', 'Robotics fair, March', 'Second visit to the school, April', 'Summer workshop, July', 'Open day, September'] }, { p: 'We’re very proud of our outreach and want to do even more next year!' }]} />
+    <Sheet slot="1" title="From one visit to a new team" foot="11" blocks={[{ h: 'What we wanted', p: 'A school in our town had no robotics.' }, { h: 'What we did', p: 'Two visits, then a workshop for 14 students in summer. We called them every week.' }, { big: '14', cap: 'students at the workshop (sign-in sheet)', half: true }, { big: '1', cap: 'new team, at its first meet in November', half: true, mark: true }, { h: 'What we learned', p: 'One visit is forgotten. The second one starts something.' }]} />
+  </Swap>
+
+  <Fragment slot="remember">
+
+  One thing you stayed with is worth more than ten you did once.
+
+  </Fragment>
+</Step>
+
+<Step id="learn-from-professionals" title="Learn from professionals">
+
+  The people who help you are part of the story too. Show what each of them brought, and what you did with it.
+
+  <Spots slot="toy" label="A team and its connections" ask="Tap a connection to see what it brought." spots={[
+    [26, 10, 'A laser cutting company', 'It cuts the plates. In return the team shows its robot at the company’s open day. Both get something out of it.'],
+    [90, 10, 'An engineer', 'A call every month about CAD. Afterwards the team made its plates lighter. Always write down what you did with the advice.'],
+    [22, 70, 'Another team', 'They compared tests of different wheels. Both saved a week.'],
+    [59, 77, 'A university', 'A visit to the lab. Two members now know what they want to study.'],
+    [94, 70, 'Former members', 'They come back to teach programming. Nobody knows the team better.'],
+  ]}>
+    <Network parts={[['plate', -69, -46], ['gear-face', 69, -46], ['roller-side', -78, 46], ['flywheel', 0, 55], ['hub', 78, 46]]} />
+  </Spots>
+
+  <Fragment slot="remember">
+
+  Who, how often, what we learned, what we changed. A business card isn’t a partnership yet.
+
+  </Fragment>
+</Step>

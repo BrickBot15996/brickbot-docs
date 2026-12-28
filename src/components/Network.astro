@@ -1,0 +1,7 @@
+---
+/** The team in the middle, and a part that came from each connection around it. */
+import { box, put, type ShotName } from '../lib/shots';
+interface Props { parts: [pic: ShotName, x: number, y: number][] }
+const fit = (name: ShotName, x: number, y: number, to: number) => { const [, , w, h] = box(name); return put(name, x, y, to / Math.max(w, h)); };
+---
+<svg viewBox="-108 -76 216 152" aria-hidden="true">{Astro.props.parts.map(([, x, y]) => <path d={`M0 0L${x} ${y}`} stroke="#ffec17" stroke-width="1.500" stroke-dasharray="3 3" />)}<circle r="29" fill="#26251f" stroke="#ffec17" stroke-width="2" /><g set:html={fit('bot-corner', 0, 0, 40)} />{Astro.props.parts.map(([name, x, y]) => <g><circle cx={x} cy={y} r="21" fill="#26251f" stroke="#55524a" stroke-width="1.500" /><g set:html={fit(name, x, y, 27)} /></g>)}</svg>
