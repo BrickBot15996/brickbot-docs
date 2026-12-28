@@ -1,0 +1,70 @@
+---
+title: Tell the engineering
+description: Problem, choice, proof.
+---
+<Intro>
+
+Judges can see what you built. What they can’t see is why. That’s what this page is for.
+
+</Intro>
+
+<Step id="why-this-and-not-that" title="Why this and not that">
+
+  Every good mechanism page answers the same questions. Tap the numbers to see which part does what.
+
+  <Spots slot="toy" label="A made-up page about an intake, with its parts explained" ask="Tap a number to see what that part is good for." spots={[
+    [92, 7, 'The title', 'It already tells the result. If the judge reads only this line, it was worth it.'],
+    [92, 20, 'The problem', 'One sentence, with a number. Now everything below has a reason.'],
+    [92, 41, 'The options', 'Three ideas and the same test for all. This is the comparison that Think asks for.'],
+    [92, 65, 'The picture', 'The part you chose, big and clean. Not the whole robot.'],
+    [92, 85, 'The lesson', 'What you’d do differently. Judges love this line, because only real engineers have one.'],
+  ]}>
+    <Sheet title="Soft wheels hold 9 of 10 balls" foot="4" blocks={[{ h: 'Problem', p: 'In our first test, 6 of 10 balls bounced off the intake.' }, { h: 'What we compared', rows: [['Wheel', 'Collected of 10', 'Wear'], ['Hard', '4', 'none'], ['Soft', '9', 'a little'], ['Very soft', '9', 'torn after a day']] }, { pic: 'gecko-face' }, { p: 'We chose the soft one: as good as the softest, but it lasts.' }, { mark: true, h: 'Lesson', p: 'Test for a whole day, not only for ten balls.' }]} />
+  </Spots>
+
+  <Fragment slot="remember">
+
+  An idea you threw away, with a reason, is worth more than a perfect picture.
+
+  </Fragment>
+</Step>
+
+<Step id="versions" title="Versions">
+
+  Don’t describe how the part changed. Put the versions next to each other.
+
+  <Swap slot="toy" legend="The same story" label="Three versions as a paragraph and as a row of pictures" views={[
+    { label: 'As text', mood: 'bad', say: 'It’s all in there, but you have to work for it.' },
+    { label: 'As a row', mood: 'good', say: 'One look, and you know it got better every time.' },
+  ]}>
+    <Sheet slot="0" crop title="Three wheels" blocks={[{ p: 'First we used a hard wheel, which collected 6 of 10 balls. Then we tried a softer wheel with more grip, which got 8. In the end we took a roller with a pattern, and now it’s 9 of 10.' }]} />
+    <Sheet slot="1" crop title="Three wheels"><div class="strip"><div><Shot name="pulley-face" /><b>6</b>hard</div><div><Shot name="gecko-face" /><b>8</b>softer</div><div><Shot name="roller-side" /><b>9</b>with grip</div></div></Sheet>
+  </Swap>
+
+  <Fragment slot="remember">
+
+  The same angle, the same size, one word and one number under each.
+
+  </Fragment>
+</Step>
+
+<Step id="maths-and-data" title="Maths and data">
+
+  A calculation shows that you didn’t just guess. But the judge needs the idea and the answer, not every step.
+
+  <Wrong slot="toy" prose label="A calculation with too much in it" ask="Tap everything that you’d leave out." done="Four lines, and everyone can follow." files={[['How fast must the flywheel turn?', [
+    ['The ball has to leave at 7 m/s.', 'Keep it. This is where the calculation begins.'],
+    ['Speed is distance divided by time.', 'Out. The judges know that.', ''],
+    ['The wheel pushes only one side of the ball, so its edge must move twice as fast: 14 m/s.', 'Keep it. This is the clever thought.'],
+    ['14 ÷ (3.14159 × 0.096) = 46.4205 turns per second', 'Out. The steps stay in the notebook.', ''],
+    ['With a 96 mm wheel, that’s about 2,800 RPM.', 'Keep it. This is the answer.'],
+    ['We checked it twice with a calculator.', 'Out. Checking on the robot is much better.', ''],
+    ['On the robot we needed 3,000 RPM, because the ball slips a little.', 'Keep it. You calculated, tested and understood the difference.'],
+  ]]]} />
+
+  <Fragment slot="remember">
+
+  What we needed, what we calculated, what we measured.
+
+  </Fragment>
+</Step>

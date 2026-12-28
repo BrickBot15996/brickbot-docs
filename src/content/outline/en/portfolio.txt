@@ -40,7 +40,7 @@ Explains reached, mentored, started and the other official words.
 -- tell-the-engineering | Tell the engineering | Problem, choice, proof.
 ## Why this and not that
 Shows how to present a choice between ideas.
-[explore] One page, opened up :: A finished mechanism page. Tap each area to see the job it does. {needs: a mechanism page from a past portfolio => takes the place of the page we made up}
+[explore] One page, opened up :: A finished mechanism page. Tap each number to see the job it does. {needs: a mechanism page from a past portfolio => takes the place of the page we made up}
 ## Versions
 Explains how to show several versions in one row.
 [compare] A row of versions :: The same story as a paragraph and as a strip of pictures.
@@ -53,7 +53,7 @@ Explains the list the Control award asks for.
 [play] Build the table :: Match each sensor on the robot with the problem it solves.
 ## Draw the code
 Shows how to explain code without showing code.
-[compare] Code and picture :: The same behaviour as fifty lines and as one drawing.
+[compare] Code and picture :: The same behaviour as a page of code and as one drawing.
 == team-pages | The team pages | Who you are and what you change around you. | hero | You will write a page about something your team did for others.
 -- outreach | Outreach | What changed for the people you met?
 ## Results before events
@@ -73,14 +73,14 @@ Explains how members teach the next ones, and how to show progress on a plan.
 -- layout | One page, one idea | Help the eye find its way.
 ## Where the eye goes
 Explains size, order and empty space.
-[play] Ten-second test :: A page appears for ten seconds. Then tap where the main idea was.
+[play] Ten-second test :: A page appears for ten seconds. Then say what the main idea was.
 ## Pictures that explain
 Shows how to make clean renders and label them.
 [compare] Render, label, crop :: One picture in three steps, from a screenshot to something you can print.
 -- last-check | The last check | Fresh eyes find everything.
 ## Read it like a judge
 Describes how we review, and who should do it.
-[fix] Find what's wrong :: One page with typing mistakes, a missing unit and a claim nobody can prove.
+[fix] Find what's wrong :: One page with five mistakes, from a missing unit to a claim nobody can prove.
 ## Before you print
 Lists the final checks for the file and the paper.
 [explore] The last list :: A checklist you can tick, for the file, the print and the copies.
