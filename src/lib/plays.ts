@@ -114,5 +114,7 @@ export const PLAYS = plays({
   'save-wires': { file: 'smart', view: '-70 -72 140 144', two: true, controls: [['slide', 'heading', 0, 360, 270, 5, true], ['go', ['spin']], ['out', ['want', 'turret']]] },
   'test-shots': { file: 'smart', view: '-112 -60 224 122', controls: [['go', ['bad', 'reset=x']]] },
   'three-suspects': { file: 'smart', view: '-108 -40 216 80', controls: [['go', ['q0=x', 'q1=x', 'q2=x', 'q3=x']], ['go', ['code=x', 'wiring=x', 'mech=x', 'again=x']]] },
+  'half-page-budget': { file: 'pages', view: '-108 -46 216 92', two: true, controls: [['slide', 'parts', 0, 5000, 4000, 250, true], ['slide', 'travel', 0, 3000, 1500, 250, true], ['slide', 'events', 0, 2000, 750, 250, true], ['out', ['rest']]] },
+  'five-years': { file: 'pages', view: '-108 -62 216 124', two: true, controls: [['tick', ['teach'], ['teach']], ['go', ['go']]] },
 });
 export type PlayName = keyof typeof PLAYS;
