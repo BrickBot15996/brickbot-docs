@@ -1,0 +1,50 @@
+---
+title: Values and decisions
+description: Remember a number, ask a question, do something.
+---
+<Intro>
+
+Nearly all robot code does three things: it remembers something, asks a question, and then does something about it.
+
+</Intro>
+
+<Step id="variables" title="Variables">
+
+  A **variable** is a box with a name. You put a value in, and use the name from then on. Change the number and watch the wheel.
+
+  <Play slot="toy" name="power-number"><Java code={`double intakePower = 0.5;
+intake.setPower(intakePower);`} /></Play>
+
+  <Fragment slot="remember">
+
+  The first word says what fits in the box: `double` for 0.5, `int` for 4, `boolean` for true or false, `String` for text.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Why not write the number straight into line 2?">
+
+  You could. But soon the same number is in five places, and at a competition you change four of them. With a name, you change it once.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="if-and-else" title="If and else">
+
+  With `if`, the code asks a yes-or-no question. Only one of the two halves runs.
+
+  <Run slot="toy" label="A sensor that decides if the roller turns" ask="Drop a ball in front of the sensor." code={`if (sensor4.isActive()) {
+    transfer.setPower(0.0);
+} else {
+    transfer.setPower(1.0);
+}`} things={[['ball', 'Ball at the sensor', 'ball-purple'], ['transfer', 'transfer', 'gecko-face', 'spin']]} start={{ ball: 'no', transfer: '1.0' }} runs={[
+    { label: 'Drop a ball', steps: [[[1], 'The question: is something in front of the sensor? Yes.', { ball: 'yes' }], [[2], 'So line 2 runs. The roller stops and doesn’t push against the ball.', { transfer: '0.0' }]] },
+    { label: 'Take it away', steps: [[[1], 'The same question again. This time the answer is no.', { ball: 'no' }], [[3, 4], 'So the part after “else” runs. The roller turns again.', { transfer: '1.0' }]] },
+  ]} />
+
+  <Fragment slot="remember">
+
+  The robot asks again in every loop, many times a second. That’s why it seems to react at once.
+
+  </Fragment>
+</Step>

@@ -1,4 +1,5 @@
-import { Toy } from '../lib/toy';
+import { Toy, still } from '../lib/toy';
+import { box, put } from '../lib/shots';
 
 /** A branch from start to merge. A hollow dot is only on this laptop. */
 class GitTree extends Toy {
@@ -22,3 +23,12 @@ class GitTree extends Toy {
   }
 }
 customElements.define('git-tree', GitTree);
+
+/** A number in the code that you change, and the wheel that turns with it. */
+class PowerNumber extends Toy {
+  a = 0;
+  setup() { this.$('scene').innerHTML = `<g data-ref="wheel">${put('gecko-face', 0, 0, 80 / Math.max(box('gecko-face')[2], box('gecko-face')[3]))}</g>`; this.onChange(() => { this.draw(); this.wake(); }); this.draw(); }
+  tick(dt: number) { const p = Number(this.value('power')); this.a += p * dt * 400; this.$('wheel').setAttribute('transform', `rotate(${this.a.toFixed(1)})`); return p !== 0 && !still.matches; }
+  draw() { const p = Number(this.value('power')), n = p.toFixed(1), spans = [...this.querySelectorAll('.java .line')[0]!.querySelectorAll('span')]; spans.filter((s) => !s.children.length && /\d/.test(s.textContent!)).at(-1)!.textContent = ` ${n}`; this.lines(1); this.text('powerOut', n); this.status(this.t[p === 0 ? 'zero' : p < 0 ? 'back' : p < 0.4 ? 'slow' : p < 1 ? 'mid' : 'full']!); }
+}
+customElements.define('power-number', PowerNumber);

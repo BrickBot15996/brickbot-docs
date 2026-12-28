@@ -1,0 +1,23 @@
+---
+/**
+ * Code that runs line by line, next to the parts it moves.
+ * things: [id, name, picture or '', 'spin' if it turns]. start: what each shows at first.
+ * runs: a button and its steps: [lit lines, what you hear, what changes]. A number other than 0 makes a thing turn.
+ */
+import Java from './Java.astro';
+import { url, type ShotName } from '../lib/shots';
+import { strings } from '../i18n';
+type Values = Record<string, string>;
+interface Props { label: string; ask: string; code: string; things: [id: string, name: string, pic: ShotName | '', spin?: 'spin'][]; start: Values; runs: { label: string; steps: [lines: number[], say: string, set?: Values][] }[]; small?: string }
+const { label, ask, code, things, start, runs, small } = Astro.props, t = strings(Astro.currentLocale, 'cards');
+---
+<run-code class="toy" data-t={JSON.stringify(t)} data-start={JSON.stringify(start)} data-runs={JSON.stringify(runs.map((r) => r.steps))} role="group" aria-label={label}>
+  <div class="toy__side">
+    <div class="things">{things.map(([id, name, pic, spin]) => <div data-ref="thing" data-id={id} data-spin={spin}>{pic && <img src={url(pic)} alt="" loading="lazy" decoding="async" />}<p>{name}<b data-ref="value">{start[id]}</b></p></div>)}</div>
+    <Java code={code} />
+  </div>
+  <p class="toy__status" data-ref="status" aria-live="polite">{ask}</p>
+  <div class="toy__controls"><div class="buttons">{runs.map((r, i) => <button class:list={['btn btn--sm', i ? 'btn--ghost' : 'btn--primary']} type="button" data-ref="run">{r.label}</button>)}</div></div>
+  {small && <p class="toy__small">{small}</p>}
+</run-code>
+<script>import '../toys/cards';</script>

@@ -82,5 +82,6 @@ export const PLAYS = plays({
   'field-drill': { file: 'better', view: '-108 -64 216 128', controls: [['pick', 'drill', ['stop', 'eight', 'fetch', 'call']]] },
   // Programming
   'git-tree': { file: 'code', view: '-108 -44 216 88', controls: [['go', ['branch', 'commit', 'push=x', 'merge=x', 'again=x']]] },
+  'power-number': { file: 'code', view: '-60 -46 120 92', controls: [['slide', 'power', -1, 1, 0.5, 0.1, true]] },
 });
 export type PlayName = keyof typeof PLAYS;
