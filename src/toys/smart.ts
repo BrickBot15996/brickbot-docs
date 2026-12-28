@@ -7,8 +7,8 @@ import { fit } from './hardware';
 
 const at = (el: Element, x: number, y: number, a = 0) => el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a.toFixed(2)})`);
 const ray = (a: number, r: number) => `${(Math.cos((a * Math.PI) / 180) * r).toFixed(1)} ${(-Math.sin((a * Math.PI) / 180) * r).toFixed(1)}`;
-/** The robot from above looking along 0°, and its turret shooting along 0°. In CAD the turret stands turned, so 213° sets it straight. */
-const robot = (k: number) => `<g data-ref="bot"><g transform="rotate(90) scale(${k})">${lay('chassis-top')}${lay('intake-top')}</g></g><g data-ref="gun"><g transform="rotate(213) scale(${k})">${lay('turret-top')}</g><path d="M0 0H${190 * k}M${165 * k} ${-22 * k}L${195 * k} 0L${165 * k} ${22 * k}" class="hot" stroke-width="2" fill="none"/></g>`;
+/** The robot from above looking along 0°, and its turret shooting along 0°. Both turn about the middle of the turret. */
+const robot = (k: number) => `<g data-ref="bot"><g transform="rotate(90) scale(${k})">${lay('bee-base-top')}</g></g><g data-ref="gun"><g transform="rotate(-90) scale(${k})">${lay('bee-turret-top')}</g><path d="M${100 * k} 0H${190 * k}M${165 * k} ${-22 * k}L${195 * k} 0L${165 * k} ${22 * k}" class="hot" stroke-width="2" fill="none"/></g>`;
 const goal = (t: Record<string, string>) => `<circle r="7" fill="none" class="hot" stroke-width="2"/><circle r="2.500" fill="#ffec17"/><text class="lbl start" x="11" y="3">${t.goal}</text>`;
 
 class KeepLooking extends Toy {

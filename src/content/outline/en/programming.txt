@@ -209,7 +209,7 @@ Shows how the last position carries on into driver control.
 -- aim-the-turret | Aim while driving | The turret looks at the target from anywhere.
 ## From position to angle
 Explains the angle to the target minus the angle of the robot.
-[play] Keep looking :: Drive around the target. The two angles are drawn and the turret follows. {needs: the turret of this season’s robot from above, from CAD => replaces last season’s turret}
+[play] Keep looking :: Drive around the target. The two angles are drawn and the turret follows.
 ## The long way round
 Shows how the code chooses when to swing back past the limit.
 [code] Don't break the wires :: Drive a circle and watch the choice in the code when the limit gets close.
