@@ -1,0 +1,62 @@
+---
+title: The rules
+description: Break one and the best page doesn’t count.
+---
+<Intro>
+
+There are only a few rules, and they’re easy to follow. If you know them before you start.
+
+</Intro>
+
+<Step id="the-limits" title="The limits">
+
+  - A cover with your team number, and at most **15 pages**
+  - A4 or US Letter, text at **10 points** or bigger
+  - Only this season’s work, since 1 January 2026
+  - First names and the first letter of the last name
+
+  <Spots slot="toy" find label="Six pages of a portfolio, each with one mistake" ask="Six pages, and each one has a problem. Tap them." done="That’s all six. Check your own pages for the same things." spots={[
+    [25, 16, 'No team number', 'The cover has to show it. The name alone isn’t enough.'],
+    [75, 16, 'A full name', 'First name and one letter: “Ana P.” Never the whole last name of a student.'],
+    [25, 50, 'Text too small', 'Everything has to be at least 10 points. If it doesn’t fit, cut words.'],
+    [75, 50, 'Last season', 'Work from before 1 January 2026 doesn’t count. Mention it in one sentence, to show how you grew.'],
+    [25, 84, 'Only a code to scan', 'Judges don’t open links or videos. What isn’t on the page doesn’t exist.'],
+    [75, 84, 'Page 16', 'The limit is the cover and fifteen pages.'],
+  ]}>
+    <div class="sheets">
+      <Sheet crop title="The Example Bots" blocks={[{ pic: 'bot-corner' }]} />
+      <Sheet crop title="Our team" foot="1" blocks={[{ list: ['Ana Popescu, builder', 'Ion M., driver', 'Radu C., programmer'] }]} />
+      <Sheet crop title="Our intake" foot="4" blocks={[{ pic: 'intake-side', half: true }, { half: true, tiny: true, p: 'The first version was made from birch and lost every third ball at the side, because the wheels were too far apart. We moved them closer, tested again with ten balls from the left, the middle and the right, and wrote down the results in a table. After that we changed the plates to aluminium, because the birch bent when the robot hit the wall.' }]} />
+      <Sheet crop title="Our arm, 2024" foot="7" blocks={[{ pic: 'servo-side', half: true }, { half: true, p: 'In autumn 2024 we built an arm with a claw.' }]} />
+      <Sheet crop title="Our code" foot="10" blocks={[{ qr: true, half: true }, { half: true, p: 'Scan to see how our code works!' }]} />
+      <Sheet crop title="Our shooter" foot="page 16" blocks={[{ pic: 'turret-side', half: true }, { half: true, p: 'It hits 9 of 10 from the far line.' }]} />
+    </div>
+  </Spots>
+
+  <Fragment slot="remember">
+
+  Rules change every season, sometimes in the middle of it. Read the current manual before you print.
+
+  </Fragment>
+</Step>
+
+<Step id="ai-needs-a-credit" title="AI needs a credit">
+
+  You may use AI for help, but you have to say so. And it doesn’t know what happened in your workshop. Only you do.
+
+  <Swap slot="toy" legend="The same paragraph" label="A paragraph with and without your own facts" views={[
+    { label: 'Without your facts', mood: 'bad', say: 'It sounds good and says nothing. Any team in the world could have sent it.' },
+    { label: 'With your facts', mood: 'good', say: 'Three facts from the notebook. Now nobody else could have written it.' },
+    { label: 'The credit', say: 'One line is enough. Put it where people can see it, for example on the cover or at the bottom of a page.' },
+  ]}>
+    <Sheet slot="0" crop title="Our intake" blocks={[{ p: 'Our innovative intake was designed with great care. Through teamwork and many iterations, we achieved outstanding performance and reliability.' }]} />
+    <Sheet slot="1" crop title="Our intake" blocks={[{ p: 'Every third ball escaped at the side. On 14 October we moved the wheels closer together. Now it collects 9 of 10, and we test it before every meet.' }]} />
+    <Sheet slot="2" crop title="Our intake" blocks={[{ p: 'Every third ball escaped at the side. On 14 October we moved the wheels closer together.' }, { mark: true, p: 'Portfolio created by Team 00000 and Claude' }]} />
+  </Swap>
+
+  <Fragment slot="remember">
+
+  Facts first, in your own words. Then let AI help you make it shorter or clearer.
+
+  </Fragment>
+</Step>
