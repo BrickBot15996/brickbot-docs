@@ -1,0 +1,156 @@
+---
+title: Gears, chains and belts
+description: Drag, pull and break your way through the three ways a robot carries motion from one place to another.
+---
+import HeroDrive from '../../../../components/HeroDrive.astro';
+import Fold from '../../../../components/Fold.astro';
+import Step from '../../../../components/Step.astro';
+import GearTrain from '../../../../components/GearTrain.astro';
+import LiftLab from '../../../../components/LiftLab.astro';
+import ToothMatch from '../../../../components/ToothMatch.astro';
+import FarApart from '../../../../components/FarApart.astro';
+import BeltTension from '../../../../components/BeltTension.astro';
+import BeltProfile from '../../../../components/BeltProfile.astro';
+import BeltName from '../../../../components/BeltName.astro';
+import TakeApart from '../../../../components/TakeApart.astro';
+import Compare from '../../../../components/Compare.astro';
+
+<div class="intro">
+  <div class="intro__text">
+    <h1>Gears, chains and belts</h1>
+    <p>Motors spin fast, but they’re weak, and they’re rarely where you need the motion. These three parts fix that. Go ahead, play with them.</p>
+  </div>
+  <HeroDrive />
+</div>
+
+<Step id="direction" title="Spin a gear">
+
+  Gears that touch turn in opposite directions. Drag one, then add more and watch the last one.
+
+  <GearTrain slot="toy" />
+
+  <Fragment slot="remember">
+
+  Need to flip the direction? Add a gear. The gears in the middle change only the direction, not the speed of the last one.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Why doesn’t the middle gear change the speed?">
+
+  For every tooth the first gear pushes, the middle one passes exactly one tooth on. Its own size cancels out. Only the first and the last gear count.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="ratio" title="Trade speed for strength">
+
+  A small gear turning a big one makes it slower but stronger. That trade is the **ratio**: 3:1 means three turns of the motor for one turn out, with three times the turning force.
+
+  Find the fastest way to lift each brick.
+
+  <LiftLab slot="toy" />
+
+  <Fragment slot="remember">
+
+  Light things want speed, heavy things want strength. In between there’s a best spot: a motor gives the most power at about half of what would stall it.
+
+  </Fragment>
+</Step>
+
+<Step id="tooth-size" title="Match the teeth">
+
+  Gears only work together if their teeth are the same size. Shops give that size in one of two ways:
+
+  - **Module (MOD)**: millimetres of diameter per tooth. Bigger number, bigger teeth.
+  - **Diametral pitch (DP)**: teeth per inch of diameter. Bigger number, *smaller* teeth.
+
+  To convert, MOD = 25.4 ÷ DP.
+
+  <ToothMatch slot="toy" />
+
+  <Fragment slot="remember">
+
+  The dashed circles are the pitch diameters: teeth × module. Where they touch is where the shafts belong, so add the two and halve it to know how far apart to drill.
+
+  </Fragment>
+</Step>
+
+<Step id="distance" title="Pull them apart">
+
+  Gears need to touch. Drag the right shaft away and see what still reaches.
+
+  <FarApart slot="toy" />
+
+  <Fragment slot="remember">
+
+  With a chain or belt, both shafts turn the **same** way. With two gears, they don’t.
+
+  </Fragment>
+</Step>
+
+<Step id="tension" title="Get the tension right">
+
+  Robots get hit. Hit this one while the belt is loose, then tighten it and try again. Keep an eye on the two painted lines.
+
+  <BeltTension slot="toy" />
+
+  <Fragment slot="remember">
+
+  Use the least tension that never skips. More than that only wastes power. The same goes for chains.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Why does a loose belt skip?">
+
+  A belt tooth only pushes while it sits deep in its groove. When there’s slack, a sudden hit lifts the belt off the pulley a little, the teeth climb out, and they drop into the next groove.
+
+  It’s worst on the smaller pulley, because fewer teeth share the force there.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="belt-teeth" title="Belts have tooth sizes too">
+
+  A belt’s teeth have a **pitch** (the distance between them) and a **profile** (their shape). The pulley has to match both.
+
+  - **HTD** teeth are round and deep. The 5 mm size is a good pick where there are hits.
+  - **GT2** teeth fill their grooves better, so there’s less play. The small sizes suit fast, light or precise mechanisms.
+
+  <BeltProfile slot="toy" />
+
+  <Fragment slot="remember">
+
+  3 mm GT2 and 3 mm HTD look almost the same in your hand. Read the label before you mix them.
+
+  </Fragment>
+</Step>
+
+<Step id="belt-name" title="Read the label">
+
+  The name of a belt tells you everything you need to order it. Shops sometimes change the order, but it’s always these three things.
+
+  <BeltName slot="toy" />
+
+</Step>
+
+<Step id="inside" title="Take one apart">
+
+  Six kinds of parts make a complete belt drive. Slide it open and tap them.
+
+  <TakeApart slot="toy" />
+
+</Step>
+
+<section class="wide" id="choose">
+  <h2>Which one should you use?</h2>
+  <p>All three do the same job. What changes is what you pay for it.</p>
+  <Compare caption="Gears, chain and belt compared" heads={['Gears', 'Chain', 'Belt']} rows={[
+    ['What you get', 'The least wasted power. Compact, with very little play.', 'Any length you like, one pair of links at a time. Very strong.', 'Light, quiet and smooth. Little to maintain once it’s set.'],
+    ['What it costs you', 'Shafts must be close, and placed precisely. Direction flips each time.', 'Heavy and noisy. Has play, and stretches, so it needs tightening again.', 'Fixed lengths only. Skips teeth if it’s loose or hit hard.'],
+    ['Shafts apart', 'Close together', 'Any distance', 'Medium to long'],
+    ['Use it for', 'Slowing a motor down right where it sits. Linking two rollers that turn opposite ways.', 'Heavy arms that turn slowly. Long, awkward distances.', 'Drivetrain wheels, intake rollers and flywheels.'],
+  ]} />
+  <p class="wide__end">Not sure? Start with a belt. If the shafts are too close for one, use gears. If the force is too much for one, use a chain.</p>
+</section>

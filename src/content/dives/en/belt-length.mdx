@@ -1,0 +1,33 @@
+---
+title: Choose a belt length
+description: Belts only come in whole teeth, so the belt decides where your shafts go. Work it out before you drill.
+topic: Power and motion
+from: [robot/gears-chains-belts]
+---
+import BeltCalc from '../../../components/BeltCalc.astro';
+
+<BeltCalc />
+
+## How to use it
+
+1. Pick your pulleys first. Their teeth set the ratio.
+2. Set the shaft distance you’d like.
+3. Look up which belts the shop really sells near that number of teeth. Not every length exists.
+4. Drill the shafts at the distance in the table, not at the one you wished for.
+
+## The formula
+
+With pulley radii *r* and *R* (teeth × pitch ÷ 2π) and shafts *C* apart:
+
+| | |
+|---|---|
+| Tilt of the belt | sin *t* = (*R* − *r*) ÷ *C* |
+| Belt length | 2*C* cos *t* + π(*r* + *R*) + 2*t*(*R* − *r*), with *t* in radians |
+
+When both pulleys are the same size, this becomes 2*C* + 2π*r*: two straight runs and one full circle.
+
+## What about tension?
+
+The table gives the distance where the belt is exactly as long as its path, with no slack and no stretch. Real holes and real belts are never exact, so plan a way to adjust: slots for the motor, or an idler pulley that pushes on the belt.
+
+Put an idler on the slack side of the belt. A smooth one can press on the back; on the toothed side, use a pulley with matching teeth.
