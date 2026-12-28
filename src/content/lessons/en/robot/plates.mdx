@@ -1,0 +1,62 @@
+---
+title: Design a plate
+description: Start from the holes, finish with the outline.
+---
+<Intro>
+
+Our robots are made of flat plates, because a workshop can cut any shape we draw. That freedom is easier to handle if you always draw in the same order.
+
+</Intro>
+
+<Step id="holes-first" title="Holes first">
+
+  A plate is there to hold things in the right place. So draw what it holds first, and the plate last. This is the real side plate of our DECODE robot.
+
+  <Swap slot="toy" walk label="A side plate drawn in six steps" views={[
+    { label: 'Bearings', say: 'Where the shafts go. These places come from the master sketch.' },
+    { label: 'Bolts', say: 'Four around every bearing, plus the spacers that hold the two plates together.' },
+    { label: 'Outline', say: 'Now draw around it all. Leave at least 5 mm of metal around every hole.' },
+    { label: 'Ribs', say: 'Connect the holes with straight ribs. What lies in between isn’t needed.' },
+    { label: 'Pockets', say: 'Cut out everything between the ribs.' },
+    { label: 'Fillets', say: 'Round every corner. The cutter is round anyway, and sharp corners are where cracks start.', mood: 'good' },
+  ]}><Plate slot="0" step={0} /><Plate slot="1" step={1} /><Plate slot="2" step={2} /><Plate slot="3" step={3} /><Plate slot="4" step={4} /><Plate slot="5" step={5} /></Swap>
+
+  <Fragment slot="remember">
+
+  If you draw the outline first, you’ll draw it three times.
+
+  </Fragment>
+</Step>
+
+<Step id="get-the-distances-right" title="Get the distances right">
+
+  Two gears want an exact distance between their shafts. A belt does too. Half a millimetre decides whether it runs, rattles or jams.
+
+  <Play slot="toy" name="shaft-gap" />
+
+  <Fragment slot="remember">
+
+  Gears: add the teeth, times the mod, divided by two. Add 0.1 mm so they run freely.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="And for a belt?">
+
+  It depends on the length of the belt and on both pulleys. Use the calculator in [Gears, chains and belts](/en/robot/gears-chains-belts). It gives you the exact distance for a belt you can buy.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="two-plates-make-a-box" title="Two plates make a box">
+
+  One plate bends like a sheet of paper. Two plates with spacers between them don’t, if there are enough spacers in the right places.
+
+  <Play slot="toy" name="twist-it" />
+
+  <Fragment slot="remember">
+
+  Put a spacer near every corner, and one near everything heavy.
+
+  </Fragment>
+</Step>
