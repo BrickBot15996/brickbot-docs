@@ -1,0 +1,75 @@
+---
+title: Shafts and bearings
+description: How to let something spin without wobbling, rubbing or falling out.
+---
+import Cover from '../../../../components/Cover.astro';
+import Fold from '../../../../components/Fold.astro';
+import HoldShaft from '../../../../components/HoldShaft.astro';
+import LiveDead from '../../../../components/LiveDead.astro';
+import Step from '../../../../components/Step.astro';
+import WheelApart from '../../../../components/WheelApart.astro';
+
+<div class="intro intro--lesson">
+  <div class="intro__text">
+    <h1>Shafts and bearings</h1>
+    <p>Everything that spins on the robot sits on a shaft. Hold that shaft well and half of your problems never happen.</p>
+  </div>
+  <Cover name="wheel" />
+</div>
+
+<Step id="two-bearings-always" title="Two bearings, always">
+
+  A bearing always has a little play, so a shaft can lean in it. A second bearing stops that.
+
+  The further apart they are, the straighter the shaft stays.
+
+  <HoldShaft slot="toy" />
+
+  <Fragment slot="remember">
+
+  Every shaft gets two bearings, as far apart as you can manage.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Why not three?">
+
+  Three holes are never perfectly in line, so the third bearing bends the shaft a little on every turn. It gets harder to spin. Use three only on long shafts, and check that it still turns easily by hand.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="rex-hubs-and-collars" title="REX, hubs and collars">
+
+  We use **8 mm REX** shaft. It’s a hexagon with rounded corners, so it can drive a hub and still spin in a round bearing.
+
+  Pull the wheel apart and ask every piece why it’s there.
+
+  <WheelApart slot="toy" />
+
+  <Fragment slot="remember">
+
+  Something must turn the wheel, and something must stop the shaft from sliding out. Check both.
+
+  </Fragment>
+</Step>
+
+<Step id="who-does-the-turning" title="Who does the turning">
+
+  On a **live axle** the shaft turns together with the wheel. On a **dead axle** the shaft stands still and the wheel spins around it.
+
+  <LiveDead slot="toy" />
+
+  <Fragment slot="remember">
+
+  Driving something? Live axle. Only rolling along? A dead axle is simpler, and it doubles as a brace for the frame.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Where do the bearings go?">
+
+  Always between what spins and what doesn’t. On a live axle that’s in the plates. On a dead axle it’s inside the wheel.
+
+  </Fold>
+  </Fragment>
+</Step>

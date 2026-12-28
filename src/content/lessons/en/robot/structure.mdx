@@ -1,0 +1,79 @@
+---
+title: Structure
+description: Low-side U-channel, block mounts and pattern spacers hold almost everything.
+---
+import Cover from '../../../../components/Cover.astro';
+import BendIt from '../../../../components/BendIt.astro';
+import Fold from '../../../../components/Fold.astro';
+import Needs from '../../../../components/Needs.astro';
+import PatternSlide from '../../../../components/PatternSlide.astro';
+import Step from '../../../../components/Step.astro';
+
+<div class="intro intro--lesson">
+  <div class="intro__text">
+    <h1>Structure</h1>
+    <p>Structure is everything that holds the robot together. Most of ours is made from three kinds of parts.</p>
+  </div>
+  <Cover name="plates" />
+</div>
+
+<Step id="the-8-mm-pattern" title="The 8 mm pattern">
+
+  Every goBILDA part has holes **8 mm** apart. It doesn’t matter which two parts you pick up: they fit.
+
+  Slide the plate around until a screw could go through.
+
+  <PatternSlide slot="toy" />
+
+  <Fragment slot="remember">
+
+  Your own plates should have holes 8 mm apart too. Then they fit everything we already own.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="What are the big round holes for?">
+
+  A 14 mm hole fits a bearing, with a shaft through it. The small holes around it hold the motor, the mount or whatever drives that shaft.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="the-short-list" title="The short list">
+
+  - **Low-side U-channel** makes the frame.
+  - **Block mounts** join two parts at a right angle.
+  - **Pattern spacers** keep two parts a fixed distance apart, and pass the holes on to the next part.
+
+  If you can’t solve it with these three, draw a plate.
+
+  <Needs slot="toy" title="Our shelf" />
+
+  <Fragment slot="remember">
+
+  Look on the shelf before you order. We probably have it.
+
+  </Fragment>
+</Step>
+
+<Step id="why-low-side-channel" title="Why low-side channel">
+
+  The sides of low-side channel are 12 mm high instead of 48. So it takes up less room and weighs about half: 50 g instead of 97 g for a piece of 144 mm.
+
+  You pay for that when something pushes on its flat face.
+
+  <BendIt slot="toy" />
+
+  <Fragment slot="remember">
+
+  Low-side channel is light and small. Turn it so the load pushes on its edge.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="And if the load has to push on the flat face?">
+
+  Close the open side with a plate, or screw two channels together. A closed box bends far less than an open one. Or use normal channel for that one piece.
+
+  </Fold>
+  </Fragment>
+</Step>

@@ -1,0 +1,86 @@
+---
+title: Wheels and rollers
+description: Each one grips something different.
+---
+import Cover from '../../../../components/Cover.astro';
+import Fold from '../../../../components/Fold.astro';
+import HeavyLight from '../../../../components/HeavyLight.astro';
+import PushWheel from '../../../../components/PushWheel.astro';
+import SqueezeBall from '../../../../components/SqueezeBall.astro';
+import Step from '../../../../components/Step.astro';
+
+<div class="intro intro--lesson">
+  <div class="intro__text">
+    <h1>Wheels and rollers</h1>
+    <p>Some wheels grip the floor, some grip a ball, and one only counts. Pick by what it has to hold on to.</p>
+  </div>
+  <Cover name="wheel" />
+</div>
+
+<Step id="wheels-that-drive" title="Wheels that drive">
+
+  A **mecanum** wheel is covered in slanted rollers. Four of them let the robot drive sideways.
+
+  An **odometry** wheel has no motor. It only measures how far the robot went.
+
+  Push each one around.
+
+  <PushWheel slot="toy" />
+
+  <Fragment slot="remember">
+
+  Mecanum wheels drive us in any direction. Odometry wheels tell us where we ended up.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="What’s the catch with mecanum?">
+
+  The rollers push at an angle, so some of the motor’s work is lost, most of all when you drive sideways. Another robot can also push you around more easily. For us, moving in any direction is worth it.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="wheels-that-grab" title="Wheels that grab">
+
+  An intake roller has to bend a little and grip a lot. Too loose and the ball slips. Too tight and it jams.
+
+  Try each roller at the same squeeze.
+
+  <SqueezeBall slot="toy" />
+
+  <Fragment slot="remember">
+
+  Make the distance between the roller and the floor adjustable. You’ll never guess it right the first time.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="How do we make our own?">
+
+  Pour liquid silicone into a 3D printed mould with the hub already in it, and let it set. You get any width and shape you like, and a new one costs little. Mix it exactly as the pack says, or it stays sticky.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="wheels-that-throw" title="Wheels that throw">
+
+  A **flywheel** saves up energy by spinning. Every ball takes some of it away, and the motor has to bring it back.
+
+  Shoot four in a row and watch the speed.
+
+  <HeavyLight slot="toy" />
+
+  <Fragment slot="remember">
+
+  Heavy wheels keep their speed between shots. Start them early, because they take longer to get there.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="And what does the grip do?">
+
+  The ball touches the wheel for only a moment. With good grip, it gets up to speed in that moment. With bad grip it slips, and every shot is a bit different. A worn wheel does the same, so check it before a match.
+
+  </Fold>
+  </Fragment>
+</Step>

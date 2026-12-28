@@ -1,0 +1,89 @@
+---
+title: Screws, nuts and washers
+description: The small parts that decide whether the robot survives the match.
+---
+import Cover from '../../../../components/Cover.astro';
+import Fold from '../../../../components/Fold.astro';
+import ScrewStack from '../../../../components/ScrewStack.astro';
+import ShakeLoose from '../../../../components/ShakeLoose.astro';
+import Step from '../../../../components/Step.astro';
+import ThreeHeads from '../../../../components/ThreeHeads.astro';
+
+<div class="intro intro--lesson">
+  <div class="intro__text">
+    <h1>Screws, nuts and washers</h1>
+    <p>Nobody notices a good screw. Everybody notices the one that fell out during a match.</p>
+  </div>
+  <Cover name="plates" />
+</div>
+
+<Step id="m4-and-how-long" title="M4, and how long">
+
+  Almost every screw on the robot is an **M4**: 4 mm thick. Only the length changes.
+
+  Add up what the screw goes through, then add 5 mm for the lock nut. Pick the next length up.
+
+  <ScrewStack slot="toy" />
+
+  <Fragment slot="remember">
+
+  The screw should come out of the nut by one or two turns of thread. No less, and not much more.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Do I count the head?">
+
+  No. The length of a screw is measured from under the head. Only a countersunk screw is measured with its head, because the head disappears into the plate.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="things-that-shake-loose" title="Things that shake loose">
+
+  A robot shakes all match long. Every hit can turn a nut a tiny bit.
+
+  A **lock nut** has a nylon ring that grips the thread. Shake the robot and compare.
+
+  <ShakeLoose slot="toy" />
+
+  <Fragment slot="remember">
+
+  Use a lock nut wherever a nut fits. Use threadlocker where it doesn’t.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="When do I use threadlocker?">
+
+  When a screw goes into metal with its own thread, like a motor or a hub. One small drop of the blue kind is enough, and you can still take it out with a normal key. Keep it away from plastic: it can make some plastics crack.
+
+  </Fold>
+  <Fold q="Can I use a lock nut again?">
+
+  A few times. When you can spin it on with your fingers all the way, the nylon is worn out. Throw it away.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="heads-and-tools" title="Heads and tools">
+
+  A **button** head is low and round. A **socket** head is tall, but its key is bigger, so you can tighten it harder. A **countersunk** head sinks into the plate.
+
+  Bring the moving part closer and see which one still fits.
+
+  <ThreeHeads slot="toy" />
+
+  <Fragment slot="remember">
+
+  Push the key all the way in before you turn. Most stripped screws come from a key that was only halfway in.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Which key fits which screw?">
+
+  For M4: 2.5 mm for button and countersunk heads, 3 mm for socket heads. If the key feels loose, it’s the wrong one, or it’s worn out.
+
+  </Fold>
+  </Fragment>
+</Step>

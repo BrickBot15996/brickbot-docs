@@ -1,0 +1,79 @@
+---
+title: Motors, servos and sensors
+description: Muscles and senses, and the hubs that connect them.
+---
+import Cover from '../../../../components/Cover.astro';
+import Fold from '../../../../components/Fold.astro';
+import HubPorts from '../../../../components/HubPorts.astro';
+import RobotSees from '../../../../components/RobotSees.astro';
+import Step from '../../../../components/Step.astro';
+import ThreeJobs from '../../../../components/ThreeJobs.astro';
+
+<div class="intro intro--lesson">
+  <div class="intro__text">
+    <h1>Motors, servos and sensors</h1>
+    <p>Motors and servos move the robot. Sensors tell it what’s going on. The hubs connect them to your code.</p>
+  </div>
+  <Cover name="wiring" />
+</div>
+
+<Step id="muscles" title="Muscles">
+
+  - A **motor** is strong and keeps turning.
+  - A **servo** goes to an angle and holds it.
+  - A **continuous servo** keeps turning, but weakly.
+
+  Pick a job, then the muscle for it.
+
+  <ThreeJobs slot="toy" />
+
+  <Fragment slot="remember">
+
+  Has to keep turning, or lift something? Motor. Has to go to a place and stay there? Servo.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="How many can we use?">
+
+  Eight motors and eight servos on the whole robot. Four motors already go to the wheels, so choose carefully what gets the other four.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="senses" title="Senses">
+
+  Without sensors, the robot is blind. Drag the ball in and see what each one notices.
+
+  One sensor isn’t in the picture: the **encoder**. It sits in every motor and counts how far it turned.
+
+  <RobotSees slot="toy" />
+
+  <Fragment slot="remember">
+
+  Use the simplest sensor that answers your question. “Is there a ball?” only needs a break beam.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Which mistakes do they make?">
+
+  A distance sensor can miss dark or shiny things. A colour sensor changes its mind when the light changes, so test it at the competition too. A break beam fails when its two halves aren’t pointing at each other.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="the-hubs" title="The hubs">
+
+  The **Control Hub** is the brain: your code runs on it. The **Expansion Hub** adds the same ports once more.
+
+  Tap a port to see what plugs in.
+
+  <HubPorts slot="toy" />
+
+  <Fragment slot="remember">
+
+  Write down what’s in every port. The code has to use exactly the same list.
+
+  </Fragment>
+</Step>
