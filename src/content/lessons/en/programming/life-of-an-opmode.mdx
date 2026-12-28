@@ -1,0 +1,46 @@
+---
+title: The life of an OpMode
+description: Init, start, loop, stop.
+---
+<Intro>
+
+An **OpMode** is a program the drivers can choose and start. Ours always has the same four parts, and you only fill them in.
+
+</Intro>
+
+<Step id="four-moments" title="Four moments">
+
+  The Driver Station has a button for init and a button for start. Each one wakes up other parts of your code.
+
+  <Run slot="toy" label="The four methods of an OpMode" ask="Press INIT, then START, like a driver." code={`@TeleOp(name = "My TeleOp")
+@Bindings(bindings = MyBindings.class)
+public class MyTeleOp extends BrickOpMode {
+    public void onInit()   { }
+    public void initLoop() { }
+    public void onStart()  { }
+    public void run()      { }
+}`} things={[['ds', 'Driver Station', ''], ['loops', 'Times it ran', '']]} start={{ ds: '–', loops: '0' }} runs={[
+    { label: 'INIT', steps: [[[4], 'onInit runs once. Get everything ready here.', { ds: 'INIT', loops: '1' }], [[5], 'initLoop runs again and again, while everybody waits for the match.', { loops: '1' }], [[5], 'And again.', { loops: '2' }], [[5], 'And again, until somebody presses start.', { loops: '3' }]] },
+    { label: 'START', steps: [[[6], 'onStart runs once, at the moment the match begins.', { ds: 'START', loops: '1' }], [[7], 'run is the real program. It repeats many times a second.', { loops: '1' }], [[7], 'Each time it does a tiny bit of work.', { loops: '2' }], [[7], 'It goes on until the match ends.', { loops: '3' }]] },
+    { label: 'STOP', steps: [[[], 'Everything stops, and all motors get zero power.', { ds: '–', loops: '0' }]] },
+  ]} />
+
+  <Fragment slot="remember">
+
+  Robots may not move during init unless you mean it. So be careful with what you put in the first two.
+
+  </Fragment>
+</Step>
+
+<Step id="what-the-quickstart-does-for-you" title="What the quickstart does for you">
+
+  Around your `run()`, our framework does the boring work, always in the same order. That’s one **loop**.
+
+  <Play slot="toy" name="loop-ring" />
+
+  <Fragment slot="remember">
+
+  You never call these steps yourself. If you do, they run twice.
+
+  </Fragment>
+</Step>

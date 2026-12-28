@@ -83,5 +83,9 @@ export const PLAYS = plays({
   // Programming
   'git-tree': { file: 'code', view: '-108 -44 216 88', controls: [['go', ['branch', 'commit', 'push=x', 'merge=x', 'again=x']]] },
   'power-number': { file: 'code', view: '-60 -46 120 92', controls: [['slide', 'power', -1, 1, 0.5, 0.1, true]] },
+  'loop-ring': { file: 'opmode', view: '-108 -68 216 136', controls: [['slide', 'speed', 0, 12, 0.5, 0.5]] },
+  'robot-froze': { file: 'opmode', view: '-108 -62 216 124', two: true, controls: [['pick', 'code', ['sleep', 'command']], ['go', ['go']]] },
+  'loop-rate': { file: 'opmode', view: '-108 -32 216 58', two: true, controls: [['slide', 'reads', 0, 20, 14, 1, true], ['slide', 'writes', 0, 14, 6, 1, true], ['tick', ['bulk']], ['out', ['ms', 'hz']]] },
+  'pad-live': { file: 'opmode', view: '-88 -62 176 112', controls: [['out', ['x', 'y', 'trig', 'shots']]] },
 });
 export type PlayName = keyof typeof PLAYS;
