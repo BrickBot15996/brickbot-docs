@@ -188,7 +188,7 @@ Explains control points with Bézier curves.
 ## Which way to face
 Covers constant, changing and path-following heading.
 [compare] Three ways to turn :: The same path three times, each with another heading.
--- tune-pedro | Tune Pedro Pathing | An hour of tuning saves a week of guessing.
+-- tune-pedro | Tune Pedro Pathing | Teach Pedro how your robot drives and brakes.
 ## In this order
 Lists the tuners and what each one measures.
 [explore] The tuning road :: Every tuner in order, with what the robot will do, how much space it needs and what a good result looks like. {needs: your tuned Pedro values and the order you tune in => shown as an example of a good result at each stop}
