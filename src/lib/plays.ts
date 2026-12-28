@@ -97,5 +97,7 @@ export const PLAYS = plays({
   'full-intake': { file: 'subsystems', view: '-120 -66 200 130', controls: [['tick', ['hold', 'full', 'raise'], ['hold', 'full', 'raise']], ['go', ['add', 'empty=x']]] },
   'mecanum-code': { file: 'mecanum', view: '-108 -62 216 124', controls: [['out', ['forward', 'sideways', 'turning_', 'fl', 'fr', 'bl', 'br']]] },
   'two-drivers': { file: 'subsystems', view: '-108 -62 216 124', two: true, controls: [['slide', 'heading', 0, 180, 180, 15, true], ['go', ['away', 'reset=x']]] },
+  'done-yet': { file: 'commands', view: '-108 -50 216 100', controls: [['go', ['go']]] },
+  'build-shot': { file: 'commands', view: '-112 -66 224 132', controls: [['pick', 'group', ['Sequential', 'Parallel']], ['go', ['go', 'clear=x']], ['go', ['open=x', 'wait=x', 'feed=x', 'close=x']]] },
 });
 export type PlayName = keyof typeof PLAYS;

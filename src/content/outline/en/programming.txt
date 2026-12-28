@@ -130,10 +130,10 @@ Lists instant, sleep, wait until, timed, loop and conditional commands.
 -- sequences | One after another, or all at once | Build a routine from small commands.
 ## Sequential and parallel
 Shows how groups work and when each one finishes.
-[play] Build the shot :: Drag commands onto a timeline, press run and see the robot shoot, or jam.
+[play] Build the shot :: Drag commands onto a timeline, press run and see the robot shoot, or jam. {needs: a side view of the new shooter with its stopper from CAD => replaces the drawn stopper with the real one}
 ## The real shot
 Reads our shoot() command line by line.
-[code] shoot() :: The code from this season runs step by step next to the stopper, the rollers and the flywheel.
+[code] shoot() :: The code from this season runs step by step next to the stopper, the rollers and the flywheel. {needs: the shooting code of this season, and your OK to show it in public => replaces the version I wrote from the robot description}
 -- conflicts | When commands fight | Two commands, one motor, one winner.
 ## Conflict groups
 Explains how a new command replaces the old one.

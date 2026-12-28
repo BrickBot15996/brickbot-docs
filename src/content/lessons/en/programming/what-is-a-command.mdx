@@ -1,0 +1,47 @@
+---
+title: What a command is
+description: A small job that says when it’s done.
+---
+<Intro>
+
+A shot takes about a second, and one loop takes a few thousandths of one. A **command** is a job that can last many loops without stopping them.
+
+</Intro>
+
+<Step id="asked-in-every-loop" title="Asked in every loop">
+
+  The **scheduler** keeps a list of running commands. In every loop it gives each of them a tiny turn and asks: are you done yet?
+
+  <Play slot="toy" name="done-yet" />
+
+  <Fragment slot="remember">
+
+  A command never waits. It says “not yet” and gives the loop back.
+
+  </Fragment>
+</Step>
+
+<Step id="the-ones-we-have" title="The ones we have">
+
+  You rarely write a new kind of command. These six cover almost everything.
+
+  <Run slot="toy" label="Six kinds of commands, each with one line of code" ask="Tap a command and see what it does to the parts." code={`new InstantCommand(() -> open())
+new SleepCommand(300)
+new WaitUntilCommand(() -> isFast())
+new TimedCommand(() -> feed(), 0.5)
+new LoopCommand(blink, 3)
+new ConditionalCommand(() -> moveUp())`} things={[['stop', 'Stopper', 'servo-face'], ['wheel', 'Flywheel', 'flywheel', 'spin'], ['belt', 'Transfer', 'gecko-face', 'spin'], ['time', 'Time', '']]} start={{ stop: 'closed', wheel: '0.6', belt: '0', time: '0 ms' }} runs={[
+    { label: 'Instant', steps: [[[1], 'It does its thing once and is done in the same loop.', { stop: 'open', time: '0 ms', belt: '0' }]] },
+    { label: 'Sleep', steps: [[[2], 'It does nothing at all, for 300 milliseconds. The rest of the robot goes on.', { time: '0 ms', belt: '0' }], [[2], 'Not yet…', { time: '150 ms' }], [[2], 'Now it’s done.', { time: '300 ms' }]] },
+    { label: 'Wait until', steps: [[[3], 'It asks a question in every loop. Is the flywheel fast enough?', { wheel: '0.6', time: '0 ms', belt: '0' }], [[3], 'Not yet…', { wheel: '0.8', time: '400 ms' }], [[3], 'Yes! Only now does the next command get its turn.', { wheel: '1.0', time: '700 ms' }]] },
+    { label: 'Timed', steps: [[[4], 'It does the same thing in every loop, here for half a second.', { belt: '1', time: '0 ms' }], [[4], 'Careful: this one counts in seconds, all the others in milliseconds.', { time: '500 ms', belt: '0' }]] },
+    { label: 'Loop', steps: [[[5], 'It repeats another command, here three times.', { stop: 'open', time: '1 of 3', belt: '0' }], [[5], 'Again.', { stop: 'closed', time: '2 of 3' }], [[5], 'And the last time.', { stop: 'open', time: '3 of 3' }]] },
+    { label: 'Conditional', steps: [[[6], 'It calls your method in every loop, until the method answers “true”.', { time: 'false', belt: '0' }], [[6], 'So your own code decides when the job is done.', { time: 'true' }]] },
+  ]} />
+
+  <Fragment slot="remember">
+
+  `TimedCommand` takes seconds (`0.5`). All the others take milliseconds (`500`).
+
+  </Fragment>
+</Step>
