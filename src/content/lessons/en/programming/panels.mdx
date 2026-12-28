@@ -1,0 +1,48 @@
+---
+title: Tune live with Panels
+description: Change numbers while the robot runs.
+---
+<Intro>
+
+Change a number, upload, wait, try, repeat. With **Panels** you skip the middle part: it’s a page in your browser that talks to the running robot.
+
+</Intro>
+
+<Step id="see-and-change" title="See and change">
+
+  Connect your laptop to the robot’s Wi-Fi and open `192.168.43.1:8001`. Every class with `@Configurable` above it shows up there, with all its `public static` numbers.
+
+  <Spots slot="toy" label="The Panels dashboard" ask="Tap a part of the dashboard." spots={[
+    [62, 7, 'Configurables', 'Your constants. Type a new number, and the robot uses it right away.'],
+    [95, 7, 'Graph', 'The target and the real value over time. That’s how you see a bounce that’s too quick for your eyes.'],
+    [62, 52, 'Telemetry', 'The same text as on the Driver Station, but on a big screen.'],
+    [29, 39, 'Field', 'Where the robot thinks it is, and which path it’s following.'],
+    [29, 7, 'OpMode Control', 'Start and stop programs from the laptop. Keep the Driver Station in your hand anyway!'],
+    [95, 66, 'Gamepad', 'Shows which buttons are pressed. You can even drive with a gamepad on the laptop.'],
+  ]}><Dashboard /></Spots>
+
+  <Fragment slot="remember">
+
+  Found a good number? Write it into the code right away. Otherwise it’s gone with the next upload.
+
+  </Fragment>
+</Step>
+
+<Step id="not-at-competitions" title="Not at competitions">
+
+  Dashboards like Panels are **not allowed** at competitions. So the robot has to play just as well without it. What still works when you pull the plug?
+
+  <Sort slot="toy" label="What works without the dashboard?" bins={['Still works', 'Breaks']} ask="The laptop is gone. Does this still work?" cards={[
+    ['The slide uses kP from the constants class.', 0, 'The number is in the code. Panels only changes it, it isn’t where it lives.', 's-pulley'],
+    ['You found the perfect kP yesterday, but only typed it into the browser.', 1, 'The code still has the old number. Always write good numbers back.', 's-motor'],
+    ['The driver looks at the graph to know when the flywheel is ready.', 1, 'No graph, no answer. Let the code check the speed, or show it on the Driver Station.', 'flywheel'],
+    ['The program is started from the laptop.', 1, 'In a match, only the Driver Station starts programs. Practise it that way.', 'hub'],
+    ['The robot prints the number of balls with telemetry.addData.', 0, 'That goes to the Driver Station, and that’s allowed.', 'ball-purple'],
+  ]} />
+
+  <Fragment slot="remember">
+
+  Before a competition, run the OpMode “Enable/Disable Panels” once to switch it off, and then play a whole practice match.
+
+  </Fragment>
+</Step>

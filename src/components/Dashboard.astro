@@ -1,0 +1,17 @@
+---
+/** The Panels dashboard, drawn with our own numbers until we have a screenshot of it. */
+const box = (x: number, y: number, w: number, h: number) => ({ x, y, width: w, height: h, rx: 5, fill: '#191919' });
+const rows = [['kP', '0.060'], ['kD', '0.012'], ['kF', '0.150'], ['kStatic', '0.040']];
+---
+<svg viewBox="0 0 320 190" aria-hidden="true" class="dash">
+  <rect width="320" height="190" rx="7" fill="#262626" />
+  <rect {...box(6, 6, 96, 54)} /><text x="54" y="19" class="dash__h">OpMode Control</text><text x="54" y="36" class="dash__b">My TeleOp</text>{['Init', 'Start', 'Stop'].map((t, i) => <><rect x={12 + i * 29} y="43" width="26" height="11" rx="2.500" fill="#2f2f2f" /><text x={25 + i * 29} y="51" class="dash__s">{t}</text></>)}
+  <rect {...box(6, 66, 96, 118)} /><text x="54" y="79" class="dash__h">Field</text><rect x="14" y="88" width="80" height="80" fill="#383838" /><path d="M27.300 88V168M40.700 88V168M54 88V168M67.300 88V168M80.700 88V168M14 101.300H94M14 114.700H94M14 128H94M14 141.300H94M14 154.700H94" stroke="#1b1b1b" stroke-width=".8" /><path d="M24 158C40 150 38 118 66 112" fill="none" stroke="#ffec17" stroke-width="1.500" /><rect x="60" y="106" width="12" height="12" rx="1.500" fill="none" stroke="#fff" stroke-width="1.300" transform="rotate(20 66 112)" />
+  <rect {...box(108, 6, 100, 80)} /><text x="158" y="19" class="dash__h">Configurables</text>{rows.map(([k, v], i) => <><text x="116" y={36 + i * 13} class="dash__t">{k}</text><rect x="162" y={28 + i * 13} width="38" height="10.500" rx="1.500" fill="none" stroke="#8a8a8a" stroke-width=".7" /><text x="166" y={35.800 + i * 13} class="dash__t">{v}</text></>)}
+  <rect {...box(108, 92, 100, 92)} /><text x="158" y="105" class="dash__h">Telemetry</text>{['balls: 3', 'velocity: 1548', 'x: 38.2  y: 61.0', 'loop: 142 Hz'].map((t, i) => <text x="116" y={122 + i * 13} class="dash__t">{t}</text>)}
+  <rect {...box(214, 6, 100, 106)} /><text x="264" y="19" class="dash__h">Graph</text><path d="M222 28V102H306" fill="none" stroke="#666" stroke-width=".8" /><path d="M222 48H306" stroke="#ffec17" stroke-width="1" stroke-dasharray="3 2" /><path d="M222 98C232 96 236 40 246 42S256 54 264 48S280 48 306 48" fill="none" stroke="#fff" stroke-width="1.500" />
+  <rect {...box(214, 118, 100, 66)} /><text x="264" y="131" class="dash__h">Gamepad</text><path d="M238 142Q264 137 290 142Q300 146 301 162Q301 178 293 176Q286 172 282 166H246Q242 172 235 176Q227 178 227 162Q228 146 238 142Z" fill="none" stroke="#bbb" stroke-width="1.300" /><circle cx="246" cy="154" r="5" fill="#bbb" /><circle cx="282" cy="154" r="5" fill="#ffec17" />
+</svg>
+<style>
+  .dash { width: 100%; height: auto; display: block; } text { fill: #ddd; font-size: 7px; } .dash__h { font-size: 8px; text-anchor: middle; fill: #fff; } .dash__b { font-size: 9px; text-anchor: middle; } .dash__s { font-size: 6px; text-anchor: middle; }
+</style>
