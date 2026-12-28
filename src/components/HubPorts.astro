@@ -1,10 +1,12 @@
 ---
+import Shot from './Shot.astro';
 import { strings } from '../i18n';
 const t = strings(Astro.currentLocale, 'hub');
 /** Port and how many connectors of it a Control Hub has (REV's specification). Grouped by use, not drawn where they really sit. */
 const groups = [['power', [['battery', 2], ['five', 2]]], ['move', [['motor', 4], ['encoder', 4], ['servo', 6]]], ['sense', [['digital', 4], ['analog', 2], ['i2c', 4]]], ['link', [['rs485', 2]]]] as const;
 ---
 <hub-ports class="toy" data-t={JSON.stringify(t)}>
+  <Shot name="hub" class="hub__real" />
   <div class="hub" role="group" aria-label={t.label}>{groups.map(([g, ports]) => <div class="hub__group"><p>{t[`g_${g}`]}</p><div>{ports.map(([k, n]) => <button type="button" data-port={k} aria-pressed="false"><span class="hub__pins" aria-hidden="true">{Array.from({ length: n }, () => <i />)}</span><b>{t[`n_${k}`]}</b><small>× {n}</small></button>)}</div></div>)}</div>
   <p class="toy__status" data-ref="status" aria-live="polite">{t.ask}</p>
   <p class="toy__small">{t.small}</p>

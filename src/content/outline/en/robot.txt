@@ -86,7 +86,7 @@ Explains the hole grid that lets every part fit every other part.
 [play] Everything lines up :: Slide a plate over a channel. Holes light up whenever they match and a screw could go through.
 ## The short list
 Shows the few structure parts we use and the job of each one.
-[explore] Our shelf :: The real parts laid out on a bench. Tap one to turn it around and see where it sits on a robot.
+[explore] Our shelf :: The real parts laid out on a bench. Tap one to see it up close and where it sits on the robot.
 ## Why low-side channel
 Compares it with the normal channel for weight, stiffness and space.
 [compare] Bend it :: Push on both channels with the same force and see how far each one bends.
@@ -118,7 +118,7 @@ Introduces mecanum wheels, and odometry wheels that only measure.
 [play] Push it sideways :: Shove a normal wheel and a mecanum wheel from the side. One slides, one rolls.
 ## Wheels that grab
 Covers compliant wheels, Gecko wheels, surgical tubing and our own silicone rollers.
-[compare] Squeeze the ball :: The same ball goes through four kinds of roller. See how much each one bends and grips.
+[compare] Squeeze the ball :: The same ball goes through four kinds of roller. See how much each one bends and grips. {needs: CAD of a compliant wheel, a silicone tube roller and a pollen ball => replace the drawn ones; the gecko wheel is already real}
 ## Wheels that throw
 Explains why a flywheel is heavy and what the grip on it does.
 [play] Heavy or light :: Choose a flywheel, shoot four balls in a row and watch the speed drop and recover.
@@ -128,7 +128,7 @@ Introduces motors, servos and continuous servos by what they are good at.
 [play] Three jobs, three muscles :: Lift a slide, open a claw, spin an intake. Pick the right one for each and see the wrong ones struggle.
 ## Senses
 Shows what encoders, break beams, distance and colour sensors can tell the robot.
-[explore] What the robot sees :: Move a ball around the robot and watch what each sensor reports.
+[explore] What the robot sees :: Move a ball around the robot and watch what each sensor reports. {needs: CAD of your distance sensor and colour sensor => replace the two white boxes on the drawn robot}
 ## The hubs
 Shows the Control Hub, the Expansion Hub, the battery and the ports.
 [explore] Every port :: A close-up of the hub. Tap a port to see what plugs in.
