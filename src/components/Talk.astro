@@ -1,0 +1,12 @@
+---
+/** Laptop, Control Hub, Driver Station and gamepad. on: which links are lit: 0 laptop to hub, 1 hub to Driver Station, 2 gamepad to Driver Station. */
+import { put } from '../lib/shots';
+interface Props { on?: number[] }
+const { on = [0, 1, 2] } = Astro.props, links = ['M-58 -12H-30', 'M30 -12H56', 'M76 12V26'];
+---
+<svg viewBox="-108 -52 216 104" aria-hidden="true">
+  {links.map((d, i) => <path d={d} fill="none" stroke={on.includes(i) ? 'var(--yellow)' : '#55524a'} stroke-width="3" stroke-dasharray={i === 2 ? undefined : '3 4'} stroke-linecap="round" />)}
+  <g opacity={on.includes(0) ? 1 : 0.45}><rect x="-104" y="-34" width="44" height="30" rx="3" fill="#26251f" stroke="#8e8b81" /><rect x="-101" y="-31" width="38" height="24" rx="1" fill="#0d0d0c" /><path d="M-97 -26h14M-93 -21h20M-93 -16h12M-97 -11h8" stroke="#ffec17" stroke-width="1.600" /><path d="M-108 -2H-56L-60 -4H-104Z" fill="#c9c5b8" /></g>
+  <g set:html={put('hub', 0, -12, 0.55)} />
+  <g opacity={on.includes(1) || on.includes(2) ? 1 : 0.45}><rect x="58" y="-30" width="44" height="40" rx="4" fill="#26251f" stroke="#8e8b81" /><rect x="62" y="-26" width="36" height="32" rx="1.500" fill="#0d0d0c" /><path d="M66 -20h28" stroke="#c9c5b8" stroke-width="2" /><circle cx="80" cy="-4" r="6" fill="#2f8f57" /><path d="M78 -7L83 -4L78 -1Z" fill="#fff" /></g>
+  <g opacity={on.includes(2) ? 1 : 0.45}><path d="M62 30Q76 25 90 30Q98 34 98 45Q94 50 88 42H64Q58 50 54 45Q54 34 62 30Z" fill="#c9c5b8" /><circle cx="67" cy="36" r="3.200" fill="#26251f" /><circle cx="85" cy="36" r="3.200" fill="#26251f" /></g></svg>

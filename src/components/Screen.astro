@@ -1,0 +1,6 @@
+---
+/** A plain window with a title and a few lines.  lines: a text, or [text, 'hot' | 'bad' | 'dim'] */
+interface Props { title: string; lines: (string | [string, 'hot' | 'bad' | 'dim'])[] }
+const { title, lines } = Astro.props;
+---
+<div class="screen"><p class="screen__bar">{title}</p><div class="screen__in">{lines.map((l) => { const [text, is] = typeof l === 'string' ? [l] : l; return <p data-is={is}><code>{text || ' '}</code></p>; })}</div></div>

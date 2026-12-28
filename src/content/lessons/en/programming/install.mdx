@@ -1,0 +1,52 @@
+---
+title: Install everything
+description: Android Studio, the quickstart and a phone-sized robot computer.
+---
+<Intro>
+
+You need one big program on your laptop and our starting code. The downloads take longer than the work, so start them now.
+
+</Intro>
+
+<Step id="the-tools" title="The tools">
+
+  Your code is written on the laptop but runs on the robot. The drivers only ever touch the gamepad.
+
+  <Spots slot="toy" label="Laptop, Control Hub, Driver Station and gamepad" ask="Tap a number to see what each one does." spots={[
+    [24, 20, 'Your laptop', 'You write code here, in Android Studio, and send it over Wi-Fi or a USB-C cable.'],
+    [50, 14, 'Control Hub', 'The robot’s computer. Your program runs here, even when the laptop is switched off.'],
+    [86, 14, 'Driver Station', 'A small screen for the drivers. They choose the program and press start.'],
+    [86, 92, 'Gamepad', 'It plugs into the Driver Station, which sends every movement to the robot.'],
+  ]}><Talk /></Spots>
+
+  <Fragment slot="remember">
+
+  Install Android Studio and Git on the laptop. Add the REV Hardware Client if you need to update a hub.
+
+  </Fragment>
+</Step>
+
+<Step id="get-the-quickstart" title="Get the quickstart">
+
+  The **quickstart** is our own starting project. It has everything that stays the same every season.
+
+  <Swap slot="toy" walk label="Getting the quickstart" views={[
+    { label: 'Copy the address', say: 'Open the quickstart on GitHub, press Code, and copy the address.' },
+    { label: 'Clone it', say: 'In Android Studio choose “Get from Version Control”, paste the address and press Clone.' },
+    { label: 'Wait for Gradle', say: 'Gradle downloads everything the project needs. The first time takes several minutes. Watch the bar at the bottom.' },
+    { label: 'If it fails', say: 'Is your laptop still on the robot’s Wi-Fi? Then it has no internet. Switch the network and press “Sync” again.', mood: 'bad' },
+    { label: 'Ready', say: 'At the top it says TeamCode, and the play button is green.', mood: 'good' },
+  ]}>
+  <Screen slot="0" title="GitHub" lines={['BrickBot15996 / quickstart', '', ['Code  ›  HTTPS', 'dim'], ['https://github.com/BrickBot15996/quickstart.git', 'hot']]} />
+  <Screen slot="1" title="Android Studio" lines={[['Get from Version Control', 'dim'], '', 'URL:        …/BrickBot15996/quickstart.git', 'Directory:  ~/robot/quickstart', '', ['[ Clone ]', 'hot']]} />
+  <Screen slot="2" title="Android Studio" lines={['Gradle: Download dependencies', 'Gradle: Configure project :TeamCode', ['████████████░░░░░░░', 'hot']]} />
+  <Screen slot="3" title="Build" lines={[['Gradle sync failed', 'bad'], ['Could not resolve org.firstinspires.ftc:RobotCore', 'bad'], ['Network is unreachable', 'bad']]} />
+  <Screen slot="4" title="Android Studio" lines={[['TeamCode  ▶', 'hot'], '', 'BUILD SUCCESSFUL']} />
+  </Swap>
+
+  <Fragment slot="remember">
+
+  Robot Wi-Fi has no internet. Most strange errors on the first day come from that.
+
+  </Fragment>
+</Step>
