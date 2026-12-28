@@ -1,0 +1,7 @@
+---
+/** Four drawings of the same small plate. Only the last one can be cut. */
+const d = 'M-40 -26H26A14 14 0 0 1 40 -12V26H-40Z', holes = [[-26, -12], [-26, 12], [24, 12]];
+---
+<svg viewBox="-108 -84 216 168" class="corners" aria-hidden="true">{[[-54, -40], [54, -40], [-54, 42], [54, 42]].map(([x, y], i) => <g transform={`translate(${x} ${y}) scale(${i === 2 ? 0.34 : 0.98})`} fill="none" stroke="#f4f1e8" stroke-width={i === 2 ? 3 : 1.2}>
+  {i === 0 ? <path d="M-40 -26H26A14 14 0 0 1 40 -12V18M34 26H-40V-26" /> : <path d={d} />}{i === 1 && <path d={d} transform="translate(1.6 1.4)" stroke-width="1" />}{holes.map(([a, b]) => <circle cx={a} cy={b} r="5" />)}{i === 1 && <circle cx="-24.6" cy="-10.8" r="5" />}
+  <text class="lbl" y={i === 2 ? -36 : -30} stroke="none" style={i === 2 ? 'font-size:22px' : ''}>{i === 2 ? '3.1 mm' : '80 mm'}</text></g>)}<path class="thin" d="M0 -80V80M-104 0H104" /></svg>

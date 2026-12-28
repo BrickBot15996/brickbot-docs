@@ -1,0 +1,46 @@
+---
+title: Send plates to be cut
+description: What the workshop needs from you.
+---
+<Intro>
+
+The workshop cuts exactly what’s in your file, mistakes included. Ten minutes of checking saves a week.
+
+</Intro>
+
+<Step id="export-a-clean-file" title="Export a clean file">
+
+  Right-click the flat face in Onshape and choose **Export as DXF/DWG**. Then open the file again and look at it. Only one of these four can be cut.
+
+  <Spots slot="toy" label="Four drawings of the same plate" ask="Which one is right?" spots={[
+    [25, 25, 'Top left', 'Look at the bottom right corner. The outline is open, so the machine doesn’t know what is inside and what is outside.'],
+    [75, 25, 'Top right', 'Every line is there twice. The machine cuts it all a second time and ruins the edge.'],
+    [36, 76, 'Bottom left', 'The shape is right, but it’s 3.1 mm wide instead of 80. It was exported in inches and read as millimetres.'],
+    [75, 76, 'Bottom right', 'This one. One closed outline, every hole once, and 80 mm is really 80 mm.'],
+  ]}><Dxf /></Spots>
+
+  <Fragment slot="remember">
+
+  Measure one length you know in the exported file. If it’s right, the scale is right.
+
+  </Fragment>
+</Step>
+
+<Step id="the-list-that-goes-with-it" title="The list that goes with it">
+
+  A DXF is only lines. It doesn’t say what it’s made of or how many you want. That goes on a list.
+
+  <Spots slot="toy" label="An order list for plates" spots={[
+    [38, 13, 'File name', 'What it is, for which robot, and the version. When a new version comes, nobody cuts the old one.'],
+    [52, 13, 'Material', 'The exact alloy. “Aluminium” alone could mean one that bends like butter.'],
+    [77, 13, 'Thickness', 'In millimetres, always. It’s not in the drawing.'],
+    [90, 13, 'Quantity', 'Left and right are often the same plate turned over. Count again. And order one spare of the plate that gets hit.'],
+    [50, 93, 'Notes', 'The date you need it, and a phone number for questions.'],
+  ]}><div class="sheet"><b>Order 1</b><table><thead><tr><th>File</th><th>Material</th><th>mm</th><th>Pcs</th></tr></thead><tbody><tr><td>side-plate_v4.dxf</td><td>Alu 6061</td><td>3</td><td>2</td></tr><tr><td>turret-base_v2.dxf</td><td>Alu 6061</td><td>5</td><td>1</td></tr><tr><td>intake-side_v6.dxf</td><td>Polycarbonate</td><td>4</td><td>3</td></tr></tbody></table><p>Needed by Friday the 14th. Questions: call the build lead.</p></div></Spots>
+
+  <Fragment slot="remember">
+
+  Let somebody who didn’t draw it check the order before it goes out.
+
+  </Fragment>
+</Step>
