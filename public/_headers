@@ -3,5 +3,5 @@
   Cache-Control: public, max-age=31536000, immutable
 
 # The preview stays out of search engines.
-https://docs-preview.brickbot.ro/*
+https://dev.docs.brickbot.ro/*
   X-Robots-Tag: noindex
