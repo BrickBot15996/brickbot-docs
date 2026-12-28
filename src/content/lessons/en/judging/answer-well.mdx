@@ -1,0 +1,64 @@
+---
+title: Answer well
+description: Point first, proof second, then stop.
+---
+<Intro>
+
+The talk is prepared. The questions show if you really know what you built. And you do.
+
+</Intro>
+
+<Step id="three-steps" title="Three steps">
+
+  A good answer is a small sandwich: the point, the proof, and what you took from it. “Why did you choose soft wheels?” Put the answer together.
+
+  <Order slot="toy" label="Put the answer in order" steps={[
+    ['“Because they hold on to the ball better.”', 'Start with the answer itself. Then they know at once what it’s about.'],
+    ['“The hard ones caught 4 of 10, the soft ones 9.”', 'That’s the proof. First say what it proves.'],
+    ['“They wear out, so now we change them before every event.”', 'That’s what you learned. First the point and the proof.'],
+    ['Smile, and wait for the next question.', 'Not yet, there’s something missing.'],
+  ]} done="Three sentences, about fifteen seconds. Now they can ask for whatever interests them." />
+
+  <Fragment slot="remember">
+
+  The answer first. If you start with the history, they wait and wait for the point.
+
+  </Fragment>
+</Step>
+
+<Step id="stop-talking" title="Stop talking">
+
+  Most answers aren’t too short, they’re too long. Start the clock, answer out loud, and stop when you’ve said it.
+
+  <Deck slot="toy" label="A question and a clock" lo={12} hi={45} cards={[
+    ['Try it', 'What’s your favourite part of the robot?'],
+    ['Try it', 'What was the hardest thing this season?'],
+    ['Try it', 'What did you do yourself?'],
+    ['Try it', 'How do you decide when two people disagree?'],
+  ]} says={{ ask: 'Yellow is where a good answer ends.', short: 'That was very short. Add one example or one number.', right: 'That’s a good length. There’s time for the next question.', long: 'Too long. What was the most important sentence? Start with that one, and stop earlier.' }} />
+
+  <Fragment slot="remember">
+
+  Silence feels long only to you. The judges are writing.
+
+  </Fragment>
+</Step>
+
+<Step id="when-you-don-t-know" title="When you don’t know">
+
+  Nobody knows everything. What counts is what you do then.
+
+  <Swap slot="toy" legend="“How much current does your intake draw?”" label="Two answers to the same hard question" views={[
+    { label: 'Guess', mood: 'bad', say: 'One follow-up question, and it falls apart. After that they doubt the true things as well.' },
+    { label: 'Admit it', mood: 'good', say: 'Honest, and still helpful. And the judge meets another member who knows their part.' },
+  ]}>
+    <Say slot="0" who="You" text="Um, about 20 amps? Or 2. Something like that." noteBy="The judge writes" note="Not sure about their own numbers." />
+    <Say slot="1" who="You" text="I don’t know that, but Radu measured it. Radu, can you help?" noteBy="The judge writes" note="Honest. Works as a team. They measure!" />
+  </Swap>
+
+  <Fragment slot="remember">
+
+  “I don’t know, but I know who does” is a strong sentence.
+
+  </Fragment>
+</Step>
