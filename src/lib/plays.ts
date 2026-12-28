@@ -53,5 +53,16 @@ export const PLAYS = plays({
   'fit-layout': { file: 'plan', view: '-108 -104 216 172', controls: [['go', ['again']]] },
   'no-battery': { file: 'plan', view: '-108 -104 216 172', controls: [['go', ['again']]] },
   'ten-wider': { file: 'plan', view: '-108 -92 216 166', controls: [['slide', 'w', 340, 480, 420, 10], ['out', ['shaft1', 'inside', 'rollers']]] },
+  // Custom parts
+  'one-variable': { file: 'make', view: '-108 -76 216 156', two: true, controls: [['slide', 'd', 8, 22, 14, 1, true], ['pick', 'how', ['typed', 'variable']]] },
+  'shaft-gap': { file: 'make', view: '-108 -66 216 116', two: true, controls: [['slide', 'off', -20, 30, 12, 1, true], ['pick', 'kind', ['gears', 'belt']]] },
+  'twist-it': { file: 'make', view: '-108 -54 216 120', two: true, controls: [['slide', 'n', 2, 8, 2, 1, true], ['slide', 'force', 0, 100, 60]] },
+  'cut-out': { file: 'make', view: '-108 -76 216 156', two: true, controls: [['slide', 'rib', 2, 9, 7, 1, true], ['out', ['weight', 'saved']], ['go', ['all', 'none']]] },
+  'bend-four': { file: 'make', view: '-108 -52 216 112', controls: [['pick', 'stuff', ['alu', 'poly', 'carbon', 'birch']], ['slide', 'load', 0, 100, 0]] },
+  'laser-cut': { file: 'make', view: '-108 -80 216 164', two: true, controls: [['pick', 'order', ['inside1', 'outside']], ['slide', 'at', 0, 100, 0], ['go', ['go']]] },
+  'print-test': { file: 'make', view: '-108 -96 216 150', two: true, controls: [['pick', 'plastic', ['pla', 'petg', 'abs', 'tpu']], ['pick', 'test', ['heat', 'hit', 'bend']], ['go', ['go']]] },
+  'layer-pull': { file: 'make', view: '-108 -60 216 126', two: true, controls: [['slide', 'turn', 0, 90, 0, 15, true], ['out', ['holds']], ['go', ['go']]] },
+  'right-gap': { file: 'make', view: '-108 -46 216 96', controls: [['slide', 'gap', -10, 60, 0, 5, true]] },
+  'air-holes': { file: 'make', view: '-108 -52 216 106', controls: [['tick', ['left', 'middle', 'right']], ['go', ['go']]] },
 });
 export type PlayName = keyof typeof PLAYS;

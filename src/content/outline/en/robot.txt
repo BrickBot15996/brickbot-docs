@@ -350,7 +350,7 @@ Explains spacers, and why the plates need to be held together in many places.
 -- pockets | Make it light, keep it stiff | Cut away everything that doesn't carry a load.
 ## Where the force goes
 Shows the paths between bearings and bolts that must stay.
-[play] Cut it out :: Remove triangles from a real side plate, load it and watch the colours. {needs: a side plate before pocketing => shows the plate you started from}
+[play] Cut it out :: Remove triangles from a real side plate, load it and watch the colours.
 ## Triangles and ribs
 Gives simple rules for rib width and corner radius.
 [compare] Four patterns :: The same plate with four pocket patterns, with the weight and the bend of each.

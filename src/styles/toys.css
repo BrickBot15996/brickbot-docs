@@ -257,3 +257,8 @@ one-number .sk-plate { fill: #636363 !important; stroke: #fff !important; } one-
 .corners { width: min(100%, 420px) !important; }
 .toy__status + .chips { margin-top: 14px; }
 .layout .hot { stroke-width: 6; fill: none; stroke-linecap: round; } .layout .old { stroke: var(--ink-3); stroke-width: 4; fill: none; } .layout .ground { stroke-width: 5; }
+/* making parts */
+.pocket { fill: rgb(0 0 0 / 0.001); stroke: rgb(0 0 0 / 0.35); stroke-dasharray: 5 4; cursor: pointer; } .pocket:hover { fill: rgb(255 236 23 / 0.25); } .pocket[data-cut] { fill: #111210; stroke: #111210; stroke-dasharray: none; }
+.wood { filter: sepia(1) saturate(1.9) hue-rotate(-12deg) brightness(1.12); }
+.sheet { width: min(100%, 560px); margin-inline: auto; background: #f4f1e8; color: #1a1915; border-radius: 4px; padding: 22px 24px 34px; font-size: 0.95rem; } .sheet table { width: 100%; border-collapse: collapse; } .sheet :is(td, th) { text-align: left; padding: 9px 6px; border-bottom: 1px solid #c9c4b3; } .sheet b { display: block; font-size: 1.15rem; margin-bottom: 10px; } .sheet p { margin: 12px 0 0; }
+@media (max-width: 640px) { .compare--four thead { display: none; } .compare.compare--four tbody tr { grid-template-columns: 1fr 1fr; } .compare--four td::before { content: attr(data-head); display: block; color: var(--ink-3); font-size: 0.85em; } }

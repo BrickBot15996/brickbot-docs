@@ -1,0 +1,12 @@
+---
+/** A few things side by side.  heads: [name, picture?]; rows: [question, one answer for each] */
+import Shot from './Shot.astro';
+import type { ShotName } from '../lib/shots';
+interface Props { caption: string; heads: (string | [string, ShotName])[]; rows: string[][] }
+const { caption, heads, rows } = Astro.props, name = (h: Props['heads'][number]) => (typeof h === 'string' ? h : h[0]);
+---
+<div class:list={['compare toy', heads.length > 3 && 'compare--four']}><table>
+  <caption class="sr-only">{caption}</caption>
+  <thead><tr><td></td>{heads.map((h) => <th scope="col">{typeof h !== 'string' && <Shot name={h[1]} />}{name(h)}</th>)}</tr></thead>
+  <tbody>{rows.map(([q, ...cells]) => <tr><th scope="row">{q}</th>{cells.map((c, i) => <td data-head={name(heads[i]!)}>{c}</td>)}</tr>)}</tbody>
+</table></div>

@@ -1,0 +1,47 @@
+---
+title: Onshape, part two
+description: The tools that make big projects possible.
+---
+<Intro>
+
+One part is easy to change. A robot with two hundred parts isn’t, unless you planned for it. These two habits do most of the work.
+
+</Intro>
+
+<Step id="give-numbers-a-name" title="Give numbers a name">
+
+  A **variable** is a number with a name, like `#bearing = 14 mm`. Wherever you’d type 14, type `#bearing` instead.
+
+  <Play slot="toy" name="one-variable" />
+
+  <Fragment slot="remember">
+
+  Give a name to every number you use more than once.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Where do I make one?">
+
+  In a part studio, use the **Variable** tool in the toolbar and give it a name and a value. For numbers that the whole robot shares, make a **variable studio** and bring it into every part studio that needs it.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="build-on-the-master-sketch" title="Build on the master sketch">
+
+  Remember the master sketch, with the whole robot as lines? With **Derived**, every part studio gets a copy that stays linked to it. Each studio uses the lines it needs.
+
+  <Swap slot="toy" walk label="One master sketch used in three part studios" views={[
+    { label: 'The master sketch', say: 'The outline, the bearings and the wheels, all in one sketch.' },
+    { label: 'Part studio: plates', say: 'This one takes the outline and the bearings.' },
+    { label: 'Part studio: intake', say: 'This one only needs the bearings at the front.' },
+    { label: 'Part studio: wheels', say: 'And this one takes the two circles. Move a line in the master sketch, and all three follow.', mood: 'good' },
+  ]}><Plate slot="0" studio={0} /><Plate slot="1" studio={1} /><Plate slot="2" studio={2} /><Plate slot="3" studio={3} /></Swap>
+
+  <Fragment slot="remember">
+
+  Change the master sketch, never the copy.
+
+  </Fragment>
+</Step>

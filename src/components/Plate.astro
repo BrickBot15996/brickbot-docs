@@ -1,0 +1,25 @@
+---
+/**
+ * The side plate of the DECODE robot, drawn from its own outline.
+ * steps: 0 bearings, 1 bolts, 2 outline, 3 ribs, 4 pockets, 5 the finished part.   studio: the master sketch and which of its lines each part studio takes (0 to 3).   pattern: 0 solid, 1 triangles, 2 ours, 3 too thin.
+ */
+import { box, url } from '../lib/shots';
+import { BIG, BOLTS, HOLES, OUTLINE, POCKETS, hole } from '../lib/plate';
+interface Props { step?: number; studio?: number; pattern?: number }
+const { step, studio, pattern } = Astro.props, [x, y, width, height] = box('plate'), big = BIG.map((h) => hole(h)).join(''), bolts = BOLTS.map((h) => hole(h)).join(''), all = HOLES.join('');
+// for the pattern of plain triangles: a grid, kept away from the holes
+const tri = Array.from({ length: 14 * 4 }, (_, i) => { const c = i % 14, r = Math.floor(i / 14), X = -152 + c * 22, Y = -204 + r * 50, up = (c + r) % 2; return { X, Y, up }; }).filter(({ X, Y }) => X < 140 && !BIG.some(([bx, by, br]) => Math.hypot(bx! - X - 22, by! - Y - 21) < br! + 24)).map(({ X, Y, up }) => (up ? `M${X + 4} ${Y + 40}L${X + 22} ${Y + 5}L${X + 40} ${Y + 40}Z` : `M${X + 4} ${Y + 4}H${X + 40}L${X + 22} ${Y + 39}Z`)).join('');
+const metal = '#9a9ca1';
+---
+<svg viewBox="-190 -310 380 350" aria-hidden="true">
+  {step !== undefined && (step === 5 ? <image href={url('plate')} {...{ x, y, width, height }} /> : <>
+    {step > 1 && <path d={OUTLINE + (step === 4 ? POCKETS.join('') : '') + all} fill-rule="evenodd" fill={step === 2 ? '#8d8f93' : '#77797d'} stroke={step === 2 ? 'var(--yellow)' : 'none'} stroke-width="3" />}
+    {step === 3 && <path d={POCKETS.join('')} fill="#4c4d50" stroke="var(--yellow)" stroke-width="1.6" stroke-dasharray="5 4" />}
+    {step < 2 && <path d={big} fill="none" stroke={step === 0 ? 'var(--yellow)' : 'var(--ink-3)'} stroke-width="2.6" />}{step === 1 && <path d={bolts} fill="none" stroke="var(--yellow)" stroke-width="2.4" />}</>)}
+  {studio !== undefined && (studio === 0 ? <g fill="none" stroke="var(--yellow)" stroke-width="2.4"><path d={OUTLINE} /><path d={big} /><circle cx="-73.6" cy="-20" r="52" /><circle cx="70.4" cy="-20" r="52" /><path d="M-73.600 -20H70.400M138 -196L54 -194L86 -181M-103 -161L-32 -81" stroke-dasharray="8 6" /></g>
+    : <><g fill="none" stroke="var(--ink-3)" stroke-width="1.4" opacity=".5"><path d={OUTLINE} /><path d={big} /><circle cx="-73.6" cy="-20" r="52" /><circle cx="70.4" cy="-20" r="52" /></g>
+      {studio === 1 && <image href={url('plate')} {...{ x, y, width, height }} />}
+      {studio === 2 && (() => { const [a, b, c, d] = box('intake-side'); return <image href={url('intake-side')} x={a - 90} y={b} width={c} height={d} />; })()}
+      {studio === 3 && [-73.6, 70.4].map((cx) => <image href={url('mecanum')} x={cx - 55} y="-75" width="110" height="110" />)}</>)}
+  {pattern !== undefined && (pattern === 2 ? <image href={url('plate')} {...{ x, y, width, height }} /> : <g><path d={OUTLINE + all + (pattern === 1 ? tri : pattern === 3 ? POCKETS.join('') : '')} fill-rule="evenodd" fill={metal} />{pattern === 3 && <path d={POCKETS.join('')} fill="#111210" stroke="#111210" stroke-width="5" stroke-linejoin="round" />}</g>)}
+</svg>
