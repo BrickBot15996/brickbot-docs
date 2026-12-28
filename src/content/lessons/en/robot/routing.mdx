@@ -1,0 +1,51 @@
+---
+title: Route the cables
+description: Plan the way of the wires like any other part.
+---
+<Intro>
+
+If nobody plans the cables, they go wherever there’s room. Usually that’s right next to a gear.
+
+</Intro>
+
+<Step id="give-wires-a-road" title="Give wires a road">
+
+  Decide where cables run while you design the robot: along the plates, near the edge, away from everything that moves.
+
+  <Play slot="toy" name="find-way" />
+
+  <Fragment slot="remember">
+
+  A cable never crosses a gear, a belt or a slide. Not even “just for today”.
+
+  </Fragment>
+</Step>
+
+<Step id="take-the-pull-off-the-plug" title="Take the pull off the plug">
+
+  A plug is made to carry current, not force. Fix the cable to the robot a few centimetres before it. That’s called **strain relief**.
+
+  <Play slot="toy" name="tug-it" />
+
+  <Fragment slot="remember">
+
+  Between the clamp and the plug, the cable should hang loose.
+
+  </Fragment>
+</Step>
+
+<Step id="easy-to-fix" title="Easy to fix">
+
+  At a competition you have a few minutes to change a motor. Tidy cables aren’t about looks, they’re about finding the right one.
+
+  <Swap slot="toy" label="The same robot with loose and with tidy cables" views={[
+    { label: 'Before', say: 'Which one belongs to the intake? You’ll need to pull on each of them to find out.', mood: 'bad' },
+    { label: 'After', say: 'Bundled by mechanism, clamped, and labelled at both ends. You see it at once.', mood: 'good' },
+  ]}><Wires slot="0" n={0} /><Wires slot="1" n={1} /></Swap>
+
+  <Fragment slot="remember">
+
+  Leave a few centimetres spare in every cable, so you can cut off a bad plug and make a new one.
+
+  </Fragment>
+</Step>

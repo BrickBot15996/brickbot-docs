@@ -1,0 +1,10 @@
+---
+/** The same robot with its cables: 0 loose, 1 tidy. */
+import { box, url } from '../lib/shots';
+interface Props { n: number }
+const { n } = Astro.props, [x, y, width, height] = box('chassis-side');
+const loose = ['M-60 -190C-150 -330 60 -340 40 -180S190 -200 150 -60', 'M-60 -170C-190 -150 -60 -20 -110 -44', 'M0 -230C70 -400 160 -300 110 -190S30 -90 100 -44', 'M-50 -150C20 -60 -20 40 60 -10S130 -90 176 -160'], tidy = ['M-60 -150H-146V-60H-112', 'M-60 -143H-139V-66', 'M36 -150H140V-64H112', 'M36 -157H147V-150L160 -166', 'M36 -164H154'];
+---
+<svg viewBox="-210 -340 420 350" aria-hidden="true"><image href={url('chassis-side')} {...{ x, y, width, height }} opacity=".75" />
+  {(n ? tidy : loose).map((d, i) => <path d={d} fill="none" stroke={['#ff9b2f', '#e0364f', '#4aa3e0', '#f4f1e8', '#b98cff'][i]} stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />)}
+  {n === 1 && [[-142, -110], [143, -110], [90, -154]].map(([a, b]) => <rect x={a! - 12} y={b! - 7} width="24" height="13" rx="3" fill="#26251f" stroke="#c9c5b8" stroke-width="1.500" />)}</svg>
