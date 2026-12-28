@@ -1,0 +1,92 @@
+---
+title: Practise with cards
+description: Fifteen minutes before every meeting.
+---
+<Intro>
+
+You can’t learn the answers by heart, because the questions change. But you can get used to answering.
+
+</Intro>
+
+<Step id="draw-a-card" title="Draw a card">
+
+  One person draws, somebody else answers, the others listen. Then say one thing that was good and one that could be better.
+
+  <Deck slot="toy" topics label="A deck of questions with a clock" lo={12} hi={60} cards={[
+    ['Robot', 'Walk us through your robot in one minute.'],
+    ['Robot', 'Which mechanism changed the most this season?'],
+    ['Robot', 'How did you test that it’s reliable?'],
+    ['Robot', 'What breaks most often, and how fast can you fix it?'],
+    ['Robot', 'Which idea did you give up, and why?'],
+    ['Code', 'What does the robot do without the driver?'],
+    ['Code', 'Which sensor helps you the most?'],
+    ['Code', 'How does the robot know where it is?'],
+    ['Code', 'What happens when a sensor fails?'],
+    ['Code', 'What was your worst bug?'],
+    ['Team', 'How do you divide the work?'],
+    ['Team', 'How do new members learn?'],
+    ['Team', 'Tell us about a disagreement, and how you solved it.'],
+    ['Team', 'What did you learn that has nothing to do with robots?'],
+    ['Team', 'What happens when the oldest members leave?'],
+    ['People', 'Who did you help this season, and what changed for them?'],
+    ['People', 'What did you learn from a professional?'],
+    ['People', 'Who joined FIRST because of you?'],
+    ['Money', 'Where does your money come from?'],
+    ['Money', 'What would you do if your biggest sponsor left?'],
+    ['Money', 'What was the most expensive mistake?'],
+  ]} says={{ ask: 'Draw, start the clock and answer out loud.', short: 'Very short. Add an example or a number.', right: 'Good length. What was the best sentence?', long: 'Over a minute. Try the same question again, with half the words.' }} />
+
+  <Fragment slot="remember">
+
+  Did a judge surprise you at an event? Write the question down the same day. It belongs in this deck.
+
+  </Fragment>
+</Step>
+
+<Step id="the-hard-ones" title="The hard ones">
+
+  Some questions sound like traps. They aren’t. Behind each one there’s something the judge would simply like to know.
+
+  <Swap slot="toy" legend="The question is about" label="Hard questions, and what’s behind them" views={[
+    { label: 'Awards', say: 'What are you most proud of? Name one thing and prove it. Leave the name of the award to them.' },
+    { label: 'The end', say: 'Is there something we missed? Keep one short story for this. “No” is a wasted chance.' },
+    { label: 'Failure', say: 'Can you learn? Say what went wrong, what you changed, and what it’s like now.' },
+    { label: 'Mentors', say: 'Who did the work? Be honest: say what you were taught, and what you did yourselves.' },
+    { label: 'Others', say: 'Do you treat other teams with respect? Say what you admire about them, then what you chose and why.' },
+  ]}>
+    <Say slot="0" who="Judge" text="Which award do you think you deserve?" />
+    <Say slot="1" who="Judge" text="Is there anything else you’d like to tell us?" />
+    <Say slot="2" who="Judge" text="What was your biggest mistake this season?" />
+    <Say slot="3" who="Judge" text="Did your mentors design this?" />
+    <Say slot="4" who="Judge" text="Another team does this much faster. Why don’t you?" />
+  </Swap>
+
+  <Fragment slot="remember">
+
+  Never talk badly about another team. Not in the room, not in the hallway.
+
+  </Fragment>
+</Step>
+
+<Step id="everyone-can-answer" title="Everyone can answer">
+
+  The judge at the pit won’t wait for the right person. So explain something that isn’t your job, in thirty seconds.
+
+  <Deck slot="toy" topics label="Topics from other departments with a clock" lo={10} hi={30} cards={[
+    ['Coders', 'Explain why the plates are made of aluminium.'],
+    ['Coders', 'Explain where the money for the robot comes from.'],
+    ['Coders', 'Explain how the ball gets its speed.'],
+    ['Builders', 'Explain how the robot finds its way without a driver.'],
+    ['Builders', 'Explain what the Control Hub does.'],
+    ['Builders', 'Explain what the team did for others this season.'],
+    ['Others', 'Explain what the intake does, with your hands.'],
+    ['Others', 'Explain what changed since the first version.'],
+    ['Others', 'Explain what the drivers practise.'],
+  ]} says={{ ask: 'Choose who you are, and explain something you don’t do yourself. You have thirty seconds.', short: 'There’s more to say. Ask the person who built it.', right: 'You could stand at the pit alone!', long: 'Over thirty seconds. Take only the main idea.' }} />
+
+  <Fragment slot="remember">
+
+  If you get stuck, ask the person whose job it is. Next week you explain it to them.
+
+  </Fragment>
+</Step>
