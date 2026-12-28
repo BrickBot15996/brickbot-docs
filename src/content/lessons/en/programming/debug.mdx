@@ -1,0 +1,43 @@
+---
+title: Find the bug
+description: Slow, calm, one thing at a time.
+---
+<Intro>
+
+Something doesn’t work, and the next match is soon. The quickest way is to stay calm and ask questions, one after another.
+
+</Intro>
+
+<Step id="is-it-the-code" title="Is it the code?">
+
+  Three suspects: the code, the wiring and the mechanics. A good question rules out one of them.
+
+  <Play slot="toy" name="three-suspects" />
+
+  <Fragment slot="remember">
+
+  Follow the power: does the code ask for it, does it arrive, can the machine move?
+
+  </Fragment>
+</Step>
+
+<Step id="telemetry" title="Telemetry">
+
+  You can’t see into the code while it runs. **Telemetry** lets it talk: every line shows up on the Driver Station.
+
+  <Run slot="toy" label="The same mistake, with and without telemetry" ask="The intake never starts. Look at the screen first without telemetry, then with it." code={`boolean full = balls >= 4;
+intake.setPower(full ? 0.0 : 1.0);
+
+telemetry.addData("balls", balls);
+telemetry.addData("full", full);`} things={[['m', 'The intake', 'gecko-face', 'spin'], ['balls', 'Screen: balls', ''], ['full', 'Screen: full', '']]} start={{ m: '0', balls: '–', full: '–' }} runs={[
+    { label: 'Without', steps: [[[1, 2], 'The robot is empty, but the intake stands still. Is it the motor? The cable? The code? You can’t tell.', { m: '0', balls: '–', full: '–' }]] },
+    { label: 'With telemetry', steps: [[[4], 'The robot is empty, but the code counts four balls!', { m: '0', balls: '4', full: '–' }], [[5], 'So it thinks it’s full, and stops the intake. The motor is innocent.', { full: 'true' }], [[], 'Look at the sensors: one setting is backwards, and all four say there’s a ball. Found in ten seconds.']] },
+    { label: 'Fixed', steps: [[[1, 2, 4, 5], 'With the setting turned around, the code sees what you see.', { m: '1', balls: '0', full: 'false' }]] },
+  ]} />
+
+  <Fragment slot="remember">
+
+  Print what the code *believes*, not what you hope. Then compare it with the real robot.
+
+  </Fragment>
+</Step>
