@@ -1,0 +1,54 @@
+---
+title: Think in states
+description: The mechanism is always in exactly one state.
+---
+<Intro>
+
+“The intake is running, but only if it isn’t full, unless we’re pushing balls out.” That gets messy quickly. **States** make it simple again.
+
+</Intro>
+
+<Step id="ask-for-a-state-not-for-a-power" title="Ask for a state, not for a power">
+
+  A state has a name, and it says what every motor does. A button never touches a motor. It only asks for another state.
+
+  <Play slot="toy" name="intake-machine" />
+
+  <Fragment slot="remember">
+
+  Draw the circles and arrows on paper first. If you can’t draw it, you can’t program it.
+
+  </Fragment>
+</Step>
+
+<Step id="four-balls-and-stop" title="Four balls and stop">
+
+  We’re only allowed to hold four balls. So the robot has to look after that itself, because the driver has other things to do.
+
+  <Play slot="toy" name="full-intake"><Java code={`public void compute() {
+    intakePower = running ? 1.0 : 0.0;
+    transferPower = intakePower;
+
+    if (sensor4.isActive())
+        transferPower = 0.0;
+
+    if (running && balls == 4) {
+        running = false;
+        intakePower = 0.0;
+        dropdownPosition = UP;
+    }
+}`} /></Play>
+
+  <Fragment slot="remember">
+
+  Once it’s full, the intake only starts again when the driver says so.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Why “running &&” and not only “balls == 4”?">
+
+  Before a match we put four balls into the robot by hand. Without `running`, the front roller would lift right at the start, although nobody is collecting anything.
+
+  </Fold>
+  </Fragment>
+</Step>
