@@ -1,0 +1,9 @@
+---
+/** Static on a robot. n: 0 it builds up, 1 it sits on the frame, 2 it jumps, 3 it leaks away. */
+import { box, url } from '../lib/shots';
+interface Props { n: number }
+const { n } = Astro.props, [x, y, width, height] = box('chassis-side'), dots = [[[-110, -30], [-90, -8], [80, -20], [112, -30], [-60, -4], [60, -4]], [[-150, -190], [-90, -180], [40, -200], [120, -150], [150, -70], [-140, -60], [160, -230], [-20, -196]], [[-20, -196], [-10, -170], [-140, -60], [150, -70]], [[-150, -120], [150, -60]]][n]!;
+---
+<svg viewBox="-210 -330 420 350" aria-hidden="true"><path d="M-200 8H200" stroke={n === 0 ? 'var(--yellow)' : '#55524a'} stroke-width="8" /><image href={url('chassis-side')} {...{ x, y, width, height }} opacity=".8" />
+  {n === 2 && <path d="M-30 -196L-6 -176L-20 -168L14 -136" fill="none" stroke="var(--yellow)" stroke-width="7" stroke-linejoin="round" />}{n === 3 && <path d="M-60 -120H-176V4" fill="none" stroke="#4be08a" stroke-width="6" stroke-linejoin="round" />}
+  {dots.map(([a, b]) => <g transform={`translate(${a} ${b})`}><circle r="11" fill="var(--yellow)" /><path d="M-6 0H6" stroke="#000" stroke-width="3" /></g>)}</svg>

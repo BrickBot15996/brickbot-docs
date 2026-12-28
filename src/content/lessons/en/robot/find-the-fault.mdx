@@ -1,0 +1,47 @@
+---
+title: Find the fault
+description: It worked yesterday. Now what?
+---
+<Intro>
+
+When something stops working, everybody has a theory. A multimeter has the answer.
+
+</Intro>
+
+<Step id="from-the-battery-forward" title="From the battery forward">
+
+  The current goes from the battery to the motor, step by step. Measure along that way. Between the last point with voltage and the first one without it, there’s your fault.
+
+  <Play slot="toy" name="probe-it" />
+
+  <Fragment slot="remember">
+
+  Check the battery first. Always. Then swap one thing at a time.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="No multimeter at hand?">
+
+  Swap. Plug the dead motor into a port that works. If it runs, the port or the code is wrong. If it doesn’t, it’s the motor or its cable. Two swaps are usually enough.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="static-and-random-restarts" title="Static and random restarts">
+
+  The robot touches another one, and suddenly the hub restarts or a sensor is gone. That’s static, the same thing that zaps you at a door handle.
+
+  <Swap slot="toy" walk label="How static travels through a robot" views={[
+    { label: 'It builds up', say: 'The wheels slip over the foam tiles. That rubs charge onto the robot, more on dry days.' },
+    { label: 'It spreads', say: 'The charge sits on all the metal of the frame, thousands of volts, but very little of it.' },
+    { label: 'It jumps', say: 'When it gets close to something with less charge, it jumps. If a hub or a sensor cable is on the way, that’s where it goes.', mood: 'bad' },
+    { label: 'Give it a better way', say: 'Keep the electronics off the metal, on plastic. Keep sensor cables away from the frame. And look in the game manual for the grounding strap that’s allowed.', mood: 'good' },
+  ]}><Charge slot="0" n={0} /><Charge slot="1" n={1} /><Charge slot="2" n={2} /><Charge slot="3" n={3} /></Swap>
+
+  <Fragment slot="remember">
+
+  If it only happens when you touch a robot or a wall, think of static. If it happens when you accelerate, think of the battery.
+
+  </Fragment>
+</Step>
