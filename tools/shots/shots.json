@@ -94,5 +94,11 @@
  "bee-gate": {"file":"BioBuzz robot.gltf","take":"Part 17 #","view":"left","px":300},
  "bee-gate-open": {"file":"BioBuzz robot.gltf","take":"Part 17 #","view":"left","px":300,"pivot":[68,0,94],"turn":60},
  "bee-base-top": {"file":"BioBuzz robot.gltf","view":"top","pivot":[0,0,118],"px":900,"drop":"^X Contact|Pollen"},
- "bee-shooter": {"file":"BioBuzz robot.gltf","take":"^X Contact","view":"left","pivot":[0,0,118],"turn":34,"px":900,"drop":"Flywheel|Plate left|Hood left|Motor|Servo|Belt|Pulley|Collar|Standoff E|Part (18|19|20) #|Left Guide"}
+ "bee-shooter": {"file":"BioBuzz robot.gltf","take":"^X Contact","view":"left","pivot":[0,0,118],"turn":34,"px":900,"drop":"Flywheel|Plate left|Hood left|Motor|Servo|Belt|Pulley|Collar|Standoff E|Part (18|19|20) #|Left Guide"},
+ "swap-shooter": {"view":"corner","drop":"Artifact","px":1100,"lit":"^Drivetrain.*((Left|Right) Wheel|Dt Motor|1121|REV Hub|Servo Hub|NiMH|Part [45] #0|Part 1 #38|Part 2 #1$)"},
+ "swap-place": {"file":"Into The Deep robot.gltf","view":"corner","px":1100,"lit":"Wheel <|^Part (7|3|9) #|^Part 1 #78|1121 Series|Battery|REV Hub|Motor <[1245]>"},
+ "deep-side": {"file":"Into The Deep robot.gltf","view":"left","px":1000,"drop":"^Pivot|^Simon|^Part 1[67] #|^4103"},
+ "deep-slides": {"file":"Into The Deep robot.gltf","take":"^Pivot","drop":"Arm <1>|Counter Springing","view":"left","px":700,"pivot":[0,20.6,-33.3]},
+ "deep-arm": {"file":"Into The Deep robot.gltf","take":"Arm <1>","view":"left","px":600,"pivot":[0,204.5,-33]},
+ "deep-link": {"file":"Into The Deep robot.gltf","take":"^Part 1[67] #[02]|^4103","view":"left","px":500}
 }

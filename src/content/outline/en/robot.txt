@@ -326,8 +326,8 @@ Shows how one number in the master sketch updates the whole robot.
 Follows the choices behind the ball path of the shooting robot.
 [watch] Built from the ball outwards :: The layout grows around the path of the ball.
 ## Sketch the pick-and-place robot
-Follows the choices behind the slides, the claw and the transfer.
-[watch] Built from the slides outwards :: The layout grows around the slides. {needs: CAD of the Into the Deep robot => the layout is traced from it, like the shooter’s}
+Follows the choices behind the slides that tilt, the linkage that moves them and the arm.
+[watch] Built from the slides outwards :: The layout grows around the slides, traced from the real robot.
 == custom | Custom parts | Our robots are made of plates we draw ourselves. Now you can too. | plates | You will design a plated mechanism, ready to be cut.
 -- advanced-onshape | Onshape, part two | The tools that make big projects possible. | cad
 ## Give numbers a name

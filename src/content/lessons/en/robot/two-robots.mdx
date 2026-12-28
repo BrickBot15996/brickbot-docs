@@ -29,14 +29,14 @@ Our last two robots look nothing alike. We planned both of them the same way: st
 
 <Step id="sketch-the-pick-and-place-robot" title="Sketch the pick-and-place robot">
 
-  In Into the Deep, the robot had to reach far, then high. The slides are the longest parts, so they got their place first.
+  In Into the Deep, the robot had to reach far, then high. We could have built two sets of slides. We built one that tilts. It’s the longest part of the robot, so it got its place first.
 
-  <Swap slot="toy" walk label="The layout of a pick-and-place robot, built around the slides" views={[
-    { label: 'The tall slides', say: 'As tall as the size limit allows. They stand at the back, because that’s where we score.' },
-    { label: 'The claw', say: 'It rides on the slides. It takes the sample inside the robot and places it high up.' },
-    { label: 'The long slides', say: 'They lie flat and reach out to the front, with the small intake at the tip.' },
-    { label: 'The handover', say: 'The intake folds back and gives the sample to the claw. Both have to reach the same point.' },
-    { label: 'The rest', say: 'Wheels and battery go under it all, low and in the middle.', mood: 'good' },
+  <Swap slot="toy" walk label="The layout of the Into the Deep robot, built around the slides" views={[
+    { label: 'The slides', say: 'One set, standing in the middle. Folded in, it has to fit inside the size limit at the start.' },
+    { label: 'The pivot', say: 'The slides turn around one shaft, low in the robot. Lying down they reach out, standing up they lift.' },
+    { label: 'The linkage', say: 'Two bars tilt the slides. When the slides stand, the bars are in one line, so the slides can’t fall over.' },
+    { label: 'The arm', say: 'It rides on the last stage, with the claw at its end. It reaches down to the pile and over the back to the basket.' },
+    { label: 'The rest', say: 'Wheels, motors, hubs and battery go around it, low and at the sides, out of the way of the slides.', mood: 'good' },
   ]}><Layout slot="0" which="place" n={0} /><Layout slot="1" which="place" n={1} /><Layout slot="2" which="place" n={2} /><Layout slot="3" which="place" n={3} /><Layout slot="4" which="place" n={4} /></Swap>
 
   <Fragment slot="remember">

@@ -49,7 +49,8 @@ for (const [name, s] of wanted) {
   const yes = new RegExp(s.take ?? '.'), no = s.drop && new RegExp(s.drop), found = cad(s.file ?? 'Robot.gltf').filter((i) => yes.test(i.key) && !no?.test(i.key) && inside(i, s.box) && !(s.without && inside(i, s.without)));
   if (!found.length) { console.error(`${name}: nothing matches`); process.exitCode = 1; continue; }
   const doc = new Document(), buf = doc.createBuffer(), scene = doc.createScene(), by = new Map();
-  for (const it of found) { if (!by.has(it.look)) by.set(it.look, []); by.get(it.look).push(it); }
+  const lit = s.lit && new RegExp(s.lit); // with `lit`, everything else turns into dark glass
+  for (const it of found) { const look = lit && !lit.test(it.key) ? 'glass' : it.look; if (!by.has(look)) by.set(look, []); by.get(look).push(it); }
   for (const [mat, items] of by) {
     const pos = new Float32Array(items.reduce((n, i) => n + i.pos.length, 0)), idx = new Uint32Array(items.reduce((n, i) => n + i.idx.length, 0)); let a = 0, b = 0;
     for (const i of items) { pos.set(i.pos, a); for (let k = 0; k < i.idx.length; k++) idx[b + k] = i.idx[k] + a / 3; a += i.pos.length; b += i.idx.length; }
