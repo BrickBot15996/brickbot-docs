@@ -1,0 +1,40 @@
+---
+title: Make it light, keep it stiff
+description: Cut away everything that doesn’t carry a load.
+---
+<Intro>
+
+A lighter robot is a faster robot. In most plates, more than half of the metal does nothing at all.
+
+</Intro>
+
+<Step id="where-the-force-goes" title="Where the force goes">
+
+  Force travels in straight lines, from a bearing to the nearest bolts. Keep the metal along those lines. The rest can go.
+
+  <Play slot="toy" name="cut-out" />
+
+  <Fragment slot="remember">
+
+  Every bearing needs ribs in at least three directions.
+
+  </Fragment>
+</Step>
+
+<Step id="triangles-and-ribs" title="Triangles and ribs">
+
+  A square made of ribs can lean over. A triangle can’t, unless one side breaks. So good pockets are triangles, or shapes with triangles between them.
+
+  <Swap slot="toy" label="The same plate with four different patterns" views={[
+    { label: 'Solid', say: 'About 600 g in 3 mm aluminium. Very stiff, and very heavy.' },
+    { label: 'Triangles', say: 'Regular triangles are quick to draw and hard to get wrong.' },
+    { label: 'Ours', say: 'About 260 g. Every rib goes from one hole to another, so none is wasted. It takes longer to draw.', mood: 'good' },
+    { label: 'Too thin', say: 'The lightest one. It bends as soon as you pick the robot up by it.', mood: 'bad' },
+  ]}><Plate slot="0" pattern={0} /><Plate slot="1" pattern={1} /><Plate slot="2" pattern={2} /><Plate slot="3" pattern={3} /></Swap>
+
+  <Fragment slot="remember">
+
+  In 3 mm aluminium, make ribs 5 to 8 mm wide, and round every corner with at least 2 mm.
+
+  </Fragment>
+</Step>
