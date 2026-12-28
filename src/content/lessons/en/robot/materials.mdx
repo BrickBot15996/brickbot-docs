@@ -1,0 +1,62 @@
+---
+title: Which material?
+description: Aluminium, polycarbonate, carbon fibre and wood break in very different ways.
+---
+<Intro>
+
+There is no best material. There’s only the right one for the job, and you choose it by asking what happens when it gets hit.
+
+</Intro>
+
+<Step id="bend-all-four" title="Bend all four">
+
+  Take the same strip in each material. Push it down hard, then let go.
+
+  <Play slot="toy" name="bend-four" />
+
+  <Fragment slot="remember">
+
+  Stiff means it doesn’t bend. Tough means it doesn’t break. Few materials are both.
+
+  </Fragment>
+</Step>
+
+<Step id="what-each-is-good-for" title="What each is good for">
+
+  <Table slot="toy" caption="Four materials compared" heads={['Alumi­nium', 'Polycar­bonate', 'Carbon fibre', 'Birch plywood']} rows={[
+    ['Weight of 1 dm² at 3 mm', '81 g', '36 g', '48 g', '20 g'],
+    ['Stiffness', 'High', 'Low', 'Highest', 'Medium'],
+    ['When it’s hit', 'Bends and stays bent', 'Springs back', 'Snaps', 'Splinters'],
+    ['Price', 'Medium', 'Low', 'High', 'Very low'],
+    ['How we cut it', 'Workshop', 'Router. Never a laser.', 'Router, with water or a mask', 'Our own laser'],
+    ['Use it for', 'Side plates, everything that carries', 'Guards, funnels, anything that sticks out', 'Light, stiff arms and plates', 'Prototypes'],
+  ]} />
+
+  <Fragment slot="remember">
+
+  Carbon dust is bad for your lungs and conducts electricity. Cut it wet or outside, with a mask, and keep it away from the electronics.
+
+  </Fragment>
+</Step>
+
+<Step id="pick-the-thickness" title="Pick the thickness">
+
+  These are the sheets we keep: aluminium in 2, 3 and 5 mm, polycarbonate in 2, 3 and 4 mm, carbon in 2 and 3 mm, birch in 3 and 5 mm.
+
+  Twice as thick is about eight times as stiff, but also twice as heavy.
+
+  <Sort slot="toy" label="Six parts and the material for each" ask="What would you use?" bins={['Aluminium 3 mm', 'Polycarbonate 3 mm', 'Carbon 2 mm', 'Birch 3 mm']} cards={[
+    ['The side plate that holds the wheels', 0, 'It carries the whole robot and has to stay flat. If it gets bent, you can still straighten it.', 'plate'],
+    ['A funnel at the front that guides balls in', 1, 'It hits walls and other robots all day. Polycarbonate gives way and springs back.', 'intake-front'],
+    ['The first version of an intake, for this afternoon', 3, 'It will change tomorrow. Cut it on the laser and don’t get attached to it.', 'intake-side'],
+    ['A long arm that has to be fast', 2, 'Light and stiff is exactly what carbon is good at. Protect it from side hits.'],
+    ['A cover over the hubs, so nothing falls into them', 1, 'You can see through it, it doesn’t conduct, and it won’t break when someone leans on it.', 'hub'],
+    ['The plate under a heavy turret', 0, 'Aluminium again. For the most heavily loaded plates, go up to 5 mm.', 'turret-side'],
+  ]} />
+
+  <Fragment slot="remember">
+
+  Start with 3 mm. Go thinner or thicker only when you have a reason.
+
+  </Fragment>
+</Step>
