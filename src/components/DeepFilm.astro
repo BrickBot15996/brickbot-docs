@@ -1,0 +1,17 @@
+---
+/** A Blender film of our Into The Deep robot, made with tools/deep, that you can drag through. The stops are in src/lib/deep.ts. */
+import { FILMS, long, type Film } from '../lib/deep';
+import { strings } from '../i18n';
+interface Props { film: Film }
+const { film } = Astro.props, { films, ...words } = strings(Astro.currentLocale, 'itd'), t = { ...words, ...films[film] };
+if (t.stops.length !== FILMS[film].length) throw new Error(`The film "${film}" needs ${FILMS[film].length} stops with words`);
+const files = import.meta.glob<string>('../assets/deep/*.{mp4,webp}', { eager: true, query: '?url', import: 'default' }), url = (name: string) => files[`../assets/deep/${name}`]!;
+const [width, height] = { sample: [1280, 960], up: [600, 960], out: [1280, 640] }[film];
+---
+<deep-film class="toy" data-t={JSON.stringify(t)} data-film={film} data-src={url(`${film}.mp4`)} data-small={url(`${film}-s.mp4`)}>
+  <video class="match__film" data-ref="film" muted playsinline preload="none" poster={url(`${film}.webp`)} {width} {height} style={film === 'sample' ? undefined : `mix-blend-mode: lighten${film === 'up' ? '; max-width: 400px' : ''}`} aria-label={t.label} disablepictureinpicture></video>
+  <ol class="ball__stops" style={`grid-template-columns: repeat(${t.stops.length}, auto); margin-top: 14px`} aria-hidden="true">{t.stops.map(([name]) => <li data-ref="stop">{name}</li>)}</ol>
+  <p class="toy__status" data-ref="status" aria-live="off"></p>
+  <div class="scrub"><button class="btn btn--primary btn--sm" type="button" data-ref="go">{t.go}</button><label class="slider"><span class="sr-only">{t.slider}</span><input type="range" data-name="at" min="0" max={long(film)} step="0.04" value="0" autocomplete="off" /></label></div>
+</deep-film>
+<script>import '../toys/deep-film';</script>

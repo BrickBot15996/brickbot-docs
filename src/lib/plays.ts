@@ -12,12 +12,10 @@ export const PLAYS = plays({
   'move-weight': { file: 'mecanum', view: '-108 -46 216 118', two: true, controls: [['slide', 'x', -55, 55, -50], ['slide', 'y', 5, 72, 40], ['pick', 'drive', ['go', 'still', 'stop'], 1]] },
   'lift-pod': { file: 'mecanum', view: '-108 -50 216 104', two: true, controls: [['pick', 'pod', ['loose', 'sprung']], ['out', ['real', 'think']], ['go', ['go']]] },
   // Slides
-  'pull-string': { file: 'slides', view: '-108 -96 216 160', controls: [['slide', 'pull', 0, 100, 0], ['out', ['out']]] },
   'next-pulley': { file: 'slides', view: '-108 -62 216 124', controls: [['go', ['again']]] },
   'up-down': { file: 'slides', view: '-108 -62 216 134', two: true, controls: [['slide', 'h', 0, 100, 40], ['slide', 'd', 20, 60, 28, 2, true]] },
   'beat-clock': { file: 'slides', view: '-108 -96 216 160', two: true, controls: [['pick', 'rpm', ['1150', '435', '312', '223', '117'], 4], ['slide', 'mm', 20, 70, 30, 2, true], ['pick', 'n', ['1', '2']], ['go', ['go']]] },
   'reach-out': { file: 'slides', view: '-108 -50 216 112', two: true, controls: [['slide', 'out', 0, 100, 30], ['slide', 'over', 10, 80, 15, 5, true], ['out', ['reach', 'sag']]] },
-  'in-out': { file: 'slides', view: '-108 -40 216 90', controls: [['slide', 'out', 0, 100, 0]] },
   // The Into the Deep intake
   'one-cycle': { file: 'sample', view: '-108 -46 216 108', controls: [['stops'], ['slide', 'at', 0, 100, 0], ['go', ['go']]] },
   'tube-length': { file: 'sample', view: '-108 -50 216 104', two: true, controls: [['slide', 'len', 15, 55, 20, 1, true], ['slide', 'speed', 10, 100, 60]] },

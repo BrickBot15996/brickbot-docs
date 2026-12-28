@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { FILMS, stopAt, type Film } from './deep.ts';
 import { TAU, loop, meshAngle, pitchRadius, wheelAngles } from './geom.ts';
 import { lift, pickMotor, pull, volts } from './motor.ts';
 import { fitCurve } from './fit.ts';
@@ -64,3 +65,10 @@ test('mecanum: four pushes add up to where the sticks point', () => {
   near(fieldToRobot(1, 0, 0), [1, 0]); near(fieldToRobot(1, 0, Math.PI / 2), [0, 1]); // facing left, "away from me" is to the robot's right
 });
 test('the curve through test shots gives back the numbers it was made from', () => { const c = fitCurve([1, 1.7, 2.4, 3, 4].map((x) => [x, 900 + 210 * x - 12 * x * x])); [900, 210, -12].forEach((v, i) => assert(Math.abs(c[i]! - v) < 1e-6)); });
+
+test('robot films: the stops come in order, and each one gets its turn', () => {
+  for (const film of Object.keys(FILMS) as Film[]) {
+    const ends = FILMS[film]; assert.deepEqual(ends, ends.toSorted((a, b) => a - b));
+    ends.forEach((end, i) => assert.equal(stopAt(film, end - 0.01), i)); assert.equal(stopAt(film, 99), ends.length - 1);
+  }
+});

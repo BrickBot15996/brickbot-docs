@@ -78,6 +78,33 @@ export const en = {
     simple: 'The simple robot', simpleIs: '40 points, every time', clever: 'The clever robot', cleverIs: '100 points, when it works', works: 'The clever robot works in', outOf: '{n} matches out of 10', rarely: 'Rarely', always: 'Always', go: 'Play ten matches',
     ready: 'Who scores more over a whole day?', playing: 'Playing…', simpleWins: 'The simple robot wins the day.', cleverWins: 'The clever robot wins the day.', draw: 'A draw.', tally: 'Days won so far: simple {s}, clever {c}.',
   },
+  itd: {
+    go: 'Play', stop: 'Pause', again: 'Play it again', slider: 'Move through the film',
+    films: {
+      sample: { label: 'Our Into The Deep robot takes a sample from the pile, puts it in the high basket and hangs from a bar', stops: [
+        ['Tilt', 'The robot drives up to the pile. A motor turns a linkage, and the linkage lays the slides down flat.'],
+        ['Reach', 'A string pulls the slides out over the pile, while the wheels stay outside.'],
+        ['Grab', 'The arm goes down, the claw turns to match the sample and closes.'],
+        ['Fold', 'The slides come back in and stand up. Now the robot is small again, and quick to drive.'],
+        ['Lift', 'The same slides now go up instead of out, past a basket that’s more than a metre high.'],
+        ['Drop', 'The arm swings over the back, and the claw opens above the basket.'],
+        ['Hang', 'In the last seconds, two hooks spring up onto a bar. Strings pull them down again, and that lifts the whole robot.'],
+      ] },
+      up: { label: 'The slides of our robot going up, one stage after another, pulled by a string', stops: [
+        ['Down', 'Follow the yellow string: over the top of one rail, under the foot of the next.'],
+        ['1', 'The string gets shorter, and the stage with the least to carry goes first: the last one.'],
+        ['2', 'That one has hit its stop, so now the next one goes, and carries it along.'],
+        ['3', 'The third one. Each stage has more to lift than the one before.'],
+        ['4', 'And the last one, with everything on top of it.'],
+        ['Up', 'All the way up, with a single string on each side.'],
+      ] },
+      out: { label: 'The slides of our robot lying flat and reaching out, with a yellow string and a purple one', stops: [
+        ['In', 'Yellow pulls it out. Purple will pull it back in.'],
+        ['On the way', 'As one string winds up, the other one unwinds from the same spool.'],
+        ['Out', 'Fully out. Drag back, and the purple string does the work.'],
+      ] },
+    } as Record<'sample' | 'up' | 'out', { label: string; stops: [string, string][] }>,
+  },
   ball: {
     label: 'The inside of our robot, with a ball you can drag through it', slider: 'Move the ball through the robot',
     stops: [['Floor', 'Drag the ball into the robot.'], ['Intake', 'The intake. Spinning rollers grab the ball the moment they touch it, so the driver doesn’t have to aim.'], ['Transfer', 'The transfer. More rollers carry the ball up through the robot and hold it until it’s time to shoot.'], ['Turret', 'The turret. It turns towards the goal by itself, so the robot can shoot while it’s driving.'], ['Flywheel', 'The flywheel. A heavy wheel that’s already spinning fast. The ball touches it for an instant and leaves with its speed.'], ['Out', 'And it’s gone. The next ball is already on its way up.']] as [string, string][],

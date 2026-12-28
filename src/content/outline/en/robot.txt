@@ -179,7 +179,7 @@ Shows the usual failures: loose hubs, worn rollers, a bent plate.
 -- vertical-slides | Vertical slides | Reach high, quickly, and come back down. | none
 ## One string, many stages
 Explains continuous stringing: one string runs through every stage.
-[play] Pull the string :: Pull the end of the string and watch the stages rise one after another. {needs: CAD of the Into the Deep robot => its slides replace the drawn stages}
+[play] Pull the string :: A film of the real slides that you drag through: the stages rise one after another.
 ## String it yourself
 Shows the way the string goes, with the pulleys numbered.
 [fix] Where does it go next? :: Tap the next pulley. A wrong turn jams the slide, and you see why.
@@ -245,7 +245,7 @@ Shows what changes when gravity pulls sideways to the slide.
 [play] Reach further :: Extend the slide and watch it sag. Add overlap between stages until it holds.
 ## In as fast as out
 Explains stringing for both directions, since gravity won't bring it back.
-[watch] Two strings, one spool :: Follow both strings as the slide goes out and in. {needs: CAD of the Into the Deep robot => its horizontal slides replace the drawn stages}
+[watch] Two strings, one spool :: Follow both strings as the real slides go out and in.
 ## Hit a wall and survive
 Covers protection for the most exposed part of the robot.
 [fix] Bent at the tip :: The slide hits the wall while extended. Choose what should give way.
