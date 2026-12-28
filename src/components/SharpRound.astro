@@ -1,8 +1,8 @@
 ---
-import ToyBox from './ToyBox.astro';
+import Cad from './Cad.astro';
 import Slider from './Slider.astro';
 import { strings } from '../i18n';
 const t = strings(Astro.currentLocale, 'round');
 ---
-<ToyBox tag="sharp-round" t={t} view="-20 -12 200 134"><defs slot="scene"><radialGradient id="stress"><stop offset="0" stop-color="#ff5b6e" /><stop offset=".35" stop-color="#ff9a3c" stop-opacity=".8" /><stop offset="1" stop-color="#ffec17" stop-opacity="0" /></radialGradient></defs><Slider name="r" label={t.radius} min={0} max={20} value={0} low={t.sharp} high={t.rounded} out="r" /></ToyBox>
+<Cad tag="sharp-round" t={t} kind="studio" tool="fillet" view="-26 -12 200 134" title="Fillet 1" look={[0, 0]} find={['fillet', 'chamfer', 'hole']} rows={[{ icon: 'sketch', name: 'Sketch 1', state: 'off' }, { icon: 'extrude', name: 'Extrude 1' }, { icon: 'fillet', name: 'Fillet 1', state: 'on' }]} parts={['Part 1']}><defs slot="scene"><radialGradient id="stress"><stop offset="0" stop-color="#ff5b6e" /><stop offset=".35" stop-color="#ff9a3c" stop-opacity=".8" /><stop offset="1" stop-color="#ffec17" stop-opacity="0" /></radialGradient></defs><p class="cad__f" aria-hidden="true"><span>Entities to fillet</span><b>Edge of Extrude 1</b></p><Slider name="r" label="Radius" min={0} max={20} value={0} low={t.sharp} high={t.rounded} out="r" /></Cad>
 <script>import '../toys/part-studios';</script>

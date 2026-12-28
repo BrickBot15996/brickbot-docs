@@ -1,0 +1,8 @@
+---
+/** Buttons in the panel that look like Onshape's constraint menu. `attr` is the data attribute the toy listens to. */
+import Keys from './Keys.astro';
+import { icon, TOOLS, type ToolName } from '../lib/cad';
+interface Props { label: string; attr: string; items: { value: string | number; label: string; tool?: ToolName }[]; hidden?: boolean; ref?: string }
+const { label, attr, items, hidden, ref } = Astro.props;
+---
+<div class="cad__menu" role="group" aria-label={label} hidden={hidden} data-ref={ref}><p>{label}</p>{items.map((i) => <button type="button" {...{ [`data-${attr}`]: i.value }} aria-pressed="false">{i.tool && <Fragment set:html={icon(i.tool)} />}<span>{i.label}</span>{i.tool && 'keys' in TOOLS[i.tool] && <Keys keys={(TOOLS[i.tool] as { keys: string }).keys} />}</button>)}</div>

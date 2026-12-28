@@ -1,8 +1,8 @@
 ---
-import ToyBox from './ToyBox.astro';
+import Cad from './Cad.astro';
 import Slider from './Slider.astro';
 import { strings } from '../i18n';
 const t = strings(Astro.currentLocale, 'pattern');
 ---
-<ToyBox tag="hole-pattern" t={t} view="-10 -30 188 66" two><Slider name="n" label={t.count} min={1} max={20} value={1} low="1" high="20" out="n" /><Slider name="d" label={t.dist} min={4} max={16} value={6} low="4 mm" high="16 mm" out="d" /></ToyBox>
+<Cad tag="hole-pattern" t={t} kind="studio" tool="pattern" view="-10 -34 188 74" title="Linear pattern 1" look={[0, 90]} find={['pattern', 'mirror']} rows={[{ icon: 'sketch', name: 'Sketch 1', state: 'off' }, { icon: 'extrude', name: 'Extrude 1' }, { icon: 'hole', name: 'Hole 1' }, { icon: 'pattern', name: 'Linear pattern 1', state: 'on' }]} parts={['Part 1']}><p class="cad__f" aria-hidden="true"><b>Feature pattern</b></p><p class="cad__f" aria-hidden="true"><span>Features to pattern</span><b>Hole 1</b></p><Slider name="d" label="Distance" min={4} max={16} value={6} low="4 mm" high="16 mm" out="d" /><Slider name="n" label="Instance count" min={1} max={20} value={1} low="1" high="20" out="n" /></Cad>
 <script>import '../toys/part-studios';</script>

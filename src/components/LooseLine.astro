@@ -1,7 +1,8 @@
 ---
-import ToyBox from './ToyBox.astro';
+import Cad from './Cad.astro';
+import CadMenu from './CadMenu.astro';
 import { strings } from '../i18n';
-const t = strings(Astro.currentLocale, 'loose');
+const t = strings(Astro.currentLocale, 'loose'), tools = ['dimension', 'horizontal', 'line'] as const;
 ---
-<ToyBox tag="loose-line" t={t} view="-16 -96 182 112" hint={t.hint}><div class="chips" role="group" aria-label={t.fixes} data-ref="fixes" hidden>{t.fix.map(([label], i) => <button type="button" data-fix={i} aria-pressed="false">{label}</button>)}</div></ToyBox>
+<Cad tag="loose-line" t={t} kind="sketch" view="-16 -96 182 112" hint={t.hint} title="Sketch 1" look={[0, 90]} rows={[{ icon: 'sketch', name: 'Sketch 1', state: 'loose' }]}><p class="cad__f" aria-hidden="true"><span>Sketch plane</span><b>Top plane</b></p><CadMenu label={t.fixes} attr="fix" ref="fixes" hidden items={t.fix.map(([label], i) => ({ value: i, label, tool: tools[i] }))} /></Cad>
 <script>import '../toys/sketches';</script>

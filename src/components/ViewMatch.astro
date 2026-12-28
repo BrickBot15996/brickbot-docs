@@ -1,7 +1,7 @@
 ---
-import ToyBox from './ToyBox.astro';
+import Cad from './Cad.astro';
 import { strings } from '../i18n';
 const t = strings(Astro.currentLocale, 'view');
 ---
-<ToyBox tag="view-match" t={t} view="-100 -72 200 144" hint={t.hint}><div class="chips" role="group" aria-label={t.views}>{t.names.map((n, i) => <button type="button" data-view={i} aria-pressed="false">{n}</button>)}</div></ToyBox>
+<Cad tag="view-match" t={t} kind="studio" view="-100 -72 200 144" hint={t.hint} look={[-38, 24]} rows={[{ icon: 'sketch', name: 'Sketch 1', state: 'off' }, { icon: 'extrude', name: 'Extrude 1' }, { icon: 'extrude', name: 'Extrude 2' }, { icon: 'hole', name: 'Hole 1' }]} parts={['Part 1']}><div slot="below" class="chips" role="group" aria-label={t.views}>{t.names.map((n, i) => <button type="button" data-view={i} aria-pressed="false">{n}</button>)}</div></Cad>
 <script>import '../toys/first-look';</script>

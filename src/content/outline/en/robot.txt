@@ -46,7 +46,7 @@ Introduces constraints: horizontal, equal, tangent, coincident, symmetric.
 ## Dimensions
 Shows how to give sizes, and why you measure from what matters.
 [play] Change one number :: Edit one dimension and see the whole plate follow, or fall apart if it was measured from the wrong place.
-## Blue is loose, black is done
+## Blue is loose, white is done
 Explains a fully defined sketch and what happens when it isn't.
 [fix] Find the loose line :: A sketch looks finished but one line still moves. Find it and pin it down.
 -- part-studios | Part studios | Turn a drawing into something solid.

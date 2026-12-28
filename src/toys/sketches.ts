@@ -25,7 +25,7 @@ class TameSketch extends Toy {
   }
   draw() {
     const left = 8 - [...this.on].reduce((n, k) => n + TAKES[k], 0), [a, b, c, d] = this.p as [number, number][] as [[number, number], [number, number], [number, number], [number, number]], mid = (u: number[], v: number[], dx: number, dy: number) => `x="${((u[0]! + v[0]!) / 2 + dx).toFixed(1)}" y="${((u[1]! + v[1]!) / 2 + dy).toFixed(1)}"`;
-    this.$('lines').setAttribute('d', `M${this.p.map((q) => q.map((n) => n.toFixed(2)).join(' ')).join('L')}Z`); this.toggleAttribute('data-tame', left === 0);
+    this.$('lines').setAttribute('d', `M${this.p.map((q) => q.map((n) => n.toFixed(2)).join(' ')).join('L')}Z`); this.toggleAttribute('data-tame', left === 0); this.querySelector<HTMLElement>('[data-ref="rows"] li:last-child')!.dataset.state = left === 0 ? 'on' : 'loose';
     this.$$('corner').forEach((g, i) => g.setAttribute('transform', `translate(${this.p[i]![0].toFixed(2)} ${this.p[i]![1].toFixed(2)})`));
     this.$('marks').innerHTML = (this.on.has('width') ? `<text class="sk-text" ${mid(a, b, 0, 20)}>180</text>` : '') + (this.on.has('height') ? `<text class="sk-text" ${mid(a, d, -22, 4)}>100</text>` : '') + (this.on.has('level') ? `<path class="sk-mark" d="M${(a[0] + b[0]) / 2 - 6} ${(a[1] + b[1]) / 2 - 8}h12M${(c[0] + d[0]) / 2 - 6} ${(c[1] + d[1]) / 2 - 8}h12"/>` : '') + (this.on.has('upright') ? `<path class="sk-mark" d="M${(a[0] + d[0]) / 2 + 8} ${(a[1] + d[1]) / 2 - 6}v12M${(b[0] + c[0]) / 2 - 8} ${(b[1] + c[1]) / 2 - 6}v12"/>` : '') + (this.on.has('corner') ? `<path class="sk-mark" d="M${a[0] - 9} ${a[1]}h18M${a[0]} ${a[1] - 9}v18"/>` : '');
     this.status(left === 0 ? this.t.done! : left === 8 ? this.t.wild! : this.say(left === 1 ? 'left1' : 'left', { n: left }), left === 0 ? 'good' : 'plain');
@@ -59,7 +59,7 @@ class LooseLine extends Toy {
     this.draw();
   }
   draw() {
-    const q = SHAPE(this.y); this.$$('side').forEach((g, i) => { const [a, b] = [q[i]!, q[(i + 1) % 6]!]; for (const l of g.children) l.setAttribute('d', `M${a.join(' ')}L${b.join(' ')}`); g.toggleAttribute('data-loose', this.found && !this.fixed && i === LOOSE); });
+    this.querySelector<HTMLElement>('[data-ref="rows"] li:last-child')!.dataset.state = this.fixed ? 'on' : 'loose'; const q = SHAPE(this.y); this.$$('side').forEach((g, i) => { const [a, b] = [q[i]!, q[(i + 1) % 6]!]; for (const l of g.children) l.setAttribute('d', `M${a.join(' ')}L${b.join(' ')}`); g.toggleAttribute('data-loose', this.found && !this.fixed && i === LOOSE); });
     this.$('marks').innerHTML = `<text class="sk-text" x="75" y="11">150</text><text class="sk-text" x="160" y="-17">40</text><text class="sk-text" x="123" y="-44">54</text>${this.fixed ? '<text class="sk-text" x="-9" y="-33">72</text>' : ''}`; this.status(this.t[this.found ? 'found' : 'ask']!);
   }
 }

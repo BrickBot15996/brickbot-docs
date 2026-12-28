@@ -41,7 +41,7 @@ import Step from '../../../../components/Step.astro';
 
 <Step id="holes-fillets-and-chamfers" title="Holes, fillets and chamfers">
 
-  Use the **hole** tool for screws: it already knows how wide an M4 hole should be.
+  Use the **hole** tool for screws. Tell it Metric, Clearance and M4, and it knows how wide the hole should be.
 
   A **fillet** rounds an edge, and a **chamfer** cuts it off at an angle. That’s not only for looks. Drag the radius.
 
@@ -53,6 +53,11 @@ import Step from '../../../../components/Step.astro';
 
   </Fragment>
   <Fragment slot="more">
+  <Fold q="How wide is an M4 hole?">
+
+  It depends on the fit you choose. With **Normal**, Onshape makes it 4.5 mm, which leaves the screw some room. The holes in our plates are 4 mm, so they sit tight on the screw. For those, type the size yourself.
+
+  </Fold>
   <Fold q="When is a chamfer better?">
 
   On the edge a printed part stands on. The first layers get squashed a little wider, and a chamfer hides that. It also helps a shaft or a screw find its way into a hole.

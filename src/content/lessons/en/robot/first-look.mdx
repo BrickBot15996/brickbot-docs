@@ -4,10 +4,10 @@ description: Documents, tabs and the three views you will use all day.
 ---
 import Cover from '../../../../components/Cover.astro';
 import Fold from '../../../../components/Fold.astro';
-import Needs from '../../../../components/Needs.astro';
 import Step from '../../../../components/Step.astro';
 import UndoHistory from '../../../../components/UndoHistory.astro';
 import ViewMatch from '../../../../components/ViewMatch.astro';
+import WindowMap from '../../../../components/WindowMap.astro';
 
 <div class="intro intro--lesson">
   <div class="intro__text">
@@ -23,14 +23,14 @@ import ViewMatch from '../../../../components/ViewMatch.astro';
 
   Ask a teammate to add you to the BrickBot team, and our documents show up in your list.
 
-  <Needs title="What is where" slot="toy" />
+  <WindowMap slot="toy" />
 </Step>
 
 <Step id="move-around-the-model" title="Move around the model">
 
   Half of CAD is looking at the part from the right side. Turn this one until it covers its shadow.
 
-  In Onshape, drag with the **right** mouse button to turn and scroll to zoom.
+  In Onshape, drag with the **right** mouse button to turn and scroll to zoom. The cube in the corner tells you which side you’re on.
 
   <ViewMatch slot="toy" />
 

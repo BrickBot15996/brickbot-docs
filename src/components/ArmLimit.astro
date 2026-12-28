@@ -1,8 +1,8 @@
 ---
-import ToyBox from './ToyBox.astro';
+import Cad from './Cad.astro';
 import Slider from './Slider.astro';
 import { strings } from '../i18n';
 const t = strings(Astro.currentLocale, 'arm');
 ---
-<ToyBox tag="arm-limit" t={t} view="-100 -86 200 116" two><Slider name="a" label={t.angle} min={0} max={180} value={120} low={t.front} high={t.back} out="a" /><div class="buttons"><button class="btn btn--primary btn--sm" type="button" data-ref="set">{t.set}</button><button class="btn btn--ghost btn--sm" type="button" data-ref="clear" hidden>{t.clear}</button></div></ToyBox>
+<Cad tag="arm-limit" t={t} kind="assembly" tool="revolute" view="-104 -86 200 116" title="Revolute 1" look={[0, 0]} rows={[{ icon: 'part', name: 'Plate <1>' }, { icon: 'part', name: 'Arm <1>' }]} mates={[{ icon: 'revolute', name: 'Revolute 1', state: 'on' }]}><Slider name="a" label={t.angle} min={0} max={180} value={120} low={t.front} high={t.back} out="a" /><p class="cad__f" aria-hidden="true"><span><i class="cad__box" data-ref="box"></i>Limits</span><b data-ref="min">–</b></p><div class="buttons"><button class="btn btn--primary btn--sm" type="button" data-ref="set">{t.set}</button><button class="btn btn--ghost btn--sm" type="button" data-ref="clear" hidden>{t.clear}</button></div></Cad>
 <script>import '../toys/assemblies';</script>

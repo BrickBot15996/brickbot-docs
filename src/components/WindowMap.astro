@@ -1,0 +1,11 @@
+---
+import Cad from './Cad.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'where'), zones = ['doc', 'tools', 'list', 'roll', 'panel', 'view', 'cube', 'tabs'] as const;
+---
+<Cad tag="window-map" t={t} kind="studio" full view="-56 -46 112 92" tool="extrude" title="Extrude 1" rows={[{ icon: 'sketch', name: 'Sketch 1', state: 'off' }, { icon: 'extrude', name: 'Extrude 1', state: 'on' }]} parts={['Part 1']}>
+  <p class="cad__seg" aria-hidden="true"><span data-on>New</span><span>Add</span><span>Remove</span></p>
+  <p class="cad__f" aria-hidden="true"><span>Depth</span><b>4 mm</b></p>
+  <div slot="below" class="chips" role="group" aria-label={t.zones}>{zones.map((z) => <button type="button" data-find={z} aria-pressed="false">{t[`n_${z}`]}</button>)}</div>
+</Cad>
+<script>import '../toys/first-look';</script>

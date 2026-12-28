@@ -1,0 +1,37 @@
+---
+/**
+ * A visual inside a window that looks like Onshape: tools on top, the feature list on the left, the panel of the open tool, the part, tabs below.
+ * Everything around the part is a picture of the program; only what's in the panel (the default slot) can be used. On phones the list goes away and the panel moves under the part.
+ * `below` holds controls that don't exist in Onshape. `find` lists the tools to look for in the real thing.
+ */
+import Keys from './Keys.astro';
+import { bar, cube, icon, row, TOOLS, type BARS, type Row, type ToolName } from '../lib/cad';
+import { strings } from '../i18n';
+interface Props {
+  tag: string; t: { label: string; small?: string; where?: string } & Record<string, unknown>; view: string; kind: keyof typeof BARS; hint?: string;
+  tool?: ToolName; title?: string; rows?: Row[]; mates?: Row[]; parts?: string[]; look?: [number, number]; find?: ToolName[]; full?: boolean;
+}
+const { tag: Tag, t, view, kind, hint, tool, title, rows = [], mates, parts = [], look = [45, 35], find = [], full } = Astro.props, asm = kind === 'assembly', ui = strings(Astro.currentLocale, 'cad'), ownList = Astro.slots.has('list');
+---
+<Tag class:list={['toy', 'cad', full && 'cad--full', ownList && 'cad--own']} data-t={JSON.stringify(t)}>
+  <div class="cad__win">
+    {full && <p class="cad__top" data-zone="doc" aria-hidden="true"><b>Sensor bracket</b><span>Main</span><i>Share</i></p>}
+    <div class="cad__tools" data-zone="tools" data-ref="bar" data-kind={kind} aria-hidden="true" set:html={bar(kind, tool)} />
+    <div class="cad__body">
+      {ownList ? <div class="cad__list"><slot name="list" /></div> : <div class="cad__list" data-zone="list" aria-hidden="true">
+        <p>{asm ? 'Instances' : 'Features'} <span data-ref="count">({rows.length + (asm ? 0 : 4)})</span></p>
+        <ul data-ref="rows"><Fragment set:html={(asm ? '' : row({ icon: 'origin', name: 'Default geometry' })) + rows.map(row).join('')} /></ul>
+        {!asm && <div class="cad__roll" data-zone="roll" />}
+        {asm ? <><p>Mate features <span>({mates?.length ?? 0})</span></p><ul data-ref="mates"><Fragment set:html={(mates ?? []).map(row).join('')} /></ul></> : <><p class="cad__parts">Parts <span data-ref="made">({parts.length})</span></p><ul data-ref="parts"><Fragment set:html={parts.map((name) => row({ icon: 'part', name })).join('')} /></ul></>}
+      </div>}
+      {title && <div class="cad__panel" data-zone="panel"><div class="cad__title"><b data-ref="title">{title}</b><span class="cad__ok" aria-hidden="true">✓</span><span class="cad__no" aria-hidden="true">✕</span></div><div class="cad__fields"><slot /></div></div>}
+      <div class="cad__view" data-zone="view">{hint && <p class="toy__hint">{hint}</p>}<svg viewBox={view} role="img" aria-label={t.label}><slot name="scene" /><g data-ref="scene" /></svg><svg class="cube" viewBox="-44 -44 88 88" data-zone="cube" aria-hidden="true"><g data-ref="cube" set:html={cube(...look)} /></svg></div>
+    </div>
+    <div class="cad__tabs" data-zone="tabs" aria-hidden="true"><i>+</i><span data-on={asm ? undefined : ''}>Part Studio 1</span><span data-on={asm ? '' : undefined}>Assembly 1</span></div>
+  </div>
+  <slot name="note" />
+  <p class="toy__status" data-ref="status" aria-live="polite"></p>
+  {Astro.slots.has('below') && <div class="toy__controls"><slot name="below" /></div>}
+  {(find.length > 0 || t.where) && <div class="find"><p>{ui.find}</p>{find.length > 0 && <ul>{find.map((k) => <li><Fragment set:html={icon(k)} />{TOOLS[k].name}{'keys' in TOOLS[k] && <Keys keys={(TOOLS[k] as { keys: string }).keys} />}</li>)}</ul>}{t.where && <p class="find__where">{t.where}</p>}</div>}
+  {t.small && <p class="toy__small">{t.small}</p>}
+</Tag>

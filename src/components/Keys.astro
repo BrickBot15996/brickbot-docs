@@ -1,0 +1,5 @@
+---
+/** Keyboard keys: "Shift E" */
+interface Props { keys: string }
+---
+<span class="keys">{Astro.props.keys.split(' ').map((k) => <kbd>{k}</kbd>)}</span>

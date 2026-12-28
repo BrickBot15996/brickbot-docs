@@ -1,8 +1,8 @@
 ---
-import ToyBox from './ToyBox.astro';
+import Cad from './Cad.astro';
 import Slider from './Slider.astro';
 import { strings } from '../i18n';
 const t = strings(Astro.currentLocale, 'dropIn');
 ---
-<ToyBox tag="drop-in" t={t} view="-130 -74 260 148" hint={t.hint}><Slider name="at" label={t.slider} min={0} max={100} value={0} low={t.library} high={t.assembly} /></ToyBox>
+<Cad tag="drop-in" t={t} kind="assembly" tool="insert" view="-130 -74 260 148" hint={t.hint} title="Insert parts and assemblies" look={[48, 20]} find={['insert']} rows={['Plate <1>', 'Plate <2>', 'Bearing <1>', 'Bearing <2>', 'Shaft <1>'].map((name) => ({ icon: 'part', name }))}><p class="cad__seg cad__seg--wrap" aria-hidden="true"><span>Current document</span><span data-on>Other documents</span></p><Slider name="at" label={t.slider} min={0} max={100} value={0} low={t.library} high={t.assembly} /></Cad>
 <script>import '../toys/assemblies';</script>

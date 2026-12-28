@@ -1,8 +1,8 @@
 ---
-import ToyBox from './ToyBox.astro';
+import Cad from './Cad.astro';
 import Segmented from './Segmented.astro';
 import { strings } from '../i18n';
 const t = strings(Astro.currentLocale, 'mate');
 ---
-<ToyBox tag="pick-mate" t={t} view="-90 -62 180 120" two hint={t.hint}><Segmented name="job" legend={t.job} value="hinge" options={(['hinge', 'slide', 'bracket'] as const).map((v) => ({ value: v, label: t[v] }))} /><Segmented name="mate" legend={t.mate} value="none" options={(['none', 'fastened', 'revolute', 'slider'] as const).map((v) => ({ value: v, label: t[`m_${v}`] }))} /></ToyBox>
+<Cad tag="pick-mate" t={t} kind="assembly" view="-90 -62 180 124" title="Mate" hint={t.hint} look={[0, 0]} find={['fastened', 'revolute', 'slider']} rows={[{ icon: 'part', name: 'Part 1 <1>' }, { icon: 'part', name: 'Part 2 <1>' }]}><Segmented name="mate" legend={t.mate} value="none" options={(['none', 'fastened', 'revolute', 'slider'] as const).map((v) => ({ value: v, label: t[`m_${v}`] }))} /><Fragment slot="below"><Segmented name="job" legend={t.job} value="hinge" options={(['hinge', 'slide', 'bracket'] as const).map((v) => ({ value: v, label: t[v] }))} /></Fragment></Cad>
 <script>import '../toys/assemblies';</script>

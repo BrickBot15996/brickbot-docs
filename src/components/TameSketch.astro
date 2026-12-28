@@ -1,7 +1,8 @@
 ---
-import ToyBox from './ToyBox.astro';
+import Cad from './Cad.astro';
+import CadMenu from './CadMenu.astro';
 import { strings } from '../i18n';
-const t = strings(Astro.currentLocale, 'tame'), keys = ['corner', 'level', 'upright', 'width', 'height'] as const;
+const t = strings(Astro.currentLocale, 'tame'), tools = { corner: 'coincident', level: 'horizontal', upright: 'vertical', width: 'dimension', height: 'dimension' } as const;
 ---
-<ToyBox tag="tame-sketch" t={t} view="-60 -150 300 200" hint={t.hint}><div class="chips" role="group" aria-label={t.rules}>{keys.map((k) => <button type="button" data-rule={k} aria-pressed="false">{t[k]}</button>)}</div></ToyBox>
+<Cad tag="tame-sketch" t={t} kind="sketch" view="-60 -150 300 200" hint={t.hint} title="Sketch 1" look={[0, 90]} rows={[{ icon: 'sketch', name: 'Sketch 1', state: 'loose' }]}><CadMenu label={t.rules} attr="rule" items={(['corner', 'level', 'upright', 'width', 'height'] as const).map((value) => ({ value, label: t[value], tool: tools[value] }))} /></Cad>
 <script>import '../toys/sketches';</script>

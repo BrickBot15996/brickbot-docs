@@ -1,8 +1,9 @@
 ---
-import ToyBox from './ToyBox.astro';
+import Cad from './Cad.astro';
+import Segmented from './Segmented.astro';
 import Slider from './Slider.astro';
 import { strings } from '../i18n';
 const t = strings(Astro.currentLocale, 'pull');
 ---
-<ToyBox tag="pull-sketch" t={t} view="-84 -62 168 124" two hint={t.hint}><Slider name="add" label={t.add} min={0} max={24} value={0} low={t.flat} high={t.thick} out="add" /><Slider name="cut" label={t.cut} min={0} max={24} value={0} low={t.none} high={t.through} out="cut" /></ToyBox>
+<Cad tag="pull-sketch" t={t} kind="studio" tool="extrude" view="-62 -66 124 112" title="Extrude 1" hint={t.hint} find={['extrude']} rows={[{ icon: 'sketch', name: 'Sketch 1', state: 'off' }, { icon: 'extrude', name: 'Extrude 1', state: 'on' }]} parts={['Part 1']}><Segmented name="op" legend={t.op} hideLegend value="add" options={[{ value: 'add', label: 'New' }, { value: 'cut', label: 'Remove' }]} /><div data-for="add"><Slider name="add" label="Depth" min={0} max={24} value={0} low={t.flat} high={t.thick} out="add" /></div><div data-for="cut" hidden><Slider name="cut" label="Depth" min={0} max={24} value={0} low={t.none} high={t.through} out="cut" /></div></Cad>
 <script>import '../toys/part-studios';</script>

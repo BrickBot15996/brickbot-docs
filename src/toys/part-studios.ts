@@ -1,24 +1,27 @@
 import { Toy, clamp, holdPage } from '../lib/toy';
-import { draw, plate, ring, type Slab } from '../lib/turntable';
+import { lying, plate, ring, type Slab } from '../lib/turntable';
 import { spot } from '../lib/spin';
+import { row, type Row } from '../lib/cad';
 
-const YAW = 32, PITCH = 34;
+const FLAT = lying(45, 35), UP = -FLAT.at(0, 0, 1)[1]; // how far one millimetre of height goes up the drawing
 class PullSketch extends Toy {
+  get op() { return this.value('op') as 'add' | 'cut'; }
   setup() {
     const scene = this.$('scene'); scene.innerHTML = '<g data-ref="part"></g><g class="grab" data-ref="arrow"><circle r="13" class="hit"/><path class="pull"/></g>';
-    const g = this.$('arrow'), input = this.querySelector<HTMLInputElement>('[data-name="add"]')!; let on = false, from = 0, was = 0; holdPage(g); const [dx, dy] = this.way, l = Math.hypot(dx, dy);
-    g.addEventListener('pointerdown', (e) => { on = true; g.setPointerCapture((e as PointerEvent).pointerId); const q = spot(e as PointerEvent, g); from = (q.x * dx + q.y * dy) / l / l; was = Number(input.value); e.preventDefault(); });
-    g.addEventListener('pointermove', (e) => { if (!on) return; const q = spot(e as PointerEvent, g); input.value = String(clamp(was + (q.x * dx + q.y * dy) / l / l - from, 0, 24)); this.draw(); });
+    const g = this.$('arrow'); let on = false, from = 0, was = 0; holdPage(g); const input = () => this.querySelector<HTMLInputElement>(`[data-name="${this.op}"]`)!;
+    g.addEventListener('pointerdown', (e) => { on = true; g.setPointerCapture((e as PointerEvent).pointerId); from = spot(e as PointerEvent, g).y; was = Number(input().value); e.preventDefault(); });
+    g.addEventListener('pointermove', (e) => { if (!on) return; const d = (from - spot(e as PointerEvent, g).y) / UP; input().value = String(clamp(was + (this.op === 'add' ? d : -d), 0, 24)); this.draw(); });
     for (const k of ['pointerup', 'pointercancel']) g.addEventListener(k, () => { on = false; }); this.onChange(() => this.draw()); this.draw();
   }
-  /** One millimetre along z, on the drawing. */
-  get way(): [number, number] { const a = (-YAW * Math.PI) / 180, b = (PITCH * Math.PI) / 180; return [Math.sin(a), Math.cos(a) * Math.sin(b)]; }
   draw() {
-    const add = Number(this.value('add')), cut = Math.min(add, Number(this.value('cut'))), color = '#f4f1e8', outline = plate(92, 58, 8), holes = [[-36, -19], [36, -19], [36, 19], [-36, 19]].map(([x, y]) => ring(4, x, y)), pocket = plate(44, 28, 6), [dx, dy] = this.way;
-    const slabs: Slab[] = add === 0 ? [{ outline, holes, z0: 0, z1: 0.01, color: '#4a4409' }] : cut === 0 ? [{ outline, holes, z0: 0, z1: add, color }] : [...(cut < add ? [{ outline, holes, z0: 0, z1: add - cut, color }] : []), { outline, holes: [...holes, pocket], z0: add - cut, z1: add, color }];
-    this.$('part').innerHTML = draw(slabs, YAW, PITCH); this.toggleAttribute('data-flat', add === 0);
-    const x = dx * add, y = dy * add, l = Math.hypot(dx, dy), u = dx / l, v = dy / l, tip = [x + u * 26, y + v * 26]; this.$('arrow').querySelector('.pull')!.setAttribute('d', `M${x + u * 5} ${y + v * 5}L${tip.join(' ')}M${tip[0]! - u * 7 - v * 5} ${tip[1]! - v * 7 + u * 5}L${tip.join(' ')}L${tip[0]! - u * 7 + v * 5} ${tip[1]! - v * 7 - u * 5}`); this.$('arrow').querySelector('circle')!.setAttribute('transform', `translate(${tip.join(' ')})`);
-    this.text('add', this.say('mm', { n: add })); this.text('cut', this.say('mm', { n: cut })); this.status(this.t[add === 0 ? 'start' : cut === 0 ? 'solid' : cut < add ? 'pocket' : 'hole']!);
+    const add = Number(this.value('add')), cut = Math.min(add, Number(this.value('cut'))), color = '#93b4cc', outline = plate(92, 58, 8), holes = [[-36, -19], [36, -19], [36, 19], [-36, 19]].map(([x, y]) => ring(4, x, y)), pocket = plate(44, 28, 6), op = this.op;
+    const slabs: Slab[] = add === 0 ? [{ outline, holes, z0: 0, z1: 0.01, color: '#6d6d6d' }] : cut === 0 ? [{ outline, holes, z0: 0, z1: add, color }] : [...(cut < add ? [{ outline, holes, z0: 0, z1: add - cut, color }] : []), { outline, holes: [...holes, pocket], z0: add - cut, z1: add, color }];
+    const area = (q: ReturnType<typeof plate>, z: number) => `<path class="cad__pick" d="M${q.map(([x, y]) => FLAT.at(x, y, z).map((n) => n.toFixed(2)).join(' ')).join('L')}Z"/>`;
+    this.$('part').innerHTML = FLAT.draw(slabs) + (op === 'cut' ? area(pocket, add) : add === 0 ? area(outline, 0) : ''); this.toggleAttribute('data-flat', add === 0);
+    const y = -UP * (op === 'add' ? add : add - cut), way = op === 'add' ? -1 : 1, tip = y + way * 24; this.$('arrow').querySelector('.pull')!.setAttribute('d', `M0 ${y + way * 4}V${tip}M-5 ${tip - way * 7}L0 ${tip}L5 ${tip - way * 7}`); this.$('arrow').querySelector('circle')!.setAttribute('transform', `translate(0 ${tip})`);
+    this.querySelectorAll<HTMLElement>('[data-for]').forEach((el) => { el.hidden = el.dataset.for !== op; }); this.text('title', op === 'add' ? 'Extrude 1' : 'Extrude 2');
+    this.$('rows').innerHTML = ([{ icon: 'origin', name: 'Default geometry' }, { icon: 'sketch', name: 'Sketch 1', state: 'off' }, { icon: 'extrude', name: 'Extrude 1', state: op === 'add' ? 'on' : undefined }, ...(op === 'cut' || cut ? [{ icon: 'sketch', name: 'Sketch 2', state: 'off' }, { icon: 'extrude', name: 'Extrude 2', state: op === 'cut' ? 'on' : undefined }] : [])] as Row[]).map(row).join(''); this.text('count', `(${op === 'cut' || cut ? 8 : 6})`);
+    this.text('add', this.say('mm', { n: add })); this.text('cut', this.say('mm', { n: cut })); this.status(this.t[add === 0 ? (op === 'cut' ? 'nothing' : 'start') : cut === 0 ? (op === 'cut' ? 'ready' : 'solid') : cut < add ? 'pocket' : 'hole']!, add === 0 && op === 'cut' ? 'bad' : 'plain');
   }
 }
 customElements.define('pull-sketch', PullSketch);

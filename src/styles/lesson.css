@@ -68,3 +68,6 @@ hero-drive { display: block; } hero-drive svg { width: 100%; height: auto; overf
 .dives__list a { display: grid; gap: 2px; padding: 16px 0; border-top: 1px solid var(--rule); text-decoration: none; } .dives__list b { font-size: 1.25rem; } .dives__list span { color: var(--ink-2); } .dives__list a:hover b { color: var(--yellow); }
 .dive { max-width: 820px; } .dive > h2 { margin-top: 56px; } .dive > :is(p, ul, ol):not(.dive__lead) { margin-top: 16px; color: var(--ink-2); max-width: 38em; } .dive > :is(ul, ol) { padding-left: 1.2em; } .dive li + li { margin-top: 8px; } .dive li::marker { color: var(--yellow); } .dive table { margin-top: 20px; } .dive th { color: var(--ink-3); font-weight: 400; } .dive > .toy { margin-top: 32px; } .dive .dive__from { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--rule); }
 @media (max-width: 640px) { .dive table { font-size: 0.98rem; } .dive > .toy { margin-inline: calc(var(--gutter) * -1 + 6px); } }
+
+/* on phones the copy link wraps with the heading instead of hanging outside the page */
+@media (max-width: 640px) { .step__link { margin-right: 0; } }
