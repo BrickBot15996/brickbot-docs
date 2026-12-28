@@ -87,5 +87,11 @@ export const PLAYS = plays({
   'robot-froze': { file: 'opmode', view: '-108 -62 216 124', two: true, controls: [['pick', 'code', ['sleep', 'command']], ['go', ['go']]] },
   'loop-rate': { file: 'opmode', view: '-108 -32 216 58', two: true, controls: [['slide', 'reads', 0, 20, 14, 1, true], ['slide', 'writes', 0, 14, 6, 1, true], ['tick', ['bulk']], ['out', ['ms', 'hz']]] },
   'pad-live': { file: 'opmode', view: '-88 -62 176 112', controls: [['out', ['x', 'y', 'trig', 'shots']]] },
+  'brake-coast': { file: 'hardware', view: '-108 -40 216 94', two: true, controls: [['pick', 'mode', ['brake', 'coast']], ['out', ['roll']], ['go', ['go']]] },
+  'tick-count': { file: 'hardware', view: '-108 -50 216 100', controls: [['out', ['ticks', 'turns', 'cm']], ['go', ['zero']]] },
+  'ignores-me': { file: 'hardware', view: '-108 -40 216 80', two: true, controls: [['slide', 'power', 0, 1, 0, 0.01, true], ['pick', 'delta', ['0.05', '0.005']], ['out', ['sent', 'writes']]] },
+  'servo-step': { file: 'hardware', view: '-108 -56 216 112', two: true, controls: [['slide', 'pos', 0, 1, 0.1, 0.01, true], ['out', ['amps']]] },
+  'servo-fight': { file: 'hardware', view: '-112 -50 224 100', two: true, controls: [['slide', 'offset', -4, 6, -2, 0.5, true], ['out', ['amps']]] },
+  'ball-count': { file: 'hardware', view: '-108 -66 216 126', controls: [['out', ['count', 'intake', 'transfer']], ['go', ['add', 'take=x']]] },
 });
 export type PlayName = keyof typeof PLAYS;

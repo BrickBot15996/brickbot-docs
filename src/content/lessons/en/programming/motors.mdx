@@ -1,0 +1,51 @@
+---
+title: Motors
+description: Power, direction, brake and encoders.
+---
+<Intro>
+
+A motor understands one number, from −1 to 1. The rest of this lesson is about the small print.
+
+</Intro>
+
+<Step id="set-the-power" title="Set the power">
+
+  Zero power doesn’t mean “stop now”. You choose what the motor does then.
+
+  <Play slot="toy" name="brake-coast"><Java code={`motor.setZeroPowerBehavior(BRAKE);
+motor.setZeroPowerBehavior(FLOAT);
+motor.setPower(1.0);
+motor.setPower(0.0);`} /></Play>
+
+  <Fragment slot="remember">
+
+  Does a motor turn the wrong way? Reverse it once with `setDirection`, and don’t put minus signs all over the code.
+
+  </Fragment>
+</Step>
+
+<Step id="read-the-encoder" title="Read the encoder">
+
+  An **encoder** sits on the back of the motor and counts tiny steps, called **ticks**. That’s how the code knows how far something has moved.
+
+  <Play slot="toy" name="tick-count" />
+
+  <Fragment slot="remember">
+
+  An encoder starts at zero when you reset it. It doesn’t know where the mechanism is, so always start from the same place.
+
+  </Fragment>
+</Step>
+
+<Step id="small-changes-get-skipped" title="Small changes get skipped">
+
+  Every message to a motor costs time. So our `BrickMotor` only sends a new power if it’s different enough from the last one.
+
+  <Play slot="toy" name="ignores-me" />
+
+  <Fragment slot="remember">
+
+  For a slide or an arm that has to stop exactly, use a smaller limit: `motor.setWriteDelta(0.005)`.
+
+  </Fragment>
+</Step>
