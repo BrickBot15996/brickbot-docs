@@ -1,0 +1,51 @@
+---
+title: Run it on the robot
+description: Connect, press run, see it move.
+---
+<Intro>
+
+This is the best moment of the first week: you press a button on your laptop, and a robot does something.
+
+</Intro>
+
+<Step id="connect-to-the-control-hub" title="Connect to the Control Hub">
+
+  The hub makes its own Wi-Fi network. Join it with your laptop, or use a USB-C cable.
+
+  <Swap slot="toy" walk label="How code gets to the robot" views={[
+    { label: 'Connect', say: 'Join the network of the robot. Its name usually starts with FTC or your team number.' },
+    { label: 'Build', say: 'Press the green play button. Android Studio turns your code into an app.' },
+    { label: 'Send', say: 'The app travels to the Control Hub. The hub restarts it, so the robot is gone for a few seconds.' },
+    { label: 'Choose', say: 'Your program is now in the list on the Driver Station. Choose it, press init, then start.', mood: 'good' },
+  ]}><Talk slot="0" on={[0]} /><Screen slot="1" title="Android Studio" lines={[['TeamCode  ▶', 'hot'], '', '> Task :TeamCode:compileDebugJava', 'BUILD SUCCESSFUL in 41s']} /><Talk slot="2" on={[0]} /><Talk slot="3" on={[1, 2]} /></Swap>
+
+  <Fragment slot="remember">
+
+  Put the robot on a block before the first run, so that its wheels don’t touch the ground.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="The laptop doesn’t find the robot">
+
+  Check that you’re on the robot’s Wi-Fi. Then type `adb connect 192.168.43.1:5555` in the terminal of Android Studio. That’s the address of every Control Hub. If that doesn’t help, use the cable.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="the-names-must-match" title="The names must match">
+
+  The code asks for a motor by its name. The **configuration** on the Driver Station says which port has that name. If a single letter is different, the program stops with an error.
+
+  <Wrong slot="toy" label="The code, the configuration and an error" ask="The program stops with this error. Which line would you repair?" files={[
+    ['Driver Station', [['Unable to find a hardware device with name', 'That’s only the message. Look for the cause.'], ['"frontRight" and type DcMotorEx', 'That’s only the message, but it tells you which name to look for.']]],
+    ['RobotHardware.java', [['frontLeft  = new BrickMotor("frontLeft");'], ['frontRight = new BrickMotor("frontRight");', 'The code is spelled correctly. So who isn’t?'], ['rearLeft   = new BrickMotor("rearLeft");'], ['rearRight  = new BrickMotor("rearRight");']]],
+    ['Configuration on the Driver Station', [['Port 0   frontLeft'], ['Port 1   frontRigth', 'Two letters were swapped. Now both sides use the same name.', 'Port 1   frontRight'], ['Port 2   rearLeft'], ['Port 3   rearRight']]],
+  ]} />
+
+  <Fragment slot="remember">
+
+  Capital letters count too: `frontright` and `frontRight` are two different names.
+
+  </Fragment>
+</Step>

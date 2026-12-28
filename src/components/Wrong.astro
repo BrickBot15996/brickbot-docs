@@ -1,0 +1,11 @@
+---
+/** Find the wrong line by tapping it.  files: a title and its lines: [text, what you hear, what it should be]. Only a wrong line has the third one; an empty one deletes the line. */
+import { strings } from '../i18n';
+interface Props { label: string; ask: string; done?: string; files: [title: string, lines: [text: string, why?: string, fix?: string][]][] }
+const { label, ask, done, files } = Astro.props, t = strings(Astro.currentLocale, 'cards');
+---
+<wrong-line class="toy" data-t={JSON.stringify({ ...t, done })} role="group" aria-label={label}>
+  <div class="fixes">{files.map(([title, lines]) => <div class="screen"><p class="screen__bar">{title}</p><div class="screen__in">{lines.map(([text, why, fix]) => <button type="button" data-ref="line" data-why={why} data-fix={fix}><code>{text}</code></button>)}</div></div>)}</div>
+  <p class="toy__status" data-ref="status" aria-live="polite">{ask}</p>
+</wrong-line>
+<script>import '../toys/cards';</script>

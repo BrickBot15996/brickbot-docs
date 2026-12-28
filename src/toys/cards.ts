@@ -73,3 +73,9 @@ class TickList extends Toy {
   }
 }
 customElements.define('tick-list', TickList);
+
+/** Lines of code or settings; one or more are wrong. Tapping a wrong one repairs it. */
+class WrongLine extends Toy {
+  setup() { const lines = this.$$<HTMLButtonElement>('line'), bad = lines.filter((l) => l.dataset.fix !== undefined); lines.forEach((l) => l.addEventListener('click', () => { const fix = l.dataset.fix; if (fix === undefined) return this.status(l.dataset.why || this.t.fine!, 'bad'); l.querySelector('code')!.textContent = fix || ' '; l.setAttribute('data-on', ''); const left = bad.filter((b) => !b.hasAttribute('data-on')).length; this.status(`${l.dataset.why}${left ? ` ${this.say('left', { n: left })}` : this.t.done ? ` ${this.t.done}` : ''}`, 'good'); })); }
+}
+customElements.define('wrong-line', WrongLine);
