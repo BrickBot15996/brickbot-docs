@@ -1,0 +1,66 @@
+---
+title: Wood and the laser cutter
+description: A new version this afternoon instead of next week.
+---
+<Intro>
+
+An aluminium plate takes days to arrive. Birch takes ten minutes. So we make our mistakes in birch.
+
+</Intro>
+
+<Step id="why-wood" title="Why wood">
+
+  The drawing is the same, only the material changes. You learn if the holes line up and if the ball gets through, long before you spend money.
+
+  <Swap slot="toy" label="The same plate in birch and in aluminium" views={[
+    { label: 'Birch, today', say: 'Costs almost nothing and is ready the same afternoon. It won’t survive a match season, and it doesn’t have to.' },
+    { label: 'Aluminium, later', say: 'The same file, sent out once we know that everything fits.', mood: 'good' },
+  ]}><div slot="0" class="wood"><Shot name="plate" /></div><Shot slot="1" name="plate" /></Swap>
+
+  <Fragment slot="remember">
+
+  Three quick wooden versions teach you more than one perfect plate.
+
+  </Fragment>
+</Step>
+
+<Step id="from-onshape-to-the-laser" title="From Onshape to the laser">
+
+  Right-click the face, export it as a DXF, open it in the laser’s program. Then the beam follows your lines. The order matters.
+
+  <Play slot="toy" name="laser-cut" />
+
+  <Fragment slot="remember">
+
+  Inside first, outline last.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="My holes come out too big. Why?">
+
+  The beam burns away a thin line, about 0.1 to 0.2 mm wide. Holes get bigger by that much and parts get smaller. Cut a test piece, measure it, and correct the drawing.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="stay-safe" title="Stay safe">
+
+  A laser burns. What comes out as smoke depends on the material, and some of it is poison. Sort these before you ever touch the machine.
+
+  <Sort slot="toy" label="Materials that may or may not go into a laser cutter" ask="Can it go in?" bins={['Yes', 'Never']} cards={[
+    ['Birch plywood', 0, 'Yes. That’s what we use it for. Stay next to it, wood can catch fire.'],
+    ['Polycarbonate', 1, 'Never. It doesn’t cut, it burns, turns brown and gives off harmful smoke. This is the mistake people make most.'],
+    ['PVC or vinyl', 1, 'Never. It gives off chlorine gas. That’s poisonous, and it eats the machine too.'],
+    ['Cardboard', 0, 'Yes, for quick tests. It catches fire easily, so don’t walk away.'],
+    ['Acrylic (plexiglass)', 0, 'Yes, it cuts cleanly. But it’s brittle, so don’t use it on the robot.'],
+    ['Carbon fibre', 1, 'Never. The glue between the fibres burns to toxic smoke, and the fibres don’t cut.'],
+    ['A clear sheet without a label', 1, 'Never. Polycarbonate and acrylic look the same. If you don’t know what it is, it doesn’t go in.'],
+  ]} />
+
+  <Fragment slot="remember">
+
+  Extraction on, lid closed, and someone always next to it. If you don’t know the material, don’t cut it.
+
+  </Fragment>
+</Step>
