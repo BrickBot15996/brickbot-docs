@@ -1,0 +1,49 @@
+---
+title: Welcome anyone
+description: Stand up, smile, phones away.
+---
+<Intro>
+
+You don’t know who’s coming to your table. A judge, a sponsor, a ten-year-old. All of them deserve the same welcome.
+
+</Intro>
+
+<Step id="the-first-ten-seconds" title="The first ten seconds">
+
+  Say hello, say your name, and find out what they came for. Then you know what to tell them.
+
+  <Ask slot="toy" label="Three visitors walk up to the pit" ask="How do you begin?" done="Three visitors, three different talks, and the same smile." scenes={[
+    { who: 'A judge with a notebook', line: 'Hello! Do you have a minute?', choices: [['“Of course! I’m Ana. What would you like to see?”', 'Friendly, short, and they can go straight to their question.', true], ['“Our captain is coming back soon.”', 'A judge may not come back. Start yourself, anyone can.'], ['Start the five-minute talk at once', 'Maybe they only have one question. Ask first.']] },
+    { who: 'A new team', line: 'Wow. How did you do that?', choices: [['“That’s a secret.”', 'In FIRST we share. You compete on the field, not at the table.'], ['“Which part? Come, look at it from this side.”', 'They get a closer look, and maybe you’ve found new friends.', true], ['“It’s complicated.”', 'It was complicated for you too, once. Start with the first version.']] },
+    { who: 'A sponsor in a suit', line: 'So what is all this about?', choices: [['“It’s a turret with velocity PIDF and odometry.”', 'They know as much as before. Start with people, not with letters.'], ['“Read our poster, please.”', 'They came to meet you, not the poster.'], ['“We’re students, and we built this in four months. Want to drive it?”', 'They understand it at once, and they’ll remember the driving.', true]] },
+  ]} />
+
+  <Fragment slot="remember">
+
+  Offer something to do: hold a part, turn a wheel, throw a ball.
+
+  </Fragment>
+</Step>
+
+<Step id="keep-it-ready" title="Keep it ready">
+
+  When a judge asks for proof, it should take three seconds to find. Give everything a place, and always put it back.
+
+  <Spots slot="toy" label="A tidy pit with everything in its place" ask="Tap a number to see what it’s good for." spots={[
+    [50, 28, 'The robot in the middle', 'If it’s in a match, put its box there and play the video.'],
+    [25, 58, 'The portfolio, twice', 'One to show, one to give. Mark the pages people ask about.'],
+    [73, 61, 'Old versions', 'The best way to explain why it looks like this today.'],
+    [80, 28, 'A video of the robot', 'It runs without sound, for the time when the robot is on the field.'],
+    [24, 27, 'Letters and numbers', 'Proof from teams and people you helped. Judges won’t take papers with them, so keep it easy to read.'],
+    [92, 60, 'People who look up', 'Two at the table, always. The others can fix or rest.'],
+    [50, 87, 'Tools below', 'Everything for repairs goes under the table, not next to the portfolio.'],
+  ]}>
+    <Crowd scene="tidy" />
+  </Spots>
+
+  <Fragment slot="remember">
+
+  Take a photo of the tidy table. After every match, make it look like the photo again.
+
+  </Fragment>
+</Step>
