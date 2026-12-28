@@ -38,11 +38,12 @@ public void write() {
 
   One object holds the whole robot: `RobotHardware`. From there you get to each subsystem, and each subsystem owns its motors and sensors.
 
-  <Spots slot="toy" label="The robot with its subsystems" pic="bot-side" ask="Tap a mechanism to see its subsystem and what belongs to it." spots={[
-    [13, 87, 'robot.drive', 'Owns frontLeft, frontRight, rearLeft and rearRight.'],
-    [89, 68, 'robot.intake', 'Owns the motors intake and transfer, the servo dropdown, and sensor1 to sensor4.'],
-    [32, 42, 'robot.turret', 'Owns two servos: turretLeft and turretRight.'],
-    [47, 35, 'robot.shooter', 'Owns shooter1 and shooter2, the hood servo and the stopper servo.'],
+  <Spots slot="toy" label="The robot with its subsystems" pic="bee-side" ask="Tap a mechanism to see its subsystem and what belongs to it." spots={[
+    [14, 87, 'robot.drive', 'Owns frontLeft, frontRight, rearLeft and rearRight.'],
+    [91, 77, 'robot.intake', 'Owns the motors intake and transfer, the servo dropdown, and sensor1 to sensor4. The yellow balls behind the plate sit where the sensors look.'],
+    [30, 53, 'robot.turret', 'Owns two servos: turretLeft and turretRight.'],
+    [25, 33, 'robot.shooter', 'Owns shooter1 and shooter2, the hood servo and the stopper servo.'],
+    [76, 52, 'robot.flowerRamp', 'Owns one servo, flowerRamp. It lets the arm down to catch the balls that fall out of a flower.'],
   ]} />
 
   <Fragment slot="remember">

@@ -104,7 +104,7 @@ Explains why sensors, thinking and motors stay apart.
 [watch] One loop of the intake :: A ball arrives, read sees it, compute decides, write stops the motor, with the code next to it.
 ## RobotHardware
 Shows the one object that holds the whole robot.
-[explore] Who owns what :: The robot as a tree of subsystems and devices. Tap one to jump to its code. {needs: the CAD of this season’s robot => replaces last season’s robot in the picture, so its flower ramp and four sensors can be tapped too}
+[explore] Who owns what :: The robot as a tree of subsystems and devices. Tap one to jump to its code.
 -- states | Think in states | The mechanism is always in exactly one state.
 ## Ask for a state, not for a power
 Explains why buttons change states and never touch motors.
