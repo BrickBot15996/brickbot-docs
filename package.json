@@ -2,6 +2,7 @@
   "name": "brickdocs",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.23.0",
   "scripts": {
     "dev": "astro dev",
     "phone": "astro dev --host",
