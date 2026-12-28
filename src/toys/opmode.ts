@@ -1,4 +1,5 @@
 import { Toy, clamp, still } from '../lib/toy';
+import { beeTop } from './bee';
 import { put } from '../lib/shots';
 import { stick } from '../lib/stick';
 
@@ -17,7 +18,7 @@ customElements.define('loop-ring', LoopRing);
 class RobotFroze extends Toy {
   static lazy = true; x = -20; y = 0; vx = 0; vy = 0; sx = 0; sy = 0; busy = 0;
   setup() {
-    this.$('scene').innerHTML = `<rect x="-104" y="-58" width="150" height="116" rx="3" fill="#26251f"/><path class="thin" opacity=".5" d="M-54 -58V58M-4 -58V58M-104 -19H46M-104 19H46"/><g data-ref="bot">${put('bot-top', 0, 0, 0.075)}</g><path data-ref="ice" d="M-18 -18H18V18H-18Z" fill="#6ea2ff" opacity=".4"/><g data-ref="stick" transform="translate(76 20)" aria-label="${this.t.stick}"></g><text class="lbl" x="76" y="-24" data-ref="ms"></text>`;
+    this.$('scene').innerHTML = `<rect x="-104" y="-58" width="150" height="116" rx="3" fill="#26251f"/><path class="thin" opacity=".5" d="M-54 -58V58M-4 -58V58M-104 -19H46M-104 19H46"/><g data-ref="bot">${beeTop(31)}</g><path data-ref="ice" d="M-18 -18H18V18H-18Z" fill="#6ea2ff" opacity=".4"/><g data-ref="stick" transform="translate(76 20)" aria-label="${this.t.stick}"></g><text class="lbl" x="76" y="-24" data-ref="ms"></text>`;
     stick(this.$('stick') as unknown as SVGGElement, (r, u) => { this.sx = r; this.sy = -u; this.wake(); }); this.$('go').addEventListener('click', () => { this.busy = 1.5; this.wake(); this.tell(); }); this.onChange(() => { this.busy = 0; this.tell(); }); this.draw(); this.tell();
   }
   tell() { const s = this.value('code') === 'sleep'; this.status(this.t[this.busy > 0 ? (s ? 'frozen' : 'works') : s ? 'ask' : 'askc']!, this.busy > 0 ? (s ? 'bad' : 'good') : 'plain'); }

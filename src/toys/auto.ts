@@ -1,15 +1,16 @@
 import { Toy, clamp, holdPage, still } from '../lib/toy';
 import { cubic, type Pt } from '../lib/bezier';
 import { spot } from '../lib/spin';
+import { FIELD, beeTop } from './bee';
 import { fit } from './hardware';
 
 const at = (el: Element, x: number, y: number, a = 0) => el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a.toFixed(2)})`);
 const RAD = Math.PI / 180, ease = (t: number) => t * t * (3 - 2 * t);
 /** The robot from above, looking along +x at 0°. */
-const bot = (size: number) => `<g transform="rotate(90)">${fit('bot-top', size)}<path d="M0 ${-size * 0.6}V${-size * 0.86}M${-size * 0.12} ${-size * 0.74}L0 ${-size * 0.88}L${size * 0.12} ${-size * 0.74}" class="hot" stroke-width="1.500" fill="none"/></g>`;
+const bot = (size: number) => `<g transform="rotate(90)">${beeTop(size)}<path d="M0 ${-size * 0.6}V${-size * 0.86}M${-size * 0.12} ${-size * 0.74}L0 ${-size * 0.88}L${size * 0.12} ${-size * 0.74}" class="hot" stroke-width="1.500" fill="none"/></g>`;
 /** The field: 144 inches, our garden corner at the bottom left. */
 const X = (x: number) => x - 72, Y = (y: number) => 72 - y;
-const floor = (marks = true) => `<rect x="-72" y="-72" width="144" height="144" rx="2" fill="#26251f"/><path class="thin" opacity=".6" d="${[24, 48, 72, 96, 120].map((v) => `M${X(v)} -72V72M-72 ${Y(v)}H72`).join('')}"/><rect x="${X(47.3)}" y="${Y(91.5)}" width="49.400" height="39" rx="2" fill="#3a3933"/>${marks ? [0, 24, 48, 72, 96, 120, 144].map((v) => `<text class="lbl" style="font-size:5px" x="${X(v)}" y="78">${v}</text><text class="lbl end" style="font-size:5px" x="-74" y="${Y(v) + 1.8}">${v}</text>`).join('') : ''}`;
+const floor = (marks = true) => `${FIELD}<path class="thin" opacity=".35" d="${[24, 48, 72, 96, 120].map((v) => `M${X(v)} -72V72M-72 ${Y(v)}H72`).join('')}"/>${marks ? [0, 24, 48, 72, 96, 120, 144].map((v) => `<text class="lbl" style="font-size:5px" x="${X(v)}" y="78">${v}</text><text class="lbl end" style="font-size:5px" x="-74" y="${Y(v) + 1.8}">${v}</text>`).join('') : ''}`;
 
 class DeadWheels extends Toy {
   static lazy = true; x = 0; y = 0; fwd = 0; side = 0;
@@ -85,7 +86,7 @@ interface Part { key: string; time: number; to?: Pose; via?: Pt; shoots?: boolea
 class BuildAuto extends Toy {
   static lazy = true; t0 = -1; got = [false, false, false, false]; pose: Pose = START;
   setup() {
-    this.$('scene').innerHTML = `${floor(false)}<circle cx="${X(59.25)}" cy="${Y(58.6)}" r="5" fill="none" class="hot" stroke-width="1.500"/><rect x="-72" y="${Y(120)}" width="11" height="24" fill="#4aa3e0" opacity=".35"/>${GARDEN.map((x) => `<g data-ref="ball" transform="translate(${X(x)} ${Y(6.69)})">${fit('ball-purple', 3.4)}</g>`).join('')}<g data-ref="bot">${bot(16)}</g><g data-ref="shots"></g><g data-ref="bar"></g>`;
+    this.$('scene').innerHTML = `${floor(false)}<circle cx="${X(59.25)}" cy="${Y(58.6)}" r="5" fill="none" class="hot" stroke-width="1.500"/><rect x="-72" y="${Y(120)}" width="11" height="24" fill="#4aa3e0" opacity=".35"/>${GARDEN.map((x) => `<g data-ref="ball" transform="translate(${X(x)} ${Y(6.69)})">${fit('bee-ball', 2.9)}</g>`).join('')}<g data-ref="bot">${bot(16)}</g><g data-ref="shots"></g><g data-ref="bar"></g>`;
     this.$('go').addEventListener('click', () => { if (!this.parts.length) return this.status(this.t.none!); this.t0 = 0; this.got = [false, false, false, false]; this.pose = START; if (still.matches) { while (this.t0 < this.total) this.step(0.02); this.done(); } else { this.status(this.t.playing!); this.wake(); } }); this.onChange(() => { this.t0 = -1; this.got = [false, false, false, false]; this.pose = START; this.draw(); this.status(this.t.ask!); }); this.draw(); this.status(this.t.ask!);
   }
   on(k: string) { return this.querySelector<HTMLInputElement>(`input[name="${k}"]`)!.checked; }
@@ -104,7 +105,7 @@ class BuildAuto extends Toy {
   tick(dt: number) { if (this.t0 < 0 || this.t0 >= this.total) return false; this.step(dt * 1.2); if (this.t0 >= this.total) { this.done(); return false; } return true; }
   draw() {
     const [x, y, h] = this.pose, now = Math.max(0, this.t0); at(this.$('bot'), X(x), Y(y), -h); this.got.forEach((g, i) => { this.$$('ball')[i]!.style.display = g ? 'none' : ''; }); this.text('startOut', `${this.value('start')}%`); this.text('time', `${this.num(this.total)} / 30 s`); this.text('balls', this.t0 >= this.total && this.t0 > 0 ? String(this.balls) : '–');
-    let s = 0, shots = ''; const W = 144 / 30; this.$('bar').innerHTML = `<rect x="-72" y="78" width="144" height="9" rx="2" fill="#26251f"/>${this.parts.map((p) => { const a = s, on = this.t0 >= 0 && now >= a && now < a + p.time; if (on && p.shoots) for (let i = 0; i < (a < 1 ? 4 : this.got.filter(Boolean).length); i++) { const u = (now - a - p.time * 0.35 - i * 0.3) / 0.5; if (u > 0 && u < 1) shots += `<g transform="translate(${X(x + (59.25 - x) * u)} ${Y(y + (58.6 - y) * u)}) scale(${1 + Math.sin(u * Math.PI) * 0.7})">${fit('ball-purple', 3.4)}</g>`; } s += p.time; return `<rect x="${-72 + a * W}" y="78" width="${p.time * W - 0.8}" height="9" rx="1.500" fill="${on ? '#ffec17' : '#55524a'}"/>${p.time > 2.2 ? `<text class="lbl" style="font-size:4.500px;fill:${on ? '#111' : '#fff'}" x="${-72 + (a + p.time / 2) * W}" y="84">${this.t[p.key]}</text>` : ''}`; }).join('')}${this.t0 >= 0 ? `<path d="M${-72 + now * W} 76V89" stroke="#fff" stroke-width="1"/>` : ''}`; this.$('shots').innerHTML = shots;
+    let s = 0, shots = ''; const W = 144 / 30; this.$('bar').innerHTML = `<rect x="-72" y="78" width="144" height="9" rx="2" fill="#26251f"/>${this.parts.map((p) => { const a = s, on = this.t0 >= 0 && now >= a && now < a + p.time; if (on && p.shoots) for (let i = 0; i < (a < 1 ? 4 : this.got.filter(Boolean).length); i++) { const u = (now - a - p.time * 0.35 - i * 0.3) / 0.5; if (u > 0 && u < 1) shots += `<g transform="translate(${X(x + (59.25 - x) * u)} ${Y(y + (58.6 - y) * u)}) scale(${1 + Math.sin(u * Math.PI) * 0.7})">${fit('bee-ball', 2.9)}</g>`; } s += p.time; return `<rect x="${-72 + a * W}" y="78" width="${p.time * W - 0.8}" height="9" rx="1.500" fill="${on ? '#ffec17' : '#55524a'}"/>${p.time > 2.2 ? `<text class="lbl" style="font-size:4.500px;fill:${on ? '#111' : '#fff'}" x="${-72 + (a + p.time / 2) * W}" y="84">${this.t[p.key]}</text>` : ''}`; }).join('')}${this.t0 >= 0 ? `<path d="M${-72 + now * W} 76V89" stroke="#fff" stroke-width="1"/>` : ''}`; this.$('shots').innerHTML = shots;
   }
 }
 customElements.define('build-auto', BuildAuto);
