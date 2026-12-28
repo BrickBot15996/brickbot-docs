@@ -1,0 +1,61 @@
+---
+title: The awards, in plain words
+description: Each award asks one question.
+---
+<Intro>
+
+The names sound big. But behind each award there’s one simple question, and your pages answer it.
+
+</Intro>
+
+<Step id="three-kinds-of-awards" title="Three kinds of awards">
+
+  Three awards look at the robot, three at the team, and one at the way you work. **Inspire** is for a team that’s strong in all of them. The pages here are made-up examples.
+
+  <Swap slot="toy" label="The awards, and the question behind each one" groups={[['The robot', 3], ['The team', 3], ['The way you work, and all of it together', 2]]} views={[
+    { label: 'Innovate', say: 'It also has to work in most of the matches. Clever alone isn’t enough.' },
+    { label: 'Control', say: 'The portfolio must have the full list: each sensor or piece of code, its problem and what it does.' },
+    { label: 'Design', say: 'It’s about the whole robot. One beautiful part won’t do.' },
+    { label: 'Connect', say: 'You need a learning plan: what you want to learn, and the steps towards it.' },
+    { label: 'Reach', say: 'It’s about people who really joined. Views and visitors don’t count for this one.' },
+    { label: 'Sustain', say: 'A plan is half of it. Also show how you check that you’re following it.' },
+    { label: 'Think', say: 'The award for the portfolio itself. One good comparison or calculation from this season can carry it.' },
+    { label: 'Inspire', say: 'You need the portfolio, and you have to be strong in Think, in one robot award and in one team award.' },
+  ]}>
+    <Sheet slot="0" crop title="What’s new here?" blocks={[{ pic: 'turret-corner', half: true }, { half: true, p: 'Our turret, and the three versions before it.' }]} />
+    <Sheet slot="1" crop title="How does the robot help itself?" blocks={[{ pic: 'beam', half: true }, { half: true, p: 'Four light sensors count the balls, so the intake stops by itself.' }]} />
+    <Sheet slot="2" crop title="Does it all fit together?" blocks={[{ pic: 'bot-corner', half: true }, { half: true, p: 'Every mechanism comes off with four screws.' }]} />
+    <Sheet slot="3" crop title="Who do you learn from?" blocks={[{ rows: [['We want to learn', 'Next step'], ['Welding', 'Visit in March'], ['Strength in CAD', 'Call every month']] }]} />
+    <Sheet slot="4" crop title="Who joined because of you?" blocks={[{ big: '1 team', half: true, cap: 'started after our workshop' }, { big: '2', half: true, cap: 'new volunteers' }]} />
+    <Sheet slot="5" crop title="Will you still be here in five years?" blocks={[{ rows: [['Plan', 'Checked'], ['Two sponsors', '1 of 2'], ['New captain trained', 'yes']] }]} />
+    <Sheet slot="6" crop title="How did you get here?" blocks={[{ rows: [['Roller', 'Balls of 10'], ['Hard', '4'], ['Soft', '9, our choice']] }]} />
+    <Sheet slot="7" crop title="Would other teams want to be like you?" blocks={[{ list: ['The process', 'The robot', 'The team', 'Everyone has a part in it'] }]} />
+  </Swap>
+
+  <Fragment slot="remember">
+
+  For Inspire, Think and Control you must hand in a portfolio. For every award you need the interview.
+
+  </Fragment>
+</Step>
+
+<Step id="prove-it" title="Prove it">
+
+  A judge can’t reward what you *are*, only what you *did*. Each activity is good proof for one award, maybe two. Don’t stretch it over all of them.
+
+  <Sort slot="toy" label="Which award does this prove?" bins={['Think', 'Control', 'Connect', 'Reach', 'Sustain', 'None yet']} ask="Which award does it help with?" cards={[
+    ['“We tested three rollers, wrote down the results and chose the second.”', 0, 'You compared ideas and said why you chose one. That’s the heart of Think.', 'roller-side'],
+    ['“The robot counts balls with light sensors and stops its intake by itself.”', 1, 'The robot reacts to something it measures. The Control award needs at least one such solution.', 'beam'],
+    ['“An engineer taught us to weld. We’ve planned three more visits.”', 2, 'You know what you want to learn and from whom. And it goes on.'],
+    ['“Our video got 4,000 views.”', 5, 'Nice, but who joined? Reach wants new people in FIRST, and the same person can watch twice.'],
+    ['“After our workshop, a school started its own team.”', 3, 'New people in FIRST, because of you. Add what they’re doing now.'],
+    ['“We have a budget for two years and look at it every month.”', 4, 'A long plan, and a way to check it. Both are required.'],
+    ['“We went to a robotics fair.”', 5, 'What came out of it? If you met an engineer who now helps you, it could count for Connect.'],
+  ]} />
+
+  <Fragment slot="remember">
+
+  What we did, how much, and what changed. If one is missing, the proof isn’t ready.
+
+  </Fragment>
+</Step>
