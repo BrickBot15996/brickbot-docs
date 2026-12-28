@@ -1,0 +1,45 @@
+---
+title: Code for competition day
+description: Boring is good.
+---
+<Intro>
+
+On competition day you don’t want exciting code. You want the code that worked twenty times yesterday.
+
+</Intro>
+
+<Step id="before-you-leave" title="Before you leave">
+
+  Go through this list at home, the evening before. It remembers your ticks on this device, and you can print it.
+
+  <Ticks slot="toy" id="competition-code" label="The code checklist" groups={[
+    ['Switch off', [['Panels is disabled', 'Dashboards aren’t allowed at competitions. Run “Enable/Disable Panels” once.'], ['Test programs are hidden', 'Put @Disabled above them. Then nobody picks the wrong one in a hurry.']]],
+    ['Check', [['Good numbers are in the code', 'Anything you only typed into the browser is gone after the next upload.'], ['Autonomous works five times in a row', 'On a real field, with a full battery and with a tired one.'], ['The robot stands still after INIT', 'The rules ask for it. Look at every servo.'], ['The pose reset works', 'Every driver knows the button and the corner.']]],
+    ['Save', [['Everything is committed and pushed', 'With a name you’ll find again, like “ready for the meet”.'], ['A second laptop can upload', 'Try it! Don’t just install it.'], ['Cable and chargers are packed', 'For both laptops and the Driver Station.']]],
+  ]} />
+
+  <Fragment slot="remember">
+
+  After this, only change what’s broken.
+
+  </Fragment>
+</Step>
+
+<Step id="changes-between-matches" title="Changes between matches">
+
+  Four minutes until the next match, and the drivers have wishes. Which ones do you say yes to?
+
+  <Sort slot="toy" label="Is it safe to change this now?" bins={['Yes, now', 'Not today']} ask="Four minutes left. Do you change it?" cards={[
+    ['“All shots are a little too short. Can you add 20 to the speed?”', 0, 'One number, easy to test with one shot, and easy to undo. Write down the old one.', 'flywheel'],
+    ['“Can we have a new autonomous that also fetches the garden?”', 1, 'It needs dozens of tries. An untested autonomous can cost you the points you already have.', 'bot-top'],
+    ['“The reverse button is too close to the shoot button. Swap it?”', 1, 'It’s one line of code, but the driver’s fingers need days. In the match they’ll press the old one.', 'intake-front'],
+    ['“A break beam died. Can the intake work without it?”', 0, 'If the driver can count instead, switch the sensor off in the code. A robot that never collects is worse.', 'beam'],
+    ['“I saw a nicer way to write the drive class.”', 1, 'It works, so leave it alone. Nicer code is for next week.', 'mecanum'],
+  ]} />
+
+  <Fragment slot="remember">
+
+  One change at a time. Test it, and commit it before you change the next thing.
+
+  </Fragment>
+</Step>
