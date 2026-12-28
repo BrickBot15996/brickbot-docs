@@ -1,0 +1,35 @@
+---
+title: Hold the flywheel at speed
+description: Control speed instead of position.
+---
+<Intro>
+
+Every ball takes some speed out of the flywheel. If the next ball comes too early, it falls short. So the code has to bring the speed back, quickly.
+
+</Intro>
+
+<Step id="aim-for-a-speed" title="Aim for a speed">
+
+  Now the target is a speed, in ticks per second. **F** does most of the work: it’s the power that normally gives you that speed. **P** repairs what the balls take away.
+
+  <Play slot="toy" name="hold-speed" />
+
+  <Fragment slot="remember">
+
+  F first, until the speed is right without any balls. P only fixes the rest.
+
+  </Fragment>
+</Step>
+
+<Step id="full-power-when-it-s-far" title="Full power when it’s far">
+
+  There’s an even simpler trick. If the wheel is far below the target, don’t calculate anything: give it everything. Close to the target, the controller takes over again.
+
+  <Play slot="toy" name="full-power" />
+
+  <Fragment slot="remember">
+
+  Full power below the limit, the controller above it. Our shooter works like that too.
+
+  </Fragment>
+</Step>
