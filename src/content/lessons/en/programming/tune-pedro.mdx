@@ -1,0 +1,48 @@
+---
+title: Tune Pedro Pathing
+description: An hour of tuning saves a week of guessing.
+---
+<Intro>
+
+Pedro doesn’t know your robot. How heavy is it, how fast, and how long does it need to stop? The tuners drive the robot around and find out.
+
+</Intro>
+
+<Step id="in-this-order" title="In this order">
+
+  You do all of it on a page in the browser called **AutoTune**. Connect to the robot’s Wi-Fi and open `192.168.43.1:10158`. Every step builds on the one before.
+
+  <Swap slot="toy" walk label="The way through the tuners, step by step" views={[
+    { label: '1. Drivetrain', pic: 'mecanum', say: 'Type in the names of the four motors. The page turns one motor at a time, and you say which way it went. Put the robot on a block, so the wheels hang free.' },
+    { label: '2. Localizer', pic: 'pod', say: 'Push the robot forward, then to the left, then turn it by 180° on the spot. Now Pedro knows where the pods sit and which way they count.' },
+    { label: '3. Speed and braking', pic: 'chassis-top', say: 'The tuner is called Foresight. The robot drives, lets go and brakes, all by itself. Clear the field first, and keep a finger on stop.' },
+    { label: '4. Copy the numbers', pic: 'hub', say: 'After every tuner, copy the result from the Java tab into Constants.java. If you forget it, the work is lost.' },
+    { label: '5. Test', pic: 'bot-top', say: 'The line test drives 48 inches back and forth. A good robot stops in the same place every time. Then try the curve.' },
+  ]} />
+
+  <Fragment slot="remember">
+
+  Did you change the weight, the wheels or a pod? Then tune again.
+
+  </Fragment>
+</Step>
+
+<Step id="good-or-bad" title="Good or bad?">
+
+  When the robot misses, don’t change numbers at random. First ask one question: does the robot *think* it’s in the right place?
+
+  <Sort slot="toy" label="Where does the mistake come from?" bins={['Drivetrain', 'Localizer', 'Foresight', 'The path']} ask="Where would you look first?" cards={[
+    ['You push the robot 48 inches by hand, and the screen says 45.', 1, 'Nobody drove, so it can only be the measuring. Go back to the localizer.', 'pod'],
+    ['The screen shows the right place, but the robot shoots past the end and comes back.', 2, 'It knows where it is, but not how long it needs to stop. That’s what Foresight measures.', 'chassis-side'],
+    ['On the first drive, the robot spins instead of going forward.', 0, 'One motor turns the wrong way around. That’s the first step of the tuning.', 'mecanum'],
+    ['The robot follows the line exactly, and hits the corner of the hive.', 3, 'It did what you told it. Move the curve, and leave room for the whole robot.', 'bot-top'],
+    ['Someone pushes the robot aside, and it trembles on its way back.', 2, 'It corrects too hard. The corrections come from Foresight, and the hold test shows them best.', 'bot-corner'],
+    ['It was perfect yesterday. Today a pod has a hair around its wheel.', 1, 'The numbers are fine, but the wheel doesn’t roll freely. Clean it before you tune anything.', 'pod'],
+  ]} />
+
+  <Fragment slot="remember">
+
+  Measure first, then drive, then correct. In that order.
+
+  </Fragment>
+</Step>
