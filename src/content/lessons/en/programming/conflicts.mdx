@@ -1,0 +1,68 @@
+---
+title: When commands fight
+description: Two commands, one motor, one winner.
+---
+<Intro>
+
+Many commands can run at the same time. That’s great, until two of them want the same servo.
+
+</Intro>
+
+<Step id="conflict-groups" title="Conflict groups">
+
+  The driver shoots and presses stop halfway through. Now “shoot” and “stop” both run, and they pull the stopper in different directions. A **conflict group** says that only one of them may run: the newer one wins.
+
+  <Wrong slot="toy" label="Two commands that fight over the stopper" ask="The stopper jumps open and closed. Which line has to change, so that “stop” replaces “shoot”?" files={[['MyTeleOp.java', [
+    ['public void onInit() {', 'The right place for it. But look at what’s inside.'],
+    ['    addConflictGroup("shoot");', 'The group had only “shoot” in it, so “stop” didn’t know about it. Now each of them replaces the other.', '    addConflictGroup("shoot", "stop");'],
+    ['}'],
+  ]], ['TeleOpBindings.java', [
+    ['if (gamepad1.bWasPressed()) {', 'One press, one command. That’s right.'],
+    ['    schedule(robot.stop());', 'Nothing wrong with starting it. It just has to know who it replaces.'],
+    ['}'],
+  ]]]} />
+
+  <Fragment slot="remember">
+
+  Two commands that move the same thing belong in one group. Declare the groups in `onInit()`.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="What if the same command starts twice?">
+
+  Then two copies run, a little apart from each other. Put its name into a group on its own, and a new start replaces the old one.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="the-traps" title="The traps">
+
+  These three mistakes look harmless, and everybody makes them once.
+
+  <Wrong slot="toy" label="Three pieces of code with a trap in each" ask="Every piece has one bad line. Find all three." files={[
+    ['It crashes', [
+      ['new SequentialCommand("score",', 'Fine. A group with a name.'],
+      ['    new InstantCommand(() -> schedule(shoot)),', 'A command must not start another one with “schedule”, because the scheduler is just going through its list. Put the command itself into the sequence.', '    shoot,'],
+      ['    new SleepCommand(300)', 'Milliseconds, so this is right.'],
+      [');'],
+    ]],
+    ['It never stops feeding', [
+      ['new TimedCommand(', 'The right kind of command for this job.'],
+      ['    () -> transfer.feed(),', 'This runs in every loop. That’s what we want.'],
+      ['    500', 'TimedCommand counts in seconds. 500 would be longer than eight minutes!', '    0.5'],
+      [');'],
+    ]],
+    ['It shoots fifty times', [
+      ['if (gamepad1.a) {', '“a” is true in every loop while it’s held, so every loop starts another copy.', 'if (gamepad1.aWasPressed()) {'],
+      ['    schedule(shoot);', 'Starting it is right, but only once.'],
+      ['}'],
+    ]],
+  ]} />
+
+  <Fragment slot="remember">
+
+  Start commands from the bindings, from `run()` or from a subsystem. Never from inside another command.
+
+  </Fragment>
+</Step>
