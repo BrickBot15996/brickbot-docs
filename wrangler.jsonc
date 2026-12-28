@@ -1,0 +1,13 @@
+{
+  // A Worker with only static assets, like the brick-web apps. Workers Builds: root /, build: pnpm build, deploy: pnpm exec wrangler deploy.
+  // The custom domain is attached in the Cloudflare dashboard.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "brickbot-docs",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // The site links to /en/robot, not /en/robot/. The default would redirect every click.
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
