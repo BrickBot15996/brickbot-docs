@@ -1,0 +1,47 @@
+---
+title: When it all happens at once
+description: The match is in five minutes and a judge is here.
+---
+<Intro>
+
+A wheel is loose, the match is about to start, and a judge says hello. It’ll happen. So decide now who does what.
+
+</Intro>
+
+<Step id="split-up" title="Split up">
+
+  Four people, and everything at the same time. Who goes where?
+
+  <Sort slot="toy" label="Who does which job?" bins={['Ana, driver', 'Radu, mechanic', 'Mara, programmer', 'Ion, knows every page']} ask="Who takes care of it?" cards={[
+    ['A judge would like to talk about your portfolio.', 3, 'Ion talks, a few steps away from the chaos. Nobody else interrupts.'],
+    ['The left front wheel is loose.', 1, 'Radu knows where the tools are. Everyone else keeps their hands off.', 'mecanum'],
+    ['The other team of your alliance wants to know where you’ll drive.', 0, 'Ana will be on the field, so she should hear it herself.', 'bot-top'],
+    ['The autonomous has to start from the other side now.', 2, 'Mara selects it, says it out loud, and Ana repeats it.', 'hub'],
+    ['The judge asks how the turret finds the target, but Mara is busy.', 3, 'Ion gives the short answer, and offers: “Mara can show you after the match.”', 'turret-corner'],
+  ]} />
+
+  <Fragment slot="remember">
+
+  Everyone has a job and a stand-in. Write both down before the event.
+
+  </Fragment>
+</Step>
+
+<Step id="after-a-bad-match" title="After a bad match">
+
+  You lost, and now somebody asks about it. The same story can sound like an excuse or like a team that knows what it’s doing.
+
+  <Swap slot="toy" legend="“What happened out there?”" label="The same failure told in two ways" views={[
+    { label: 'An excuse', mood: 'bad', say: 'It’s always someone else’s fault. The judge learns nothing about you, except that.' },
+    { label: 'A lesson', mood: 'good', say: 'What happened, why, and what you did about it. A bad match just became a good story.' },
+  ]}>
+    <Say slot="0" who="You" text="The other robot pushed us, and the battery was bad. Normally it works." noteBy="The judge writes" note="Doesn’t know why it stopped." />
+    <Say slot="1" who="You" text="A plug came loose when we were hit. We’ve just tied it down, and now we check it before every match." noteBy="The judge writes" note="Found the cause. Fixed it. New habit!" />
+  </Swap>
+
+  <Fragment slot="remember">
+
+  Take one minute for yourselves first. Then talk.
+
+  </Fragment>
+</Step>
