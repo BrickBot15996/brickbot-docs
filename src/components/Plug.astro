@@ -1,0 +1,8 @@
+---
+/** The two halves of a connector. kind: xt30 (battery), vh (motor power), ph (sensors and encoders), servo. */
+interface Props { kind: 'xt30' | 'vh' | 'ph' | 'servo' }
+const { kind } = Astro.props, [pins, gap, body, w, h] = { xt30: [2, 22, '#e8c400', 62, 40], vh: [2, 20, '#f4f1e8', 56, 36], ph: [4, 11, '#f4f1e8', 60, 26], servo: [3, 14, '#26251f', 54, 22] }[kind] as [number, number, string, number, number], colours = { xt30: ['#e0364f', '#4a4943'], vh: ['#e0364f', '#4a4943'], ph: ['#4a4943', '#e0364f', '#f4f1e8', '#4aa3e0'], servo: ['#7a4a22', '#e0364f', '#ff9b2f'] }[kind], at = (i: number) => (i - (pins - 1) / 2) * gap;
+---
+<svg viewBox="-108 -52 216 104" aria-hidden="true">
+  <g transform="translate(-50 6)">{colours.map((c, i) => <path d={`M${at(i)} ${h / 2}V60`} stroke={c} stroke-width={kind === 'xt30' ? 9 : kind === 'vh' ? 6 : 3.5} />)}<rect x={-w / 2} y={-h / 2} width={w} height={h} rx={kind === 'xt30' ? 9 : 3} fill={body} stroke="#8e8b81" />{(kind === 'ph' || kind === 'vh') && <path d={`M${-w / 2 + 8} ${-h / 2}v-5M${w / 2 - 8} ${-h / 2}v-5`} stroke={body} stroke-width="7" />}{colours.map((_, i) => <circle cx={at(i)} cy="0" r={kind === 'xt30' ? 6 : 3} fill={kind === 'xt30' ? '#c98f1f' : '#55524a'} />)}</g>
+  <g transform="translate(50 6)"><rect x={-w / 2 - 5} y={-h / 2 - 5} width={w + 10} height={h + 10} rx={kind === 'xt30' ? 11 : 4} fill={body} stroke="#8e8b81" /><rect x={-w / 2} y={-h / 2} width={w} height={h} rx={kind === 'xt30' ? 8 : 2} fill="#111210" />{colours.map((_, i) => <rect x={at(i) - 2.5} y="-4" width="5" height="8" rx={kind === 'xt30' ? 2.5 : 0.5} fill="#d9b45a" />)}</g></svg>

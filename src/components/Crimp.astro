@@ -1,0 +1,9 @@
+---
+/** A crimp cut in half. n: 0 too loose, 1 right, 2 crushed. */
+interface Props { n: number }
+const { n } = Astro.props, r = [3.2, 3.5, 2.3][n]!, spread = [1.35, 1, 0.8][n]!;
+const strands = [[0, 0], ...Array.from({ length: 6 }, (_, i) => [Math.cos(i * 1.047) * 7.2, Math.sin(i * 1.047) * 7.2]), ...Array.from({ length: 11 }, (_, i) => [Math.cos(i * 0.571 + 0.2) * 14, Math.sin(i * 0.571 + 0.2) * 14])].slice(0, n === 2 ? 11 : 18);
+---
+<svg viewBox="-108 -52 216 104" aria-hidden="true"><g transform={n === 2 ? 'scale(1.2 .74)' : n === 0 ? 'scale(1.12)' : ''}>
+  <path d={n === 0 ? 'M-26 -20V10A26 24 0 0 0 26 10V-20Q24 -30 10 -28M-26 -20Q-24 -30 -10 -28' : 'M0 -6Q-6 -30 -20 -22Q-27 -17 -25 2A25 23 0 0 0 25 2Q27 -17 20 -22Q6 -30 0 -6Z'} fill="none" stroke="#d9b45a" stroke-width={n === 2 ? 9 : 7} stroke-linejoin="round" stroke-linecap="round" />
+  {strands.map(([x, y]) => <circle cx={x! * spread} cy={y! * spread * 0.8 + 4} r={r} fill="#d8793f" stroke="#7a3d18" stroke-width=".6" />)}{n === 2 && <path d="M-6 26L0 18L4 30" class="bad" stroke-width="2" />}</g></svg>

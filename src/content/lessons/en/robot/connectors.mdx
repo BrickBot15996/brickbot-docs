@@ -1,0 +1,68 @@
+---
+title: Connectors and crimping
+description: A bad crimp works perfectly until the match starts.
+---
+<Intro>
+
+Most dead motors aren’t dead. There’s one small piece of metal at the end of a wire that wasn’t squeezed properly.
+
+</Intro>
+
+<Step id="the-connectors-we-use" title="The connectors we use">
+
+  Four kinds cover almost the whole robot. Learn to tell them apart, and you’ll never force one in.
+
+  <Swap slot="toy" label="Four kinds of connectors" views={[
+    { label: 'XT30', note: 'battery', say: 'For the battery and the hubs. Two fat pins and a shape that only fits one way round.' },
+    { label: 'JST VH', note: 'motors', say: 'Motor power on the hubs. Two pins and a small hook that clicks. Press the hook before you pull.' },
+    { label: 'JST PH', note: 'sensors', say: 'Encoders and all sensors. Four tiny pins. Hold the plug when you pull it, never the wires.' },
+    { label: 'Servo', note: '3 pins', say: 'It fits both ways round! The dark wire is ground. Look at the marking on the hub.' },
+  ]}><Plug slot="0" kind="xt30" /><Plug slot="1" kind="vh" /><Plug slot="2" kind="ph" /><Plug slot="3" kind="servo" /></Swap>
+
+  <Fragment slot="remember">
+
+  If you have to push hard, it’s the wrong plug or the wrong way round.
+
+  </Fragment>
+</Step>
+
+<Step id="a-good-crimp" title="A good crimp">
+
+  A **crimp** is a small metal sleeve that’s squeezed around the wire. If you cut one open, you can see at once if it’s good.
+
+  <Swap slot="toy" label="Three crimps cut open" views={[
+    { label: 'Too loose', say: 'There’s air between the strands. It works on the table and fails when the robot shakes.', mood: 'bad' },
+    { label: 'Right', say: 'The two wings curl into the wire and press all the strands together. No air, nothing cut.', mood: 'good' },
+    { label: 'Crushed', say: 'Too much force. Strands are cut through and the metal has a crack. It will break off soon.', mood: 'bad' },
+  ]}><Crimp slot="0" n={0} /><Crimp slot="1" n={1} /><Crimp slot="2" n={2} /></Swap>
+
+  <Fragment slot="remember">
+
+  Use the crimping tool that belongs to the connector. Ordinary pliers always make a bad one.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="How much of the wire do I strip?">
+
+  Only as much as the inner wings are long, usually about 2 mm. The outer wings hold the insulation, so they need some of it left.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="test-before-it-goes-in" title="Test before it goes in">
+
+  Ten seconds now, or half an hour under the robot at the competition.
+
+  <Swap slot="toy" walk label="Testing a new cable" views={[
+    { label: 'Pull', say: 'Hold the plug and pull every wire, one at a time. A good crimp doesn’t move.' },
+    { label: 'Beep', say: 'Set the multimeter to continuity and touch both ends. It has to beep, also while you wiggle the cable.' },
+    { label: 'Done', say: 'Put a label on both ends, and in it goes.', mood: 'good' },
+  ]}><Tests slot="0" n={0} /><Tests slot="1" n={1} /><Tests slot="2" n={2} /></Swap>
+
+  <Fragment slot="remember">
+
+  No cable goes into the robot untested, not even a bought one.
+
+  </Fragment>
+</Step>

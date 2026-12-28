@@ -1,0 +1,9 @@
+---
+/** Testing a crimp. n: 0 pull, 1 measure, 2 done. */
+interface Props { n: number }
+const { n } = Astro.props;
+---
+<svg viewBox="-108 -52 216 104" aria-hidden="true"><path d={n === 0 ? 'M-60 0H70' : 'M-70 14Q0 -26 70 14'} fill="none" stroke="#e0364f" stroke-width="6" /><g transform={n === 0 ? 'translate(-64 0)' : 'translate(-72 16) rotate(-30)'}><rect x="-22" y="-10" width="24" height="20" rx="3" fill="#f4f1e8" stroke="#8e8b81" /></g>
+  {n === 0 && <path class="hot" stroke-width="3" d="M80 0h20m-6 -6l6 6l-6 6M-92 0h-12m6 -6l-6 6l6 6" />}
+  {n === 1 && <g><rect x="-28" y="4" width="56" height="42" rx="5" class="lightpart" /><rect x="-22" y="10" width="44" height="15" rx="2" fill="#b9c9a6" /><text class="lbl" y="20.500" style="fill:#14180d;font-weight:800">0.1 Ω</text><path d="M-14 46Q-60 60 -72 22M14 46Q60 60 70 18" fill="none" stroke="#f4f1e8" stroke-width="1.500" /><path class="hot" stroke-width="2" d="M36 14q5 6 0 12M42 10q9 10 0 20" /></g>}
+  {n === 2 && <g><path d="M-20 24L-4 40L30 4" fill="none" stroke="var(--yellow)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(48 -2) rotate(22)"><rect x="-16" y="-7" width="32" height="13" rx="2" fill="#f4f1e8" /><text class="lbl" y="2.500" style="fill:#111;font-weight:800">intake</text></g></g>}</svg>
