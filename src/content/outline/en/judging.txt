@@ -24,7 +24,7 @@ Divides the time between the robot, the team and the people you helped.
 [play] Five minutes, that's all :: Drag blocks onto a five-minute line. Something has to stay out.
 ## Start with something they'll remember
 Shows openings that work, and ones judges hear all day.
-[compare] Four first sentences :: Listen to four openings and choose the one you'd keep watching.
+[compare] Four first sentences :: Read four openings and choose the one you'd keep watching.
 ## The robot is your best slide
 Shows how to point, move and hand over parts while you talk.
 [watch] Hands and words :: A short talk where every sentence has a movement on the robot.
@@ -52,10 +52,10 @@ Explains how to say it honestly and bring in the right person.
 -- practise | Practise with cards | Fifteen minutes before every meeting.
 ## Draw a card
 Collects the questions we have been asked, and similar ones.
-[play] The question deck :: Draw a random question, choose a topic or a difficulty, and start the clock. {needs: questions judges asked you at past competitions => go into the deck marked “asked for real”}
+[play] The question deck :: Draw a random question, choose a topic and start the clock. {needs: questions judges asked you at past competitions => go into the deck marked “asked for real”}
 ## The hard ones
 Prepares for "which award do you deserve?" and "anything else?".
-[explore] What they really want to know :: Turn over each hard question to see what is behind it.
+[explore] What they really want to know :: Tap each hard question to see what is behind it.
 ## Everyone can answer
 Shows how programmers learn to explain the budget, and the other way round.
 [play] Swap roles :: You get a topic from another department. Explain it in thirty seconds.
@@ -70,7 +70,7 @@ Lists what should lie within reach: portfolio, old versions, the robot or a vide
 -- under-pressure | When it all happens at once | The match is in five minutes and a judge is here.
 ## Split up
 Explains who stays, who fixes and who talks.
-[play] Who goes where? :: Send four people to four jobs before the timer runs out.
+[play] Who goes where? :: Send four people to four jobs that all come at once.
 ## After a bad match
 Shows how to talk about something that failed as something you learned.
 [compare] An excuse and a lesson :: The same failure told twice.

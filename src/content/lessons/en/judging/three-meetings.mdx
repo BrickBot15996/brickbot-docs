@@ -1,0 +1,61 @@
+---
+title: Where you meet judges
+description: In a room, at your pit, and when you don’t notice.
+---
+<Intro>
+
+Judges are volunteers who like robots and people. They want to find something good about your team. Help them.
+
+</Intro>
+
+<Step id="the-interview" title="The interview">
+
+  It happens in a room, with your team, your robot and a few judges. You present first, then they ask.
+
+  <Play slot="toy" name="interview-clock" />
+
+  <Fragment slot="remember">
+
+  Without the interview there’s no award from the judges. So be at the door early.
+
+  </Fragment>
+</Step>
+
+<Step id="at-the-pit" title="At the pit">
+
+  Later, judges may walk up to your table. They’ve read your portfolio, and they want to check something or see it for themselves.
+
+  <Ask slot="toy" label="A judge comes to the pit three times" ask="What do you do?" done="Three visits, three good talks." scenes={[
+    { who: 'Judge', line: 'You wrote that your intake counts balls. Can you show me how?', choices: [['Give the whole presentation from the beginning', 'They already know it, and they asked something else.'], ['Get the person who built it, and hold a ball in front of the sensor', 'They wanted to see it, and now they do. With the person who knows the most.', true], ['Say that it’s explained on page 8', 'They’ve read page 8. That’s why they came.']] },
+    { who: 'Judge', line: 'Who worked on this part?', choices: [['The mentor explains it', 'Judges want to hear the students. Mentors stay in the background.'], ['Everyone answers at once', 'Nobody understands a word. One person talks, the others add something later.'], ['“That was me. Do you want to see the first version?”', 'Short, honest, and it opens the next door.', true]] },
+    { who: 'Judge', line: 'And what does your team do outside of robotics competitions?', choices: [['Tell the story of the school you’ve been visiting', 'One example, told well. Then they can ask for more.', true], ['Go back to the robot, it’s more interesting', 'For you, maybe. This judge is looking for the team awards.'], ['List all the events of the year', 'After the fourth one nobody listens. Take the best.']] },
+  ]} />
+
+  <Fragment slot="remember">
+
+  Answer the question they asked. Then stop, and let them ask the next one.
+
+  </Fragment>
+</Step>
+
+<Step id="always-on" title="Always on">
+
+  People see your pit all day long, also when nobody is asking. Volunteers and judges walk by and notice how you treat each other.
+
+  <Spots slot="toy" label="A pit as a visitor sees it" ask="Imagine walking past. Tap what you see." spots={[
+    [13, 52, 'Someone on the phone', 'It looks as if nobody wants to talk. Look up, and people will stop.'],
+    [30, 46, 'A box on the portfolio', 'The best thing on the table lies under a box.'],
+    [48, 60, 'A nest of wires', 'It looks like a problem, even if everything works.'],
+    [66, 38, 'The robot', 'That’s good! But it stands in the corner. Put it in the middle.'],
+    [80, 58, 'A drink next to the robot', 'One bump, and it’s inside the Control Hub.'],
+    [93, 60, 'Somebody’s back', 'They’re talking to each other, not to the visitors.'],
+  ]}>
+    <Crowd scene="messy" />
+  </Spots>
+
+  <Fragment slot="remember">
+
+  Lending a screw to another team says more about you than any poster.
+
+  </Fragment>
+</Step>

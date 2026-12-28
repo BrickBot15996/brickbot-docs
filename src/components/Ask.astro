@@ -1,0 +1,13 @@
+---
+/** Short scenes: someone says something, you choose what to do. The slot may hold something to look at first.  choices: [text, what happens, right?] */
+import { strings } from '../i18n';
+interface Props { label: string; ask: string; done: string; scenes: { who: string; line: string; choices: [text: string, say: string, ok?: boolean][] }[] }
+const { label, ask, done, scenes } = Astro.props, t = strings(Astro.currentLocale, 'cards');
+---
+<ask-me class="toy" data-t={JSON.stringify({ ...t, ask, done })} role="group" aria-label={label}>
+  <slot />
+  <div class="swap swap--ask">{scenes.map((s, i) => <div class="swap__view" data-ref="scene" data-on={i ? undefined : ''}><p class="say"><small>{s.who}</small>{s.line}</p><div class="glance__picks">{s.choices.map(([text, say, ok]) => <button type="button" data-ref="choice" data-say={say} data-ok={ok ? '' : undefined}>{text}</button>)}</div></div>)}</div>
+  <p class="toy__status" data-ref="status" aria-live="polite">{ask}</p>
+  {scenes.length > 1 && <button class="btn btn--primary btn--sm" type="button" data-ref="next" disabled>{t.next}</button>}
+</ask-me>
+<script>import '../toys/cards';</script>

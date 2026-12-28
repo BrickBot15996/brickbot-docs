@@ -106,6 +106,16 @@ class PullFacts extends Toy {
 }
 customElements.define('pull-facts', PullFacts);
 
+class AskMe extends Toy {
+  i = 0;
+  setup() {
+    const scenes = this.$$('scene'), next = this.querySelector<HTMLButtonElement>('[data-ref="next"]');
+    this.$$<HTMLButtonElement>('choice').forEach((b) => b.addEventListener('click', () => { const ok = 'ok' in b.dataset, end = this.i + 1 === scenes.length; this.status(`${b.dataset.say}${ok && end ? ` ${this.t.done}` : ''}`, ok ? 'good' : 'bad'); scenes[this.i]!.querySelectorAll('button').forEach((x) => { if (x === b) x.dataset.is = ok ? 'right' : 'wrong'; }); if (ok && next) { next.disabled = false; next.textContent = this.t[end ? 'again' : 'next']!; } }));
+    next?.addEventListener('click', () => { this.i = (this.i + 1) % scenes.length; if (!this.i) this.$$('choice').forEach((b) => { delete b.dataset.is; }); scenes.forEach((s, k) => s.toggleAttribute('data-on', k === this.i)); next.disabled = true; this.status(this.t.ask!); scenes[this.i]!.querySelector('button')!.focus({ preventScroll: true }); });
+  }
+}
+customElements.define('ask-me', AskMe);
+
 type RunStep = [lines: number[], say: string, set?: Record<string, string>];
 /** Runs code line by line. Each button plays its steps from wherever the parts are now. */
 class RunCode extends Toy {
