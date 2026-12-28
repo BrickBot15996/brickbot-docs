@@ -1,0 +1,78 @@
+---
+title: Find your way around
+description: Documents, tabs and the three views you will use all day.
+---
+import Cover from '../../../../components/Cover.astro';
+import Fold from '../../../../components/Fold.astro';
+import Needs from '../../../../components/Needs.astro';
+import Step from '../../../../components/Step.astro';
+import UndoHistory from '../../../../components/UndoHistory.astro';
+import ViewMatch from '../../../../components/ViewMatch.astro';
+
+<div class="intro intro--lesson">
+  <div class="intro__text">
+    <h1>Find your way around</h1>
+    <p>Onshape runs in your browser, so there’s nothing to install, and the whole team can work on the same robot. Here’s how to find your way around it.</p>
+  </div>
+  <Cover name="cad" />
+</div>
+
+<Step id="a-document-is-a-project" title="A document is a project">
+
+  One document holds everything about one robot. The tabs at the bottom are its parts and its assemblies.
+
+  Ask a teammate to add you to the BrickBot team, and our documents show up in your list.
+
+  <Needs title="What is where" slot="toy" />
+</Step>
+
+<Step id="move-around-the-model" title="Move around the model">
+
+  Half of CAD is looking at the part from the right side. Turn this one until it covers its shadow.
+
+  In Onshape, drag with the **right** mouse button to turn and scroll to zoom.
+
+  <ViewMatch slot="toy" />
+
+  <Fragment slot="remember">
+
+  Lost? Press F to see the whole part again.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="How do I look straight at a face?">
+
+  Select the face and press N. You’ll do this every time you start a sketch.
+
+  For the standard views, hold Shift and press a number. Shift and 7 gives you the corner view.
+
+  </Fold>
+  <Fold q="Why does it feel so awkward without a mouse?">
+
+  Because turning, moving and zooming all want their own button. A cheap mouse with a wheel makes a bigger difference than a fast laptop.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="versions-save-you" title="Versions save you">
+
+  Onshape saves every single change, and you can go back to any of them. Ruin this part, then rescue it.
+
+  <UndoHistory slot="toy" />
+
+  <Fragment slot="remember">
+
+  You can’t break it for good. So try things.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="What’s a version, then?">
+
+  A point in the history that you give a name, like “sent to the cutter”. The history is a long list, and a version is a bookmark in it.
+
+  Make one before every big change, and every time a part gets made. Then you always know which drawing the real part came from.
+
+  </Fold>
+  </Fragment>
+</Step>

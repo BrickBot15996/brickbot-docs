@@ -1,0 +1,82 @@
+---
+title: Sketches
+description: Every part starts as a flat drawing that knows its own rules.
+---
+import Cover from '../../../../components/Cover.astro';
+import Fold from '../../../../components/Fold.astro';
+import LooseLine from '../../../../components/LooseLine.astro';
+import OneNumber from '../../../../components/OneNumber.astro';
+import Step from '../../../../components/Step.astro';
+import TameSketch from '../../../../components/TameSketch.astro';
+
+<div class="intro intro--lesson">
+  <div class="intro__text">
+    <h1>Sketches</h1>
+    <p>Every part starts as a flat drawing. But it isn’t like drawing on paper: these lines follow rules, and that’s what makes them powerful.</p>
+  </div>
+  <Cover name="plates" />
+</div>
+
+<Step id="lines-that-follow-rules" title="Lines that follow rules">
+
+  Draw roughly first. Then add rules, called **constraints**, until the shape can’t be anything else.
+
+  Drag the corners. Add a rule. Drag again.
+
+  <TameSketch slot="toy" />
+
+  <Fragment slot="remember">
+
+  Draw it sloppy, then let the rules make it exact.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Which rules will I use most?">
+
+  **Horizontal** and **vertical** for straight lines. **Coincident** puts a point exactly on something. **Equal** makes things the same size, so you type a number only once. **Tangent** lets a line flow into a curve. **Symmetric** keeps two sides mirrored.
+
+  </Fold>
+  <Fold q="What if I add one rule too many?">
+
+  Everything turns red. Two rules now say different things, or the same thing twice. Undo the last one, and look at what already holds that line.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="dimensions" title="Dimensions">
+
+  A dimension is a rule with a number. The number matters, but where you measure from matters more.
+
+  Make this plate longer. Then change what the right hole is measured from.
+
+  <OneNumber slot="toy" />
+
+  <Fragment slot="remember">
+
+  Measure from the thing it has to stay close to. Not from whatever is easiest to click.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Why not just fix the number later?">
+
+  Because a robot changes every week. If the plate grows once, you fix one hole. If it grows ten times on a robot with two hundred holes, you’ll miss one, and you’ll find it with a drill in your hand.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="blue-is-loose-black-is-done" title="Blue is loose, black is done">
+
+  Onshape colours a line blue while it can still move, and black once it can’t. Our page is black already, so here finished lines are white.
+
+  This one looks finished. It isn’t.
+
+  <LooseLine slot="toy" />
+
+  <Fragment slot="remember">
+
+  Before you leave a sketch, pull on everything. If something moves, it needs a rule.
+
+  </Fragment>
+</Step>

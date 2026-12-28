@@ -1,0 +1,77 @@
+---
+title: Part studios
+description: Turn a drawing into something solid.
+---
+import Cover from '../../../../components/Cover.astro';
+import Fold from '../../../../components/Fold.astro';
+import HolePattern from '../../../../components/HolePattern.astro';
+import PullSketch from '../../../../components/PullSketch.astro';
+import SharpRound from '../../../../components/SharpRound.astro';
+import Step from '../../../../components/Step.astro';
+
+<div class="intro intro--lesson">
+  <div class="intro__text">
+    <h1>Part studios</h1>
+    <p>A sketch is flat. Now give it thickness, cut into it, and let Onshape do the boring repetition.</p>
+  </div>
+  <Cover name="cad" />
+</div>
+
+<Step id="pull-it-out-cut-it-away" title="Pull it out, cut it away">
+
+  **Extrude** pulls a sketch into something solid. The same tool also removes material.
+
+  Pull the plate up, then cut into it.
+
+  <PullSketch slot="toy" />
+
+  <Fragment slot="remember">
+
+  Nearly every part on our robot is one sketch and one extrude.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="What does “up to” mean?">
+
+  Instead of a number, you can tell Onshape to stop at a face. If that face moves later, your part grows or shrinks with it. Use “through all” for holes, so they never stop halfway when the plate gets thicker.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="holes-fillets-and-chamfers" title="Holes, fillets and chamfers">
+
+  Use the **hole** tool for screws: it already knows how wide an M4 hole should be.
+
+  A **fillet** rounds an edge, and a **chamfer** cuts it off at an angle. That’s not only for looks. Drag the radius.
+
+  <SharpRound slot="toy" />
+
+  <Fragment slot="remember">
+
+  Never leave an inside corner sharp on a part that carries something.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="When is a chamfer better?">
+
+  On the edge a printed part stands on. The first layers get squashed a little wider, and a chamfer hides that. It also helps a shaft or a screw find its way into a hole.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="patterns-and-mirror" title="Patterns and mirror">
+
+  Model one hole, then tell Onshape how many you want and how far apart. **Mirror** does the same for a whole side.
+
+  Find a distance where our strip fits the goBILDA one.
+
+  <HolePattern slot="toy" />
+
+  <Fragment slot="remember">
+
+  goBILDA holes are 8 mm apart. Remember that number, you’ll type it a lot.
+
+  </Fragment>
+</Step>

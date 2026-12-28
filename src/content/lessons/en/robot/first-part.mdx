@@ -1,0 +1,66 @@
+---
+title: Your first part
+description: A bracket from an empty document to your hand.
+---
+import BracketSteps from '../../../../components/BracketSteps.astro';
+import Fold from '../../../../components/Fold.astro';
+import PrintLayers from '../../../../components/PrintLayers.astro';
+import Step from '../../../../components/Step.astro';
+import WrongPrints from '../../../../components/WrongPrints.astro';
+
+<div class="intro intro--lesson">
+  <div class="intro__text">
+    <h1>Your first part</h1>
+    <p>Time to make something real: a small bracket that holds a sensor on the robot. Open Onshape next to this page and build along.</p>
+  </div>
+</div>
+
+<Step id="design-it" title="Design it">
+
+  Press the button when yours looks the same. Stuck on a step? Turn the bracket around to see it from the other side.
+
+  <BracketSteps slot="toy" />
+
+  <Fragment slot="remember">
+
+  Every size here has a reason. If you can’t say why a number is what it is, measure something.
+
+  </Fragment>
+</Step>
+
+<Step id="print-it" title="Print it">
+
+  Export the part as an STL or STEP file and open it in the slicer. The slicer cuts it into thin layers and tells the printer where to go.
+
+  Slide through them.
+
+  <PrintLayers slot="toy" />
+
+  <Fragment slot="remember">
+
+  Put the largest flat side on the bed, and watch the first layer until it’s done.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Which settings should I start with?">
+
+  0.2 mm layers, 3 walls and 20% infill, in PLA. That’s good for a first bracket.
+
+  If it has to be stronger, add walls before you add infill. The outside does most of the work.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="try-it-on" title="Try it on">
+
+  Hold it against a real channel and put the screws in. First parts rarely fit, and the way they don’t fit tells you why.
+
+  <WrongPrints slot="toy" />
+
+  <Fragment slot="remember">
+
+  Fix the drawing, not only the part. Otherwise the next print has the same mistake.
+
+  </Fragment>
+</Step>

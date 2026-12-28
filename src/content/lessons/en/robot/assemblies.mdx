@@ -1,0 +1,75 @@
+---
+title: Assemblies
+description: Put parts together and see them move before they exist.
+---
+import ArmLimit from '../../../../components/ArmLimit.astro';
+import Cover from '../../../../components/Cover.astro';
+import DropIn from '../../../../components/DropIn.astro';
+import Fold from '../../../../components/Fold.astro';
+import PickMate from '../../../../components/PickMate.astro';
+import Step from '../../../../components/Step.astro';
+
+<div class="intro intro--lesson">
+  <div class="intro__text">
+    <h1>Assemblies</h1>
+    <p>An assembly is where parts meet. It’s the cheapest place to find out that something doesn’t fit.</p>
+  </div>
+  <Cover name="panels" />
+</div>
+
+<Step id="bring-in-real-parts" title="Bring in real parts">
+
+  Motors, bearings, channels: someone has already modelled them. Insert them from the library, and draw only the parts we make ourselves.
+
+  <DropIn slot="toy" />
+
+  <Fragment slot="remember">
+
+  If you can buy it, don’t draw it.
+
+  </Fragment>
+</Step>
+
+<Step id="mates" title="Mates">
+
+  A **mate** says how two parts may move against each other. Three of them cover almost everything we build.
+
+  Pick a job, then the mate that makes it work. Drag the part to test it.
+
+  <PickMate slot="toy" />
+
+  <Fragment slot="remember">
+
+  Ask what the real part can do. Turn? Slide? Nothing? That’s your mate.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Where does a mate go?">
+
+  On a point that both parts share, like the centre of a hole. Onshape shows small dots when you hover over a part. Choose one on each part, and it snaps them together.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="does-it-hit-anything" title="Does it hit anything?">
+
+  On the screen, parts pass through each other like ghosts. So you have to look for crashes yourself.
+
+  Swing the arm, then set a limit that stops it in time.
+
+  <ArmLimit slot="toy" />
+
+  <Fragment slot="remember">
+
+  Move every mechanism from end to end on the screen before you cut a single plate.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Is there a tool that finds crashes?">
+
+  Yes. Onshape can detect interference: select the parts, and it colours the places where they overlap. It only checks the position you’re looking at, so move the mechanism and check again.
+
+  </Fold>
+  </Fragment>
+</Step>
