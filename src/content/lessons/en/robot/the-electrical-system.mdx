@@ -50,15 +50,15 @@ A robot has about forty cables. It looks like chaos until you see that there are
 
 <Step id="name-every-cable" title="Name every cable">
 
-  Write down what’s in every port. The names must be the same three times: on the label, in the robot’s configuration, and in the code. The names here are from our own example code, the ports are just an example.
+  Write down what’s in every port. The names must be the same three times: on the label, in the robot’s configuration, and in the code. This is the list for our BIOBUZZ robot.
 
-  <Table slot="toy" caption="A wiring map" heads={['Name in the code', 'Plugged into', 'What it does']} rows={[
-    ['Motor', 'frontLeft', 'Control Hub, motor 0', 'Front left wheel'],
-    ['Motor', 'frontRight', 'Control Hub, motor 1', 'Front right wheel'],
-    ['Motor', 'rearLeft', 'Control Hub, motor 2', 'Back left wheel'],
-    ['Motor', 'rearRight', 'Control Hub, motor 3', 'Back right wheel'],
-    ['Motor', 'intakeMotor', 'Expansion Hub, motor 0', 'Intake rollers'],
-    ['I2C', 'pinpoint', 'Control Hub, I2C 1', 'Where the robot is'],
+  <Table slot="toy" caption="Part of our wiring map" heads={['Name in the code', 'What it is', 'What it does']} rows={[
+    ['Drive', 'frontLeft, frontRight, rearLeft, rearRight', '4 motors', 'One for each wheel'],
+    ['Intake', 'intake, transfer', '2 motors', 'The lower and the upper rollers'],
+    ['Shooter', 'shooter1, shooter2', '2 motors', 'Both turn the flywheel'],
+    ['Turret', 'turretLeft, turretRight', '2 servos', 'They turn the turret together'],
+    ['Balls', 'sensor1 to sensor4', '4 break beams', 'One for each ball, counted from the entrance'],
+    ['Position', 'octoquad', 'Sensor board', 'Reads the two odometry pods'],
   ]} />
 
   <Fragment slot="remember">

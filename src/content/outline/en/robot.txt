@@ -411,7 +411,7 @@ Shows how we give out ports, and why everything we read goes to the Control Hub.
 [play] Plug it in :: Connect motors, encoders, servos and sensors to the hubs. It tells you when a sensor ends up on the slow side.
 ## Name every cable
 Explains a wiring map the programmers can use too.
-[explore] Our wiring map :: The list of ports from this season, linked to the names in the code. {needs: this season's real port list (hub, port, name in the code) => replaces the example ports in the table}
+[explore] Our wiring map :: The list of ports from this season, linked to the names in the code. {needs: the port number of every motor, servo and sensor, once the robot is wired => adds the missing column to the table}
 -- connectors | Connectors and crimping | A bad crimp works perfectly until the match starts.
 ## The connectors we use
 Introduces each connector with the plugs it fits.
