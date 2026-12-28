@@ -1,0 +1,11 @@
+---
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'undo');
+---
+<undo-history class="toy" data-t={JSON.stringify(t)}>
+  <div class="toy__split"><div class="toy__scene"><svg viewBox="-70 -52 140 104" class="fit" role="img" aria-label={t.label}><g data-ref="scene" /></svg></div>
+    <div><h3 class="undo__title">{t.history}</h3><ol class="undo" data-ref="list"></ol></div></div>
+  <p class="toy__status" data-ref="status" aria-live="polite"></p>
+  <div class="toy__controls"><div class="buttons"><button class="btn btn--primary btn--sm" type="button" data-ref="ruin">{t.ruin}</button></div></div>
+</undo-history>
+<script>import '../toys/first-look';</script>

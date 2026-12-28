@@ -1,0 +1,12 @@
+---
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'wrong');
+---
+<wrong-prints class="toy" data-t={JSON.stringify(t)}>
+  <div class="wrong" role="group" aria-label={t.label}>{t.prints.map((text, i) => <button type="button" data-print={i} aria-pressed={i === 0 ? 'true' : 'false'}><svg viewBox="-32 -22 64 44" aria-hidden="true">
+    {i === 2 ? <><path class="wrong__bed" d="M-30 14H30" /><path class="wrong__part" d="M-24 13.500H8Q20 13 25 4L23.500 0Q18 7.500 8 8H-24Z" /></> : <><rect class="wrong__part" x="-24" y="-9" width="48" height="18" rx="4" />{[-12, 0, 12].map((x, k) => <><circle class="wrong__want" cx={x} r={3.2} /><circle class="wrong__hole" cx={i === 1 ? x + (k - 1) * 2.2 : x} r={i === 0 ? 2.3 : 3.2} /></>)}</>}
+  </svg><span>{text}</span></button>)}</div>
+  <p class="toy__status" data-ref="status" aria-live="polite">{t.ask}</p>
+  <div class="toy__controls"><div class="chips chips--stack" role="group" aria-label={t.causes}>{t.cause.map(([label], i) => <button type="button" data-cause={i} aria-pressed="false">{label}</button>)}</div></div>
+</wrong-prints>
+<script>import '../toys/first-part';</script>

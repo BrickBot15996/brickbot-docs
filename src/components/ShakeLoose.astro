@@ -1,0 +1,7 @@
+---
+import ToyBox from './ToyBox.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'shake');
+---
+<ToyBox tag="shake-loose" t={t} view="-94 -22 188 96"><div class="buttons"><button type="button" class="btn btn--primary btn--sm" data-ref="go">{t.go}</button><p class="shake__count"><b data-ref="hits">0</b> {t.hits}</p></div></ToyBox>
+<script>import '../toys/fasteners';</script>

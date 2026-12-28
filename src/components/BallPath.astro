@@ -1,0 +1,21 @@
+---
+/** Drag a ball through the see-through robot. PATH is on the same 0 to 100 scale as the picture (inside.webp). */
+import film from '../assets/robot/inside.mp4?url';
+import filmSmall from '../assets/robot/inside-s.mp4?url';
+import poster from '../assets/robot/inside.webp?url';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'ball');
+const PATH = 'M8 96C16 88 22 78 30 71S38 58 43 53S55 53 61 49S70 43 71 36S70 22 62 10';
+---
+<ball-path class="toy" data-t={JSON.stringify(t)} data-src={film} data-small={filmSmall}>
+  <div class="toy__scene toy__scene--bleed ball">
+    <video muted loop playsinline preload="none" poster={poster} width="1600" height="1326" aria-hidden="true" disablepictureinpicture></video>
+    <svg viewBox="0 0 100 82.875" role="img" aria-label={t.label}><defs><radialGradient id="ballskin" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#d9a4ff" /><stop offset=".5" stop-color="#9b3fe0" /><stop offset="1" stop-color="#4d1580" /></radialGradient></defs>
+      <g transform="scale(1 .82875)"><path class="ball__path" data-ref="path" d={PATH} vector-effect="non-scaling-stroke" /></g>
+      <g data-ref="ball" class="grab"><circle r="7" class="hit" /><circle r="3.6" fill="url(#ballskin)" />{[[0, 0], [1.9, 0.6], [-1.8, 0.8], [0.4, -2], [0.2, 2.1]].map(([x, y]) => <circle cx={x} cy={y} r=".55" class="ball__hole" />)}</g></svg>
+  </div>
+  <ol class="ball__stops" aria-hidden="true">{t.stops.map(([name]) => <li data-ref="stop">{name}</li>)}</ol>
+  <p class="toy__status" data-ref="status" aria-live="polite"></p>
+  <label class="slider"><span class="sr-only">{t.slider}</span><input type="range" data-name="at" min="0" max="100" step="0.5" value="0" autocomplete="off" /></label>
+</ball-path>
+<script>import '../toys/ball-path';</script>

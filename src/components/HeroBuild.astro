@@ -1,0 +1,49 @@
+---
+/** The robot as a CAD feature list. It builds itself once, then the rollback bar takes you through the steps. See robot-build.ts. Film and numbers: job "build" in tools/robot/render.py. */
+import data from '../assets/robot/build.json';
+import near from '../assets/robot/build-detail.webp?url';
+import { strings } from '../i18n';
+import film from '../assets/robot/build.mp4?url';
+import filmSmall from '../assets/robot/build-s.mp4?url';
+import poster from '../assets/robot/build.webp?url';
+type P = number[]; interface Lead { at: P; to: P; sign: string; n: number; small: boolean } interface Dim { a: P; b: P; c: P; d: P; n: number; small: boolean }
+const t = strings(Astro.currentLocale, 'build'), last = t.steps.length - 1;
+const ring = (q: P[]) => `M${q.map((p) => p.join(' ')).join('L')}Z`, mix = (a: P, b: P, k: number) => [a[0]! + (b[0]! - a[0]!) * k, a[1]! + (b[1]! - a[1]!) * k], len = (a: P, b: P) => Math.hypot(b[0]! - a[0]!, b[1]! - a[1]!), f = (p: P) => p.map((v) => v.toFixed(1)).join(' ');
+const tip = (at: P, from: P, s: number) => { const l = len(at, from), x = (from[0]! - at[0]!) / l, y = (from[1]! - at[1]!) / l; return `M${f(at)}L${f([at[0]! + s * (x - y * 0.32), at[1]! + s * (y + x * 0.32)])}L${f([at[0]! + s * (x + y * 0.32), at[1]! + s * (y - x * 0.32)])}Z`; };
+const TIP = 24;
+/** A dimension: two extension lines, the line between them and its number. */
+const draw = ({ a, b, c, d, n, small }: Dim) => ({ lines: `M${f(mix(a, c, 8 / len(a, c)))}L${f(mix(a, c, 1 + 12 / len(a, c)))}M${f(mix(b, d, 8 / len(b, d)))}L${f(mix(b, d, 1 + 12 / len(b, d)))}M${f(c)}L${f(d)}`, tips: tip(c, d, TIP) + tip(d, c, TIP), at: mix(c, d, 0.5), n, sign: '', unit: ' mm', small, end: 'middle' });
+/** A leader: an arrow on the shape, a line out, a short shelf and the text. */
+const lead = ({ at, to, sign, n, small }: Lead) => { const side = to[0]! < at[0]! ? -1 : 1, end = [to[0]! + side * 20, to[1]!]; return { lines: `M${f(at)}L${f(to)}L${f(end)}`, tips: tip(at, to, TIP), at: [end[0]! + side * 8, end[1]!], n, sign, unit: '', small, end: side < 0 ? 'end' : 'start' }; };
+/** The middle of a shape, by area. */
+const middle = (q: P[]) => { let s = 0, x = 0, y = 0; q.forEach((p, i) => { const o = q[(i + 1) % q.length]!, k = p[0]! * o[1]! - o[0]! * p[1]!; s += k; x += (p[0]! + o[0]!) * k; y += (p[1]! + o[1]!) * k; }); return [x / s / 3, y / s / 3]; };
+const pocket = data.pockets.map(middle).sort((m, n) => Math.abs(m[0]! - 860) + m[1]! * 0.4 - Math.abs(n[0]! - 860) - n[1]! * 0.4)[0]!, top = Math.min(...data.outline.map((q) => q[1]!)) - 10;
+const dims = [[...(data.dims[0] as Dim[]).map(draw), ...(data.leads as Lead[]).map(lead)], [], [{ lines: `M${f(pocket)}L${f([pocket[0]!, top + 34])}`, tips: tip(pocket, [pocket[0]!, top], TIP), at: [pocket[0]!, top], n: data.count, sign: '', unit: ` ${t.pockets}`, small: false, end: 'middle' }], ...(data.dims.slice(3) as Dim[][]).map((list) => list.map(draw))];
+// the magnified corner: extension lines go up from both faces, the arrows push in from outside
+const D = { x: 300, y: 270, r: 175 }, spot = (q: P) => [D.x + (q[0]! - 0.5) * 2 * D.r, D.y + (q[1]! - 0.5) * 2 * D.r], L = spot(data.detail.left), R = spot(data.detail.right), up = 78, l2 = [L[0]!, L[1]! - up], r2 = [R[0]!, R[1]! - up], away = mix(l2, r2, -1.25), away2 = mix(l2, r2, 2.25), loc = data.detail.at, towards = mix(loc, [D.x, D.y], 22 / len(loc, [D.x, D.y])), edge = mix([D.x, D.y], loc, D.r / len(loc, [D.x, D.y]));
+const ICONS = ['M4 18 18 4M3 21l1-4 3 3zM16 6l2 2', 'M4 9l8-4 8 4-8 4zM4 9v7l8 4 8-4V9M12 13v7', 'M4 5h16v14H4zM8 9h3v3H8zM14 12h3v3h-3z', 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6', 'M3 12h11M10 7l5 5-5 5M19 5v14', 'M5 19h14M8 19v-4h8v4M10 15l7-9', 'M5 12.5l4.5 4.5L19 7'];
+---
+<section class="hero">
+  <div class="hero__text"><slot /></div>
+  <robot-build class="build" data-steps={JSON.stringify(t.steps)} data-stops={data.stops.join()} data-frames={data.frames}>
+    <div class="build__side">
+      <p class="build__now" aria-hidden="true"><b>{t.steps[last]}</b></p>
+      <div class="build__list">
+        <ol>{t.steps.map((s, i) => <li><button type="button" data-step={i}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[i]} /></svg><span>{s}</span></button></li>)}</ol>
+        <div class="build__bar" role="slider" tabindex="0" aria-label={t.bar} aria-valuemin="1" aria-valuemax={last + 1} aria-valuenow={last + 1} aria-valuetext={t.steps[last]}><i></i></div>
+      </div>
+      <p class="build__hint">{t.hint}</p>
+    </div>
+    <div class="build__view" role="img" aria-label={t.alt}><div class="build__stage">
+      <img class="build__pic" src={poster} width="1280" height="960" alt="" />
+      <video class="build__film" data-src={film} data-small={filmSmall} muted playsinline preload="none" width="1280" height="960" aria-hidden="true" disablepictureinpicture></video>
+      <svg viewBox="0 0 1600 1200" aria-hidden="true">
+        <g class="sketch"><path data-outline pathLength="1" d={ring(data.outline)} /></g><g class="sketch" data-holes><path d={data.holes.map(ring).join('')} /></g>
+        {dims.map((list, k) => list.length > 0 && <g class="dim" data-dim={k}>{list.map((d) => <g class={d.small ? 'extra' : undefined}><path d={d.lines} /><path class="dim__tip" d={d.tips} /><text x={d.at[0]!.toFixed(1)} y={d.at[1]!.toFixed(1)} style={`text-anchor:${d.end}`} data-n={d.n} data-sign={d.sign} data-unit={d.unit}>{`${d.sign}${d.n}${d.unit}`}</text></g>)}{k === 0 && data.equal.map((q) => <path class="dim__equal" d={`M${q[0]! + 15} ${q[1]! - 17}h14m-14 7h14`} />)}</g>)}
+        <g class="dim" data-dim="1"><clipPath id="near"><circle cx={D.x} cy={D.y} r={D.r} /></clipPath><circle cx={D.x} cy={D.y} r={D.r} class="dim__back" /><image href={near} x={D.x - D.r} y={D.y - D.r} width={D.r * 2} height={D.r * 2} clip-path="url(#near)" /><path class="dim__ring" d={`M${f(towards)}L${f(edge)}`} /><circle class="dim__ring" cx={loc[0]} cy={loc[1]} r="22" /><circle class="dim__ring" cx={D.x} cy={D.y} r={D.r} />
+          <path d={`M${f([L[0]!, L[1]! - 8])}L${f([L[0]!, L[1]! - up - 14])}M${f([R[0]!, R[1]! - 8])}L${f([R[0]!, R[1]! - up - 14])}M${f(away)}L${f(away2)}`} /><path class="dim__tip" d={tip(l2, away, TIP) + tip(r2, away2, TIP)} /><text x={D.x} y={D.y - D.r - 38}>3 mm</text></g>
+      </svg>
+    </div></div>
+  </robot-build>
+</section>
+<script>import '../scripts/robot-build';</script>

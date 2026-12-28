@@ -1,0 +1,21 @@
+---
+import Segmented from './Segmented.astro';
+import Slider from './Slider.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'far');
+---
+<far-apart class="toy" data-t={JSON.stringify(t)}>
+  <div class="toy__scene"><svg data-ref="scene" viewBox="0 0 620 208" role="img" aria-label={t.label}>
+    <path class="ghosts" data-ref="ghosts" />
+    <g class="gear" data-role="drive" data-ref="wheel"><path fill-rule="evenodd" /></g><g class="gear" data-role="last" data-ref="wheel"><path fill-rule="evenodd" /></g>
+    <g class="belt"><path class="belt__band" data-ref="band" style="--w: 5" /><path class="belt__teeth" data-ref="teeth" /></g>
+    <g class="chain" style="--w: 9"><path class="chain__inner" data-ref="inner" /><path class="chain__outer" data-ref="outer" /><path class="chain__pins" data-ref="pins" /></g>
+    <g data-ref="grip" class="grip"><circle class="hit" r="52" /><path d="M0 60v18M-14 88h28M-14 88l6 -5M-14 88l6 5M14 88l-6 -5M14 88l-6 5" /></g>
+  </svg></div>
+  <p class="toy__status" data-ref="status" aria-live="polite"></p>
+  <div class="toy__controls toy__controls--two">
+    <Segmented name="kind" legend={t.kind} value="gears" options={[{ value: 'gears', label: t.k_gears }, { value: 'chain', label: t.k_chain }, { value: 'belt', label: t.k_belt }]} />
+    <Slider name="dist" label={t.dist} min={40} max={240} value={40} low={t.near} high={t.far} inputRef="distIn" out="distOut" />
+  </div>
+</far-apart>
+<script>import '../toys/far-apart';</script>

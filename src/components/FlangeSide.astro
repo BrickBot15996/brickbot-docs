@@ -1,0 +1,9 @@
+---
+import ToyBox from './ToyBox.astro';
+import Slider from './Slider.astro';
+import Segmented from './Segmented.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'flange');
+---
+<ToyBox tag="flange-side" t={t} view="-80 -62 176 124" two><Segmented name="kind" legend={t.kind} value="outside" options={(['plain', 'outside', 'inside'] as const).map((v) => ({ value: v, label: t[v] }))} /><Slider name="push" label={t.push} min={0} max={100} value={0} low={t.soft} high={t.hard} /></ToyBox>
+<script>import '../toys/shafts';</script>

@@ -1,0 +1,25 @@
+---
+/** The robot, and a lens that shows what turns inside it. The lens follows the pointer; left alone it visits the four mechanisms. The labels lead to their lessons. */
+import film from '../assets/robot/inside.mp4?url';
+import filmSmall from '../assets/robot/inside-s.mp4?url';
+import poster from '../assets/robot/inside.webp?url';
+import spots from '../assets/robot/spots.json';
+import { strings } from '../i18n';
+import Picture from './Picture.astro';
+const lang = Astro.currentLocale, t = strings(lang, 'inside');
+// where each label's line starts, on the same 0 to 100 scale as the picture
+const from = { turret: [6, 22], flywheel: [96, 14], intake: [2, 62], wheels: [99, 60] } as const, keys = ['intake', 'turret', 'flywheel', 'wheels'] as const;
+---
+<section class="hero">
+  <div class="hero__text"><slot /></div>
+  <robot-lens class="lens" style={`--x:${spots.intake[0] * 100}%;--y:${spots.intake[1] * 100}%`}>
+    <div class="lens__view">
+    <Picture name="shell" alt={t.alt} class="lens__shell" sizes="(max-width: 900px) 100vw, 700px" eager />
+    <svg class="lens__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{keys.map((k) => <line data-line={k} x1={from[k][0]} y1={from[k][1]} x2={spots[k][0] * 100} y2={spots[k][1] * 100} vector-effect="non-scaling-stroke" />)}</svg>
+    <video class="lens__inside" data-src={film} data-small={filmSmall} poster={poster} muted loop playsinline preload="none" width="1600" height="1326" aria-hidden="true" disablepictureinpicture></video>
+    <span class="lens__ring" aria-hidden="true"></span>
+    </div>
+    <ul class="lens__labels">{keys.map((k) => <li class={`at-${k}`}><a href={`/${lang}/robot/${t.parts[k][2]}`} data-part={k} data-x={spots[k][0]} data-y={spots[k][1]}><b>{t.parts[k][0]}</b><span>{t.parts[k][1]}</span></a></li>)}</ul>
+  </robot-lens>
+</section>
+<script>import '../scripts/robot-lens';</script>

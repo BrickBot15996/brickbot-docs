@@ -1,0 +1,39 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Cover from '../../../components/Cover.astro';
+import Step from '../../../components/Step.astro';
+import Visual from '../../../components/Visual.astro';
+import { strings } from '../../../i18n';
+import { dives } from '../../../lib/dives';
+import { LANGS, courses, lessonsOf, written } from '../../../lib/courses';
+export async function getStaticPaths() {
+  return (await Promise.all(LANGS.map(async (lang) => {
+    const done = await written(lang);
+    return courses(lang).flatMap((course) => lessonsOf(course).map((place, i, all) => ({ params: { lang, course: course.id, lesson: place.lesson.slug }, props: { place, page: done.get(`${course.id}/${place.lesson.slug}`), before: all[i - 1]?.lesson, after: all[i + 1]?.lesson } })));
+  }))).flat();
+}
+const { place: { course, stage, lesson }, page, before, after } = Astro.props, lang = Astro.currentLocale!, t = strings(lang, 'ui'), at = (slug: string) => `/${lang}/${course.id}/${slug}`;
+const deep = (await dives(lang)).filter((d) => d.data.from.includes(`${course.id}/${lesson.slug}`)), later = lesson.deeper.filter((d) => !deep.some((x) => x.data.title === d.title)), soon = strings(lang, 'deep').soon;
+const Content = page && (await render(page)).Content;
+if (!page && !lesson.parts.length) throw new Error(`The lesson "${lesson.slug}" (${course.id}) has no parts in its outline and no .mdx file.`);
+---
+<Base title={lesson.title} description={page?.data.description ?? lesson.summary} course={course.id}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={`/${lang}/${course.id}`}>{course.title}</a><a href={`/${lang}/${course.id}#${stage.id}`}>{stage.title}</a></nav>
+  {Content ? <Content /> : <>
+    <div class="intro intro--lesson"><div class="intro__text"><h1>{lesson.title}</h1><p>{lesson.summary}</p></div>{lesson.cover !== 'none' && <Cover name={lesson.cover} />}</div>
+    <p class="notice">{t.outline} <a href={`/${lang}/plan`}>{t.outlineLink}</a></p>
+    {lesson.parts.map((p) => <Step id={p.id} title={p.title}><p>{p.text}</p><div slot="toy" class="visuals">{p.visuals.map((v) => <Visual visual={v} />)}</div></Step>)}
+  </>}
+  {deep.length + later.length > 0 && <section class="deeper"><h2>{t.deeper}</h2><ul>{deep.map((d) => <li><b><a href={`/${lang}/deep/${d.slug}`}>{d.data.title}</a></b><span>{d.data.description}</span></li>)}{later.map((d) => <li><b>{d.title}</b><span>{d.text} <small>({soon})</small></span></li>)}</ul></section>}
+  <nav class="turn" aria-label={`${t.prev}, ${t.next}`} data-id={`${course.id}/${lesson.slug}`} data-title={lesson.title}>
+    {before && <a class="turn__back" href={at(before.slug)} rel="prev"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7" /></svg><span class="sr-only">{t.prev}: </span>{before.title}</a>}
+    <a class="turn__next" href={after ? at(after.slug) : `/${lang}/${course.id}`} rel={after ? 'next' : undefined}><span><small>{after ? t.next : t.done}</small>{after ? after.title : t.courseEnd}</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7" /></svg></a>
+  </nav>
+</Base>
+<script>
+  import { finish, visit } from '../../../scripts/progress';
+  const nav = document.querySelector<HTMLElement>('.turn')!;
+  visit(location.pathname, nav.dataset.title!);
+  nav.querySelector('.turn__next')!.addEventListener('click', () => finish(nav.dataset.id!));
+</script>

@@ -1,0 +1,8 @@
+---
+import ToyBox from './ToyBox.astro';
+import Slider from './Slider.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'round');
+---
+<ToyBox tag="sharp-round" t={t} view="-20 -12 200 134"><defs slot="scene"><radialGradient id="stress"><stop offset="0" stop-color="#ff5b6e" /><stop offset=".35" stop-color="#ff9a3c" stop-opacity=".8" /><stop offset="1" stop-color="#ffec17" stop-opacity="0" /></radialGradient></defs><Slider name="r" label={t.radius} min={0} max={20} value={0} low={t.sharp} high={t.rounded} out="r" /></ToyBox>
+<script>import '../toys/part-studios';</script>

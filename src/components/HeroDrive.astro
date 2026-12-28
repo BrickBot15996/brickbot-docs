@@ -1,0 +1,9 @@
+---
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'drive');
+---
+<hero-drive data-t={JSON.stringify(t)}>
+  <div class="toy__scene--parts"><canvas data-ref="parts" aria-hidden="true"></canvas>
+    <svg viewBox="0 0 150 106" role="img" aria-label={t.label}><g class="grab">{[0, 1, 2, 3].map(() => <circle class="hit" data-ref="gear" />)}</g></svg></div>
+</hero-drive>
+<script>import '../toys/drive';</script>

@@ -1,0 +1,30 @@
+---
+import { strings } from '../i18n';
+import { beltTeeth, loop, pitchRadius, type Loop } from '../lib/geom';
+import { cap, innerWalls, outerWalls } from '../lib/solid';
+const t = strings(Astro.currentLocale, 'name');
+// a 45-tooth belt lying round two 15-tooth pulleys, drawn as a ring
+const P = 15, N = 45, r = pitchRadius(15, P), d = ((N - 15) * P) / 2;
+const ring = (l: Loop, off: number) => Array.from({ length: 180 }, (_, i) => { const p = l.at((i / 180) * l.length); return [p.x + p.nx * off, p.y + p.ny * off] as const; });
+const l = loop(-d / 2, 0, r, d / 2, 0, r);
+const toothed = beltTeeth(l, N, 0.5, 6).split('Z').filter(Boolean).flatMap((s) => s.slice(1).split('L').map((p) => p.split(' ').map(Number) as unknown as readonly [number, number]));
+const belt = { outline: ring(l, 4), holes: [toothed], z0: -45, z1: 45, color: '#a3203f' };
+const front = (pts: readonly (readonly [number, number])[], close = true) => cap({ outline: pts, z0: 45, z1: 45, color: '#000000' }).match(/ d="([^"]+)"/)![1].replace(close ? '' : 'Z', '');
+const top = [...belt.outline].sort((a, b) => a[1] - b[1] || a[0] - b[0])[0];
+const at = (x: number, y: number, z: number) => cap({ outline: [[x, y]], z0: z, z1: z, color: '#000000' }).match(/ d="M([^Z]+)Z/)![1];
+const tooth = (k: number) => { const p = l.at((k + 0.5) * P); return [p.x + p.nx * 4, p.y + p.ny * 4] as const; };
+const near = Math.round(l.s2 / P) - 7, [a, b] = [tooth(near), tooth(near + 1)];
+---
+<belt-name class="toy" data-t={JSON.stringify(t)}>
+  <div class="toy__scene"><svg viewBox="-160 -84 320 172" role="img" aria-label={t.label}>
+    <Fragment set:html={innerWalls(belt) + outerWalls(belt) + cap(belt)} />
+    <path class="lit" data-for="length" d={front(ring(l, 4))} />
+    <path class="lit" data-for="pitch" d={`M${at(a[0], a[1] + 1, 45)}L${at(a[0], a[1] - 16, 45)}M${at(b[0], b[1] + 1, 45)}L${at(b[0], b[1] - 16, 45)}M${at(a[0], a[1] - 11, 45)}L${at(b[0], b[1] - 11, 45)}`} />
+    <path class="lit" data-for="width" d={`M${at(d / 2, top[1], -45)}L${at(d / 2, top[1], 45)}`} />
+  </svg></div>
+  <fieldset class="name"><legend>{t.legend}</legend>
+    {([['length', '225'], ['pitch', '5M'], ['width', '15']] as const).map(([part, text], i) => <><label><input type="radio" name="belt-part" data-name="part" value={part} checked={i === 0} /><span>{text}</span></label>{i < 2 && <span aria-hidden="true">-</span>}</>)}
+  </fieldset>
+  <p class="toy__status" data-ref="status" aria-live="polite"></p>
+</belt-name>
+<script>import '../toys/belt-profile';</script>

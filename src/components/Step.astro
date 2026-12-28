@@ -1,0 +1,21 @@
+---
+/**
+ * One part of a lesson: a heading, a line or two, something to play with, and what to remember.
+ * `more` holds the folds.
+ *   <Step id="spin" title="Spin it"> text  <GearTrain slot="toy" />  <p slot="remember">…</p> </Step>
+ */
+import { strings } from '../i18n';
+interface Props { id: string; title: string }
+const { id, title } = Astro.props, t = strings(Astro.currentLocale, 'ui');
+---
+<section class="step" id={id} aria-labelledby={`${id}-h`}>
+  <div class="step__text">
+    <h2 id={`${id}-h`}>{title}
+      <a class="step__link" href={`#${id}`} aria-label={t.copy} title={t.copy} data-copied={t.copied}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12 18.4" /></svg></a>
+    </h2>
+    <slot />
+  </div>
+  <div class="step__toy"><slot name="toy" /></div>
+  {Astro.slots.has('more') && <div class="step__more"><slot name="more" /></div>}
+  {Astro.slots.has('remember') && <div class="step__remember"><slot name="remember" /></div>}
+</section>

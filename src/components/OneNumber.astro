@@ -1,0 +1,9 @@
+---
+import ToyBox from './ToyBox.astro';
+import Segmented from './Segmented.astro';
+import Slider from './Slider.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'number');
+---
+<ToyBox tag="one-number" t={t} view="-14 -60 178 106" two><Slider name="w" label={t.width} min={60} max={140} step={2} value={100} low={t.short} high={t.long} out="w" /><Segmented name="from" legend={t.from} value="left" options={[{ value: 'left', label: t.left, note: t.leftN }, { value: 'edge', label: t.edge, note: t.edgeN }]} /></ToyBox>
+<script>import '../toys/sketches';</script>

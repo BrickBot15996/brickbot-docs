@@ -1,0 +1,12 @@
+---
+/** The big picture beside a course or lesson title. `name` comes from the course outline. */
+import Picture from './Picture.astro';
+import Pages from './Pages.astro';
+import Brick from './Brick.astro';
+import DriveFilm from './DriveFilm.astro';
+interface Props { name: string }
+const { name } = Astro.props, renders = { hero: 'hero', panels: 'cover-panels', cad: 'cover-cad', wheel: 'cover-wheel', shooter: 'cover-shooter', intake: 'cover-intake', plan: 'cover-plan', plates: 'cover-plates', wiring: 'cover-wiring' } as const;
+const render = renders[name as keyof typeof renders];
+if (!render && !['pages', 'brick', 'top'].includes(name)) throw new Error(`There is no cover called "${name}". Use one of: ${Object.keys(renders).join(', ')}, pages, brick, top.`);
+---
+<div class:list={['cover', `cover--${name}`]}>{render ? <Picture name={render} sizes="(max-width: 900px) 100vw, 640px" eager /> : name === 'pages' ? <Pages /> : name === 'brick' ? <Brick /> : <DriveFilm />}</div>

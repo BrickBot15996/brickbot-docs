@@ -1,0 +1,19 @@
+---
+import Slider from './Slider.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'tension');
+---
+<belt-tension class="toy" data-t={JSON.stringify(t)}>
+  <div class="toy__scene"><svg viewBox="0 0 530 240" role="img" aria-label={t.label}>
+    <g class="gear" data-role="drive" data-ref="wheel"><path fill-rule="evenodd" /><g data-ref="line"><path class="mark-line" d="M16 0H44" /></g></g>
+    <g class="gear" data-role="last" data-ref="wheel"><path fill-rule="evenodd" /><g data-ref="line"><path class="mark-line" d="M16 0H44" /></g></g>
+    <g class="belt"><path class="belt__band" data-ref="band" style="--w: 8" /><path class="belt__teeth" data-ref="teeth" /></g>
+  </svg></div>
+  <p class="toy__status" data-ref="status" aria-live="polite"></p>
+  <div class="toy__controls toy__controls--tension">
+    <Slider name="tension" label={t.slider} min={0} max={100} value={10} low={t.slack} high={t.stiff} />
+    <div class="meter"><span>{t.waste}</span><b data-ref="wasteOut"></b><i data-ref="waste"></i></div>
+    <div class="buttons"><button class="btn btn--primary btn--sm" type="button" data-ref="hit">{t.hit}</button><button class="btn btn--ghost btn--sm" type="button" data-ref="fix" hidden>{t.fix}</button></div>
+  </div>
+</belt-tension>
+<script>import '../toys/belt-tension';</script>

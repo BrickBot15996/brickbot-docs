@@ -1,0 +1,13 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { strings } from '../../../i18n';
+import { LANGS } from '../../../lib/courses';
+import { dives } from '../../../lib/dives';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.currentLocale!, t = strings(lang, 'deep'), all = await dives(lang), topics = [...new Set(all.map((d) => d.data.topic))].sort();
+---
+<Base title={t.title} description={t.lead}>
+  <div class="dives"><h1>{t.title}</h1><p class="dives__lead">{t.lead}</p>
+    {topics.map((topic) => <section><h2>{topic}</h2><ul class="dives__list">{all.filter((d) => d.data.topic === topic).map((d) => <li><a href={`/${lang}/deep/${d.slug}`}><b>{d.data.title}</b><span>{d.data.description}</span></a></li>)}</ul></section>)}
+  </div>
+</Base>

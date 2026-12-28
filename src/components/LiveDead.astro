@@ -1,0 +1,7 @@
+---
+import ToyBox from './ToyBox.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'axle');
+---
+<ToyBox tag="live-dead" t={t} view="-104 -48 208 112" />
+<script>import '../toys/shafts';</script>

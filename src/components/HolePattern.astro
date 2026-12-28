@@ -1,0 +1,8 @@
+---
+import ToyBox from './ToyBox.astro';
+import Slider from './Slider.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'pattern');
+---
+<ToyBox tag="hole-pattern" t={t} view="-10 -30 188 66" two><Slider name="n" label={t.count} min={1} max={20} value={1} low="1" high="20" out="n" /><Slider name="d" label={t.dist} min={4} max={16} value={6} low="4 mm" high="16 mm" out="d" /></ToyBox>
+<script>import '../toys/part-studios';</script>

@@ -1,0 +1,5 @@
+---
+/** A "why?" inside a lesson: closed until tapped, a few sentences at most. Anything longer is a deep dive (src/content/dives). */
+interface Props { q: string }
+---
+<details class="fold"><summary>{Astro.props.q}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><div class="fold__text"><slot /></div></details>

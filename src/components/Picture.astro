@@ -1,0 +1,8 @@
+---
+/** A render from src/assets/robot, in two sizes. */
+import sizes from '../assets/robot/sizes.json';
+interface Props { name: keyof typeof sizes; alt?: string; sizes?: string; class?: string; eager?: boolean }
+const files = import.meta.glob<string>('../assets/robot/*.webp', { query: '?url', import: 'default', eager: true });
+const { name, alt = '', sizes: want = '100vw', class: cls, eager } = Astro.props, [w, h] = sizes[name] as [number, number], url = (n: string) => files[`../assets/robot/${n}.webp`]!;
+---
+<img class={cls} src={url(name)} srcset={`${url(`${name}-s`)} ${Math.round(w / 2)}w, ${url(name)} ${w}w`} sizes={want} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />

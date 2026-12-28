@@ -1,0 +1,8 @@
+---
+import ToyBox from './ToyBox.astro';
+import Slider from './Slider.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'wheelApart');
+---
+<ToyBox tag="wheel-apart" t={t} view="-105 -62 210 124" two hint={t.hint}><Slider name="open" label={t.slider} min={0} max={100} value={0} low={t.shut} high={t.open} /><div class="chips" role="group" aria-label={t.parts}>{(['wheel', 'hub', 'shaft', 'spacer', 'bearing', 'collar', 'plate'] as const).map((n) => <button type="button" data-part={n} aria-pressed="false">{t[`n_${n}`]}</button>)}</div></ToyBox>
+<script>import '../toys/shafts';</script>

@@ -1,0 +1,9 @@
+---
+/** Inside a written lesson: a visual from the outline that still waits for something from the team. `title` is the visual's title there. */
+import Visual from './Visual.astro';
+import { courses } from '../lib/courses';
+interface Props { title: string }
+const { title } = Astro.props, v = courses(Astro.currentLocale).flatMap((c) => c.stages.flatMap((s) => s.lessons.flatMap((l) => l.parts.flatMap((p) => p.visuals)))).find((x) => x.title === title);
+if (!v) throw new Error(`No outline has a visual called "${title}"`);
+---
+<Visual visual={v} />

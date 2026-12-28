@@ -1,0 +1,25 @@
+---
+/** The brick from the lifting lesson, now with opinions. Its eyes follow the pointer. */
+import info from '../assets/parts/parts.json';
+import src from '../assets/parts/brick15.webp?url';
+interface Props { says?: string[] }
+const { says = [] } = Astro.props, { mm, high } = info.brick15;
+---
+<brick-guide class="brick" data-says={says.length > 1 ? JSON.stringify(says) : undefined}>
+  {says.length > 0 && <p class="brick__says" aria-hidden="true"><span>{says[0]}</span></p>}
+  <svg viewBox={`0 0 ${mm * 10} ${high * 10}`} aria-hidden="true"><image href={src} width={mm * 10} height={high * 10} />
+    <g transform={`translate(${mm * 5} 215)`}>{[-52, 52].map((x) => <g transform={`translate(${x} 0)`}><circle class="brick__eye" r="42" /><circle class="brick__pupil" r="21" /></g>)}</g></svg>
+</brick-guide>
+<script>
+  import { still } from '../lib/toy';
+  const all = new Set<HTMLElement>();
+  addEventListener('pointermove', (e) => { for (const el of all) { const r = el.getBoundingClientRect(), dx = e.clientX - r.x - r.width / 2, dy = e.clientY - r.y - r.height * 0.5, k = 17 / Math.max(120, Math.hypot(dx, dy)); el.style.setProperty('--look', `${(dx * k).toFixed(1)}px ${(dy * k).toFixed(1)}px`); } }, { passive: true });
+  customElements.define('brick-guide', class extends HTMLElement {
+    connectedCallback() {
+      all.add(this); const says: string[] = JSON.parse(this.dataset.says ?? '[]'), bubble = this.querySelector<HTMLElement>('.brick__says span'); let i = 0, seen = false;
+      if (!bubble || !says.length || still.matches) return;
+      new IntersectionObserver(([e]) => { seen = e!.isIntersecting; }).observe(this);
+      setInterval(() => { if (!seen || document.hidden) return; bubble.dataset.out = ''; setTimeout(() => { bubble.textContent = says[i = (i + 1) % says.length]!; delete bubble.dataset.out; }, 220); }, 3200);
+    }
+  });
+</script>

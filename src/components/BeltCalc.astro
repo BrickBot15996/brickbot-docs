@@ -1,0 +1,14 @@
+---
+import Segmented from './Segmented.astro';
+import Slider from './Slider.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'beltCalc');
+---
+<belt-calc class="toy" data-t={JSON.stringify(t)} aria-label={t.label} role="group">
+  <div class="calc"><Segmented name="pitch" legend={t.pitch} value="5" options={['2', '3', '5'].map((v) => ({ value: v, label: `${v} mm` }))} />
+    <Slider name="a" label={t.a} min={10} max={80} value={20} low="10" high="80" out="aOut" /><Slider name="b" label={t.b} min={10} max={80} value={40} low="10" high="80" out="bOut" /></div>
+  <Slider name="want" label={t.want} min={20} max={400} value={120} low="20 mm" high="400 mm" out="wantOut" />
+  <table class="calc__out"><thead><tr><th>{t.teeth}</th><th>{t.length}</th><th>{t.dist}</th><th>{t.off}</th></tr></thead><tbody data-ref="rows"></tbody></table>
+  <p class="toy__status" data-ref="status" aria-live="polite"></p>
+</belt-calc>
+<script>import '../toys/belt-calc';</script>

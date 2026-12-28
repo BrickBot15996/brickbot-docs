@@ -1,0 +1,30 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Cover from '../../../components/Cover.astro';
+import Picture from '../../../components/Picture.astro';
+import { strings } from '../../../i18n';
+import { LANGS, courses, lessonsOf, written } from '../../../lib/courses';
+export const getStaticPaths = () => LANGS.flatMap((lang) => courses(lang).map((course) => ({ params: { lang, course: course.id }, props: { course } })));
+const { course } = Astro.props, lang = Astro.currentLocale!, t = strings(lang, 'ui'), first = course.stages[0]!.lessons[0]!, ready = await written(lang), total = lessonsOf(course).length;
+const pictures = { cad: 'cover-cad', wheel: 'cover-wheel', shooter: 'cover-shooter', intake: 'cover-intake', plan: 'cover-plan', plates: 'cover-plates', wiring: 'cover-wiring', panels: 'cover-panels', hero: 'hero' } as const;
+const illustrated = course.id === 'robot';
+---
+<Base title={course.title} description={course.text} course={course.id}>
+  <div class="intro intro--course"><div class="intro__text"><h1>{course.title}</h1><p>{course.text}</p>
+    <p class="intro__go"><a class="btn btn--primary" href={`/${lang}/${course.id}/${first.slug}`}>{t.start}<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7" /></svg></a><span>{t.lessons.replace('{n}', String(total))}</span></p></div><Cover name={course.cover} /></div>
+  <ol class:list={['road', illustrated && 'road--art']}>
+    {course.stages.map((s, i) => <li class="stage" id={s.id}>
+      <div class="stage__head">{illustrated && <Picture name={pictures[s.cover as keyof typeof pictures]} sizes="(max-width: 900px) 92vw, 440px" />}<h2><span class="stage__no">{i + 1}</span>{s.title}</h2><p>{s.text}</p></div>
+      <div class="stage__list">
+        {[s.lessons.filter((l) => !l.extra), s.lessons.filter((l) => l.extra)].map((list, k) => list.length > 0 && <>
+          {k === 1 && <h3>{s.extra}</h3>}
+          <ul>{list.map((l) => <li><a href={`/${lang}/${course.id}/${l.slug}`} data-id={`${course.id}/${l.slug}`}><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span><b><span class="stage__name">{l.title}</span>{ready.has(`${course.id}/${l.slug}`) && <em>{t.demo}</em>}</b><span>{l.summary}</span></a></li>)}</ul>
+        </>)}
+        <p class="stage__finish"><b>{t.finish}:</b> {s.finish.replace(/^You/, 'you')}</p>
+      </div>
+    </li>)}
+  </ol>
+</Base>
+<script is:inline define:vars={{ done: t.done }}>
+  try { for (const id of JSON.parse(localStorage.getItem('brickdocs') ?? '{}').done ?? []) { const a = document.querySelector(`[data-id="${CSS.escape(id)}"]`); if (a) { a.dataset.done = ''; a.setAttribute('aria-description', done); } } } catch { /* nothing remembered */ }
+</script>

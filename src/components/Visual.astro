@@ -1,0 +1,20 @@
+---
+/** Stands in for a visual that hasn't been built yet: what kind it is, what it does, and what it needs. With `demo`, the real thing is already here. */
+import type { Visual } from '../lib/outline';
+import { strings } from '../i18n';
+import LiftLab from './LiftLab.astro';
+import PathDrive from './PathDrive.astro';
+import KindArt from './KindArt.astro';
+interface Props { visual: Visual }
+const { visual: v } = Astro.props, t = strings(Astro.currentLocale, 'ui'), kinds = strings(Astro.currentLocale, 'kinds');
+const demos = { lift: LiftLab, path: PathDrive }, Demo = v.demo ? demos[v.demo as keyof typeof demos] : undefined;
+if (v.demo && !Demo) throw new Error(`There is no demo called "${v.demo}" (${v.title})`);
+---
+{Demo ? <Demo /> : (
+  <div class="ghost" data-kind={v.kind}>
+    <KindArt kind={v.kind} />
+    <div class="ghost__text"><h3>{v.title}</h3><p>{v.does}</p></div>
+    <dl><div><dt class="sr-only">Kind</dt><dd class="ghost__kind"><KindArt kind={v.kind} small />{kinds[v.kind]}</dd></div>
+      {v.needs && <div class="ghost__needs"><dt>{t.needs}</dt><dd>{v.needs}</dd></div>}</dl>
+  </div>
+)}

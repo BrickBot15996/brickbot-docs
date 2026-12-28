@@ -1,0 +1,44 @@
+---
+import '../styles/base.css';
+import '../styles/lesson.css';
+import '../styles/toys.css';
+import '../styles/site.css';
+import Search from '../components/Search.astro';
+import { strings } from '../i18n';
+import { courses } from '../lib/courses';
+interface Props { title: string; description: string; course?: string; home?: boolean }
+const { title, description, course, home } = Astro.props, lang = Astro.currentLocale ?? 'en', t = strings(lang, 'ui');
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{home ? `BrickDocs | ${title}` : `${title} | BrickDocs`}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="canonical" href={new URL(Astro.url.pathname.replace(/\/$/, ''), Astro.site)} />
+    <link rel="icon" href="/brand/brickdocs-icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/anek-latin-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body class:list={{ home }}>
+    <a class="skip-link" href="#content">{t.skip}</a>
+    <header class="top">
+      <a href={`/${lang}`} class="top__brand" aria-label={t.home}><img src="/brand/brickdocs-icon.svg" alt="" width="23" height="26" />BrickDocs</a>
+      <nav class="top__nav" aria-label={t.courses}>{courses(lang).map((c) => <a href={`/${lang}/${c.id}`} aria-current={c.id === course ? 'true' : undefined}>{c.title}</a>)}</nav>
+      {home ? <a class="btn btn--primary top__start" href={`/${lang}/robot`}>{strings(lang, 'home').start}<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7" /></svg></a> : <Search />}
+    </header>
+    <main id="content"><slot /></main>
+    <footer class="foot"><p>{t.madeBy}</p><nav><a href={`/${lang}/deep`}>{t.deep}</a><a href={`/${lang}/plan`}>{t.plan}</a><a href="https://brickbot.ro">{t.website}</a></nav></footer>
+    <script>
+      // The link beside each heading copies the address of that part, to share it.
+      document.addEventListener('click', async (e) => {
+        const a = (e.target as Element).closest<HTMLAnchorElement>('.step__link');
+        if (!a || !navigator.clipboard) return;
+        try { await navigator.clipboard.writeText(a.href); } catch { return; }
+        a.dataset.done = ''; setTimeout(() => delete a.dataset.done, 1600);
+      });
+    </script>
+  </body>
+</html>

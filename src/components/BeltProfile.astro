@@ -1,0 +1,15 @@
+---
+import Segmented from './Segmented.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'profile');
+const kinds = [{ value: 'gt2', label: 'GT2', note: '2 mm' }, { value: 'gt3', label: 'GT2', note: '3 mm' }, { value: 'htd3', label: 'HTD', note: '3 mm' }, { value: 'htd5', label: 'HTD', note: '5 mm' }];
+---
+<belt-profile class="toy" data-t={JSON.stringify(t)}>
+  <div class="toy__scene toy__scene--bleed"><svg viewBox="0 0 640 230" role="img" aria-label={t.label}>
+    <path class="metal" data-ref="pulley" />
+    <g data-ref="beltGroup"><path class="rubber" data-ref="belt" /><path class="cords" data-ref="cords" /><path class="dim" data-ref="dim" /><text class="dim-text" y="26" data-ref="dimText"></text></g>
+  </svg></div>
+  <p class="toy__status" data-ref="status" aria-live="polite"></p>
+  <div class="toy__controls toy__controls--two"><Segmented name="belt" legend={t.belt} value="htd5" options={kinds} /><Segmented name="pulley" legend={t.pulley} value="htd5" options={kinds} /></div>
+</belt-profile>
+<script>import '../toys/belt-profile';</script>

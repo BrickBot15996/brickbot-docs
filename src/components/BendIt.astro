@@ -1,0 +1,9 @@
+---
+import ToyBox from './ToyBox.astro';
+import Slider from './Slider.astro';
+import Segmented from './Segmented.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'bend');
+---
+<ToyBox tag="bend-it" t={t} view="-92 -44 214 146" two><Slider name="kg" label={t.weight} min={0} max={20} value={0} low={t.kg0} high={t.kg1} out="kg" /><Segmented name="way" legend={t.way} value="flat" options={[{ value: 'flat', label: t.onFlat }, { value: 'edge', label: t.onEdge }]} /></ToyBox>
+<script>import '../toys/structure';</script>

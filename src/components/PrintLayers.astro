@@ -1,0 +1,8 @@
+---
+import ToyBox from './ToyBox.astro';
+import Slider from './Slider.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'layers');
+---
+<ToyBox tag="print-layers" t={t} view="-30 -21 60 42"><Slider name="n" label={t.layer} min={1} max={20} value={1} low={t.bed} high={t.top} out="n" /></ToyBox>
+<script>import '../toys/first-part';</script>

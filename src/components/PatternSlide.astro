@@ -1,0 +1,7 @@
+---
+import ToyBox from './ToyBox.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'slide');
+---
+<ToyBox tag="pattern-slide" t={t} view="-12 -26 192 88" hint={t.hint} />
+<script>import '../toys/structure';</script>

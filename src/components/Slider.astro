@@ -1,0 +1,9 @@
+---
+interface Props { name: string; label: string; min: number; max: number; value: number; step?: number; low: string; high: string; inputRef?: string; out?: string }
+const { name, label, min, max, value, step = 1, low, high, inputRef, out } = Astro.props;
+---
+<label class="slider">
+  <span class="slider__top"><span>{label}</span>{out && <output data-ref={out}></output>}</span>
+  <input type="range" data-name={name} data-ref={inputRef} min={min} max={max} step={step} value={value} autocomplete="off" />
+  <span class="slider__ends" aria-hidden="true"><span>{low}</span><span>{high}</span></span>
+</label>

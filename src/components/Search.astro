@@ -1,0 +1,15 @@
+---
+import { strings } from '../i18n';
+interface Props { big?: boolean }
+const { big } = Astro.props, t = strings(Astro.currentLocale, 'ui'), { nothing, nothingTip, searchDown, results } = t;
+---
+<site-search class:list={['search', big && 'search--big']} data-main role="search" data-t={JSON.stringify({ nothing, nothingTip, searchDown, results })}>
+  <label><span class="sr-only">{t.searchLabel}</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+    <input type="text" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder={big ? t.searchHint : t.searchShort} role="combobox" aria-expanded="false" aria-autocomplete="list" />
+    <kbd aria-hidden="true">/</kbd></label>
+  <div class="search__list" role="listbox" aria-label={t.results} hidden></div>
+  <p class="search__none" hidden><b></b><span></span></p>
+  <span class="sr-only" aria-live="polite"></span>
+</site-search>
+<script>import '../scripts/search';</script>

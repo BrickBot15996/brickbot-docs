@@ -1,0 +1,236 @@
+# programming | Program it | From an empty laptop to a robot that drives, aims and scores by itself. | top
+== setup | Get set up | From nothing to code running on the robot. | cad | You will press a button on your laptop and see the robot react.
+-- install | Install everything | Android Studio, the quickstart and a phone-sized robot computer.
+## The tools
+Lists what to install, and what each program is for.
+[explore] What talks to what :: Laptop, Control Hub, Driver Station and gamepad, with the connections between them. Tap one to see its job.
+## Get the quickstart
+Shows how to clone the team's quickstart and open it.
+[watch] Clone, open, wait for Gradle :: The clicks in order, with the usual error messages and their fixes. {needs: screenshots from one installation}
+-- the-project | Find your way around the project | Lots of folders, and you will only touch two of them.
+## Two folders that matter
+Shows where the season's code lives, and where the quickstart framework lives.
+[explore] The project, unfolded :: The real folder tree. Folders you write in are lit, and the rest say why you leave them alone.
+## Shared code, season code
+Explains why the quickstart only gets fixes that help every season.
+[play] Where does it go? :: Sort ten pieces of code into the right folder.
+-- first-deploy | Run it on the robot | Connect, press run, see it move.
+## Connect to the Control Hub
+Covers Wi-Fi, cable and the first upload.
+[watch] From laptop to robot :: The code travels from the laptop to the hub, then shows up in the Driver Station.
+## The names must match
+Explains the robot configuration and why one wrong letter crashes the program.
+[fix] It can't find the motor :: The code and the configuration side by side. Find the name that doesn't match.
+-- git | Work together with Git | Four people, one code, nothing lost.
+## Branch, commit, push
+Explains the few commands we use every day.
+[play] Move the branches :: A small tree of commits. Press the commands and see what each one does to it.
+## When two people change the same line
+Shows how to solve a merge conflict calmly.
+[fix] Both of you were right :: A real-looking conflict in a constants file. Choose what stays.
+== java | Just enough Java | Only what you need to read and write robot code. | cad | You will be able to read any file in the robot's code and say roughly what it does.
+-- values-and-decisions | Values and decisions | Remember a number, ask a question, do something.
+## Variables
+Explains numbers, true or false, and text with values from the robot.
+[code] Change it, see it :: Edit a number in the code and the motor next to it turns at that power.
+## If and else
+Shows how code chooses, using a sensor.
+[code] If there is a ball :: Drop a ball in front of the sensor and watch which line runs.
+-- methods-and-classes | Methods and classes | Give a name to a job, and to a thing.
+## Methods
+Explains methods as jobs with a name and inputs.
+[code] Teach it a trick :: Put three lines in one method, then call it from two places.
+## Classes and objects
+Explains a class as the drawing and the object as the part.
+[compare] One drawing, four motors :: One motor class and the four motors of the drivetrain made from it.
+-- enums-and-lambdas | Enums and lambdas | Two bits of Java our code uses everywhere.
+## States with a name
+Shows why IntakeState.REVERSE is better than the number 2.
+[code] On, off, feed, reverse :: Switch the state and watch both the rollers and the highlighted line.
+## Code you hand over
+Explains the () -> arrow as "do this later".
+[code] Now or later :: Run the same line directly and through a command, and see when each one happens.
+== opmodes | Your first OpMode | A program the drivers can start. | hero | You will drive a motor from the gamepad.
+-- life-of-an-opmode | The life of an OpMode | Init, start, loop, stop.
+## Four moments
+Explains onInit, initLoop, onStart and run in our BrickOpMode.
+[play] Press init, press start :: A Driver Station with buttons. Each press lights up the method that runs, over and over for the loop.
+## What the quickstart does for you
+Shows what runs around your code in every loop.
+[explore] Inside one loop :: One loop as a ring: commands, subsystems, updatables, cache, bindings. Slow it down and follow it.
+-- never-wait | Never make the loop wait | The rule that saves you the most trouble.
+## Why sleep() is forbidden
+Shows how one waiting line freezes the whole robot.
+[fix] The robot froze :: Drive while the intake code sleeps for a second. Remove the sleep and drive again.
+## Fast loops
+Explains what makes a loop slow, and how reading all sensors at once helps.
+[play] Count the loops :: Add reads and writes and watch the loop rate drop, then turn on bulk reading.
+-- gamepad | The gamepad | Sticks, triggers and buttons turned into actions.
+## Bindings
+Shows how our Bindings class keeps all controls in one place.
+[code] Press it :: Connect a real gamepad, or use the one on screen, and see the values change in the code.
+## Held or just pressed
+Explains the difference between holding a button and pressing it once.
+[fix] It fires sixty times :: One press shoots again and again. Change one word to fix it.
+== hardware | Talk to the hardware | Motors, servos and sensors, through our own wrappers. | wiring | You will make each device on the robot move or answer on its own.
+-- motors | Motors | Power, direction, brake and encoders.
+## Set the power
+Covers power, direction and what the motor does at zero.
+[code] Brake or coast :: Cut the power at full speed and see how far the robot rolls in each mode.
+## Read the encoder
+Explains ticks, position and speed.
+[play] Count the ticks :: Turn the wheel by hand and watch the ticks and the distance.
+## Small changes get skipped
+Explains why BrickMotor ignores tiny changes, and when to lower that limit.
+[play] It ignores me :: Move the power slider slowly and see which writes reach the motor.
+-- servos | Servos | Positions between 0 and 1, and the limits you must not cross.
+## Find the positions
+Shows the safe way to find the open and closed position.
+[play] A little at a time :: Move a claw towards its end stop. Go too far and the servo starts to burn.
+## Two servos, one job
+Explains how the turret's two servos share the load, with a small offset.
+[play] They fight each other :: Two servos on one gear. Find the offset where both rest.
+-- sensors | Sensors | Break beams, encoders and what counts as true.
+## Break beams
+Shows how four beams count the balls in the robot.
+[code] Count to four :: Push balls through the intake and watch the four readings and the counter.
+## Which way is true?
+Explains sensors that read the opposite of what you expect.
+[fix] Always full :: The intake thinks it's full when it's empty. Find the setting that's backwards.
+== subsystems | Subsystems | One class for each mechanism. | intake | You will write the intake of a real robot.
+-- read-compute-write | Read, compute, write | The three steps of every mechanism, in every loop.
+## Three steps
+Explains why sensors, thinking and motors stay apart.
+[watch] One loop of the intake :: A ball arrives, read sees it, compute decides, write stops the motor, with the code next to it.
+## RobotHardware
+Shows the one object that holds the whole robot.
+[explore] Who owns what :: The robot as a tree of subsystems and devices. Tap one to jump to its code.
+-- states | Think in states | The mechanism is always in exactly one state.
+## Ask for a state, not for a power
+Explains why buttons change states and never touch motors.
+[play] The intake machine :: States as circles, buttons as arrows. Press the buttons and follow the dot.
+## Four balls and stop
+Builds the real rule: four balls stop the intake and lift the front.
+[code] The full intake :: Feed balls to the real intake code. Break the rule by deleting a line and see what happens.
+-- mecanum-code | Drive a mecanum robot | From two sticks to four motors.
+## Mix the sticks
+Explains how forward, sideways and turn become four powers.
+[code] Four powers :: Move the sticks and see the formula fill with numbers while the robot drives.
+## Robot-centric or field-centric
+Shows both ways to drive, and which one we use.
+[compare] Turn around and push forward :: The same stick, two robots, two very different directions.
+== commands | Commands | Do things in order without making anyone wait. | shooter | You will write the shot: open, wait, feed, close.
+-- what-is-a-command | What a command is | A small job that says when it's done.
+## Asked in every loop
+Explains how the scheduler asks each command whether it has finished.
+[watch] Are you done yet? :: Three commands on a timeline, each asked once per loop until it says yes.
+## The ones we have
+Lists instant, sleep, wait until, timed, loop and conditional commands.
+[explore] Tap to run :: Each command type as a small moving example, with its one-line code.
+-- sequences | One after another, or all at once | Build a routine from small commands.
+## Sequential and parallel
+Shows how groups work and when each one finishes.
+[play] Build the shot :: Drag commands onto a timeline, press run and see the robot shoot, or jam.
+## The real shot
+Reads our shoot() command line by line.
+[code] shoot() :: The code from this season runs step by step next to the stopper, the rollers and the flywheel.
+-- conflicts | When commands fight | Two commands, one motor, one winner.
+## Conflict groups
+Explains how a new command replaces the old one.
+[fix] Shoot and stop at the same time :: Two commands pull the stopper both ways. Put them in one group.
+## The traps
+Lists known traps, such as scheduling from inside a command.
+[fix] Why did it crash? :: Three short pieces of code that look fine. Find the trap in each.
+== control | Get there and stay there | Make mechanisms move exactly, and hold still. | shooter | You will tune a slide and a flywheel.
+-- pdfs | Our controller: PDFS | Four numbers that move a slide to the right height.
+## P: go towards it
+Explains error, and a push that grows with it.
+[play] Only P :: Drag the target. Raise P until the slide is quick, then too far, then shaking.
+## D: slow down in time
+Shows how D takes the bounce away.
+[play] Add some D :: The same slide with the same P. Find the D that stops it without a bounce.
+## F and S: beat gravity and friction
+Explains the push that holds the slide up, and the small kick for the last millimetres.
+[play] Let go :: Turn F off and the slide sinks. Turn it on and it floats.
+-- motion-profiles | Motion profiles | Speed up, cruise, slow down.
+## A plan for the movement
+Explains why a planned move is smoother than a jump.
+[compare] Jump or glide :: The same arm with and without a profile, carrying a full cup.
+-- flywheel-control | Hold the flywheel at speed | Control speed instead of position.
+## Aim for a speed
+Explains the speed controller and the feedforward that does most of the work.
+[play] Hold 1550 :: Fire balls through the flywheel and tune it so the speed comes back in time.
+## Full power when it's far
+Shows how full power below a threshold brings the speed back sooner.
+[compare] With and without :: Two speed graphs through the same four shots.
+-- panels | Tune live with Panels | Change numbers while the robot runs.
+## See and change
+Shows how a constants class appears in Panels, and how graphs help.
+[explore] A tour of Panels :: The real dashboard with spots to tap: fields, graphs, field view, gamepad. {needs: screenshots of Panels with this season's robot}
+## Not at competitions
+Explains why the robot must work the same without the dashboard.
+[play] Switch it off :: Pull the plug on the dashboard and see which code still works.
+== autonomous | Autonomous with Pedro Pathing | The robot plays alone. | plan | You will write an autonomous that scores and parks.
+-- where-am-i | Where am I? | Everything starts with knowing your position.
+## Two wheels and a gyro
+Explains how odometry pods and a heading sensor become a position.
+[play] Dead wheels :: Push the robot around with your finger and see the pods count and the position change.
+## The field has coordinates
+Explains x, y, heading and our starting corner.
+[play] Find the pose :: Drag the robot to a given position, then guess the numbers of the next one.
+## Errors add up
+Shows how small mistakes grow, and how we reset the position.
+[fix] Off by a hand :: After ten cycles the robot misses. Reset the pose at the right moment.
+-- paths | Draw a path | Lines and curves the robot can follow.
+## Lines and curves
+Explains control points with Bézier curves.
+[play] Pull the curve :: Drag the control points and drive the path. The code for it changes as you drag. {demo: path}
+## Which way to face
+Covers constant, changing and path-following heading.
+[compare] Three ways to turn :: The same path three times, each with another heading.
+-- tune-pedro | Tune Pedro Pathing | An hour of tuning saves a week of guessing.
+## In this order
+Lists the tuners and what each one measures.
+[explore] The tuning road :: Every tuner in order, with what the robot will do, how much space it needs and what a good result looks like. {needs: your tuned values and the order you use}
+## Good or bad?
+Shows what a badly tuned robot looks like on the field.
+[fix] Which number is wrong? :: The robot overshoots, wobbles or cuts corners. Match each one with its cause.
+-- full-auto | Put it together | Paths and commands in one routine.
+## Drive and act
+Shows how to start the intake halfway along a path.
+[play] Build an auto :: Put paths and actions on a timeline and watch the robot play the whole autonomous.
+## Something will go wrong
+Explains timeouts and a plan for a missed ball.
+[fix] It waits forever :: One sensor never triggers and the auto stands still. Add the way out.
+## Hand over to the driver
+Shows how the last position carries on into driver control.
+[watch] Same place, new program :: The robot stops, the program changes, the position stays.
+== smart | A robot that helps the driver | Let the code do what people are slow at. | panels | You will make the turret aim while you drive.
+-- aim-the-turret | Aim while driving | The turret looks at the target from anywhere.
+## From position to angle
+Explains the angle to the target minus the angle of the robot.
+[play] Keep looking :: Drive around the target. The two angles are drawn and the turret follows.
+## The long way round
+Shows how the code chooses when to swing back past the limit.
+[code] Don't break the wires :: Drive a circle and watch the choice in the code when the limit gets close.
+-- speed-from-distance | The right speed from anywhere | Turn test shots into a formula.
+## Collect the shots
+Describes how to measure distance, speed and hood angle.
+[play] Add a test shot :: Put points on the graph and see the curve move. One bad point ruins it.
+## Use the formula
+Shows the regression script and where its numbers go.
+[code] From csv to robot :: The real points, the script and the three numbers it prints.
+-- debug | Find the bug | Slow, calm, one thing at a time.
+## Is it the code?
+Helps you decide between code, wiring and mechanics in a minute.
+[fix] Three suspects :: The intake doesn't turn. Ask the robot questions and name the guilty one.
+## Telemetry
+Shows what to print, and how to read it.
+[code] Make it talk :: Add one line and find the mistake you couldn't see before.
+-- competition-code | Code for competition day | Boring is good.
+## Before you leave
+Lists what to switch off, check and save.
+[explore] The checklist :: A list you can tick, with the reason behind each line.
+## Changes between matches
+Explains what is safe to change in the pits.
+[play] Four minutes left :: The drivers want five changes. Choose which ones are safe.

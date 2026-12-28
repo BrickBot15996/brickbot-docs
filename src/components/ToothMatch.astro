@@ -1,0 +1,20 @@
+---
+import Segmented from './Segmented.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'match');
+const sizes = [{ value: '0.75', label: 'MOD 0.75', note: 'REV' }, { value: '0.8', label: 'MOD 0.8', note: 'goBILDA' }, { value: String(25.4 / 32), label: '32 DP', note: 'ServoCity' }, { value: '1.27', label: '20 DP', note: 'AndyMark' }];
+---
+<tooth-match class="toy" data-t={JSON.stringify(t)}>
+  <div class="toy__scene"><svg viewBox="0 10 660 422" role="img" aria-label={t.label}>
+    <g class="gear" data-role="drive" data-ref="gear"><path fill-rule="evenodd" /></g><g class="gear" data-role="last" data-ref="gear"><path fill-rule="evenodd" /></g>
+    <circle class="pitch" cy="196" data-ref="pitch" /><circle class="pitch" cy="196" data-ref="pitch" />
+    <circle class="clash" cy="196" r="25" data-ref="clash" />
+    <path class="dim" data-ref="dim" /><text class="dim-text" y="420" data-ref="dimText"></text>
+  </svg></div>
+  <p class="toy__status" data-ref="status" aria-live="polite"></p>
+  <dl class="sums"><div><dt>{t.left}</dt><dd data-ref="sumA"></dd></div><div><dt>{t.right}</dt><dd data-ref="sumB"></dd></div><div><dt>{t.apart}</dt><dd data-ref="sumC"></dd></div></dl>
+  <div class="toy__controls toy__controls--two">
+    <Segmented name="a" legend={t.a} value="0.8" options={sizes} /><Segmented name="b" legend={t.b} value="0.8" options={sizes} />
+  </div>
+</tooth-match>
+<script>import '../toys/tooth-match';</script>

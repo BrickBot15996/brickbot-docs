@@ -1,0 +1,36 @@
+---
+import Segmented from './Segmented.astro';
+import Slider from './Slider.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'lift');
+const power = Array.from({ length: 41 }, (_, i) => { const x = i / 40; return `${20 + x * 220} ${(120 - 4 * x * (1 - x) * 92).toFixed(1)}`; }).join('L');
+---
+<lift-lab class="toy" data-t={JSON.stringify(t)}>
+  <div class="toy__split">
+    <div class="toy__scene toy__scene--parts"><canvas data-ref="parts" aria-hidden="true"></canvas><svg viewBox="0 0 540 440" role="img" aria-label={t.label}>
+      <defs><radialGradient id="eye" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff" /><stop offset=".75" stop-color="#e9e6dc" /><stop offset="1" stop-color="#a9a598" /></radialGradient></defs>
+      <path class="ground" d="M10 409H530" />
+      <circle class="heat" data-ref="heat" cy="292" r="60" />
+      <text data-ref="motorText" y="432" class="cap">{t.motor}</text><text x="205" y="432" class="cap start" data-ref="teeth"></text>
+      <g data-ref="load">
+        <g data-ref="face"><circle class="eye" cx="-12" r="10" /><circle class="eye" cx="12" r="10" /><g class="face__look"><circle class="pupil" cx="-12" r="5" /><circle class="pupil" cx="12" r="5" /></g></g>
+        <text data-ref="kgText" class="brick__kg"></text>
+      </g>
+    </svg></div>
+    <div class="lift__side">
+      <figure><figcaption>{t.curve}</figcaption>
+        <svg viewBox="0 0 260 146" aria-hidden="true"><path class="curve" d={`M${power}`} /><path class="ground" d="M20 121H240" /><g data-ref="dot" class="dot"><circle r="8" /></g>
+          <text x="20" y="140" class="cap start">{t.easy}</text><text x="130" y="140" class="cap">{t.sweet}</text><text x="240" y="140" class="cap end">{t.jam}</text></svg>
+      </figure>
+      <div class="tries"><h3>{t.tries}</h3><p data-ref="noTries">{t.noTries}</p><ol data-ref="tries"></ol></div>
+    </div>
+  </div>
+  <p class="toy__status" data-ref="status" aria-live="polite"></p>
+  <div class="toy__controls toy__controls--lift">
+    <Segmented name="kg" legend={t.weight} value="9" options={[{ value: '3', label: t.kg3, note: t.kg3n }, { value: '9', label: t.kg9, note: t.kg9n }, { value: '15', label: t.kg15, note: t.kg15n }]} />
+    <Slider name="ratio" label={t.ratio} min={0} max={4} value={0} low={t.fast} high={t.strong} inputRef="ratioIn" out="ratioOut" />
+    <button class="btn btn--primary btn--sm" type="button" data-ref="go">{t.go}</button>
+  </div>
+  <p class="toy__small">{t.small}</p>
+</lift-lab>
+<script>import '../toys/lift-lab';</script>

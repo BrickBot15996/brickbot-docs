@@ -1,0 +1,488 @@
+# robot | Build a robot | From your first sketch in Onshape to a robot that wins matches. | panels
+== meet | Meet the robot | See the whole thing work before you build any of it. | hero | You can point at any part of a robot and say what it does.
+-- what-a-robot-does | What a robot has to do | A match is short, the space is tight, and that decides almost everything about the design.
+## One match
+Explains a match from start to finish: autonomous, driver control and the last seconds, and how each part earns points.
+[watch] A match in 30 seconds :: A top-down field where two robots play a sped-up match while the score counts up.
+## The box it has to fit in
+States the size limits, the motor and servo limits, and why the robot may grow after the start.
+[play] Will it fit? :: Drag the sides of a robot inside the starting cube. It turns red when a part sticks out, then unfolds once the match starts.
+## Fast, reliable, simple
+Shows why a simple robot that works every match beats a clever one that works in one match out of three.
+[play] Ten matches :: Pick a robot that scores a lot or one that never fails, press play, and watch ten matches add up.
+-- tour | Take our robots apart | Two robots for two kinds of game: one that picks and places, one that shoots. | panels
+## The shooter
+Walks through the path of a ball: intake, transfer, turret, flywheel.
+[explore] Follow the ball :: Drag a ball through the see-through robot. Each mechanism lights up and says its job as the ball reaches it.
+## The pick-and-place robot
+Walks through the path of a game piece: horizontal slides, active intake, transfer to the claw, vertical slides.
+[explore] Follow the sample :: The same idea on the Into the Deep robot, with the slides extending as you drag. {needs: CAD of the Into the Deep robot}
+## Same bones, different game
+Compares the two and shows what never changes: drivetrain, plates, electronics.
+[compare] Swap the robot :: One switch swaps the two robots. The parts they share stay lit.
+-- from-idea-to-robot | From kickoff to competition | The order in which a robot comes together, and where you will be in it. | cad
+## The whole road
+Lists the steps: read the game, sketch, model, cut and print, assemble, wire, program, test, repeat.
+[explore] The season line :: A timeline you scrub through. The robot grows from a sketch to the finished machine, and each step links to its lesson.
+## Nothing is right the first time
+Explains why we finish a first version early and plan time for the second.
+[compare] Version 1 and version 4 :: Slide between the first and the last version of one real mechanism. {needs: CAD or photos of an old and a new version of one mechanism}
+== onshape | Onshape basics | Draw it, make it solid, put it together. | cad | You will hold a bracket that you designed and printed yourself.
+-- first-look | Find your way around | Documents, tabs and the three views you will use all day.
+## A document is a project
+Explains documents, tabs, folders, and how to join the team's workspace.
+[explore] What is where :: A picture of the Onshape window with spots to tap. Each one says what it is and when you need it. {needs: a screenshot of one of your documents}
+## Move around the model
+Covers rotating, panning, zooming and looking straight at a face.
+[play] Get the right view :: Turn a part until it matches the shadow on the wall.
+## Versions save you
+Explains versions and history, so nobody is afraid to break something.
+[watch] Undo a disaster :: A part is ruined, then restored from its history in one click.
+> Shortcuts worth learning | The ten keys that save the most time.
+-- sketches | Sketches | Every part starts as a flat drawing that knows its own rules.
+## Lines that follow rules
+Introduces constraints: horizontal, equal, tangent, coincident, symmetric.
+[play] Tame the sketch :: A wobbly rectangle you can drag. Add constraints one by one until it can only be the shape you want.
+## Dimensions
+Shows how to give sizes, and why you measure from what matters.
+[play] Change one number :: Edit one dimension and see the whole plate follow, or fall apart if it was measured from the wrong place.
+## Blue is loose, black is done
+Explains a fully defined sketch and what happens when it isn't.
+[fix] Find the loose line :: A sketch looks finished but one line still moves. Find it and pin it down.
+-- part-studios | Part studios | Turn a drawing into something solid.
+## Pull it out, cut it away
+Covers extrude: add, remove, up to a face.
+[play] Pull the sketch :: Drag an arrow to pull a flat plate thicker, then push a pocket into it.
+## Holes, fillets and chamfers
+Shows the hole tool for M4 screws, and what rounded edges are good for.
+[compare] Sharp and rounded :: The same bracket under load, with sharp corners and with fillets. Colour shows where it wants to crack.
+## Patterns and mirror
+Explains how to model one thing once and let Onshape repeat it.
+[play] One hole becomes twenty :: Set the count and the distance and see the goBILDA pattern appear.
+-- assemblies | Assemblies | Put parts together and see them move before they exist.
+## Bring in real parts
+Shows where to find goBILDA parts and our own library, so nobody models a bearing again.
+[watch] Library to assembly :: A channel, two bearings and a shaft drop into place.
+## Mates
+Covers the mates we use: fastened, revolute, slider, and when each one is right.
+[play] Pick the mate :: A hinge, a slide and a bracket that don't work yet. Choose the mate and drag to test it.
+## Does it hit anything?
+Shows how to check for collisions and set limits on movement.
+[fix] The arm that hits the plate :: Swing the arm, find the crash, then set the limit that stops it.
+-- first-part | Your first part | A bracket from an empty document to your hand. | none
+## Design it
+Guides you through one small bracket that holds a sensor on the 8 mm pattern.
+[watch] Step by step :: The bracket grows one feature at a time. Press next when yours looks the same.
+## Print it
+Sends it to the slicer and the printer with safe settings.
+[explore] Inside the print :: Slide through the layers of the bracket, from the first to the last.
+## Try it on
+Checks the fit on a real channel, and shows how to fix a hole that came out too tight.
+[fix] It doesn't fit :: Three brackets that came out wrong. Match each one with its cause.
+== parts | The parts we use | goBILDA sells hundreds of parts. These are the ones you will really touch. | wheel | You will put together a wheel that spins freely on a supported shaft.
+-- structure | Structure | Low-side U-channel, block mounts and pattern spacers hold almost everything. | plates
+## The 8 mm pattern
+Explains the hole grid that lets every part fit every other part.
+[play] Everything lines up :: Slide a plate over a channel. Holes light up whenever they match and a screw could go through.
+## The short list
+Shows the few structure parts we use and the job of each one.
+[explore] Our shelf :: The real parts laid out on a bench. Tap one to turn it around and see where it sits on a robot. {needs: CAD of the block mounts and pattern spacers you use most}
+## Why low-side channel
+Compares it with the normal channel for weight, stiffness and space.
+[compare] Bend it :: Push on both channels with the same force and see how far each one bends.
+> The rest of the catalogue | What the other parts are for, and when we would buy one.
+-- fasteners | Screws, nuts and washers | The small parts that decide whether the robot survives the match.
+## M4, and how long
+Shows how to pick a screw length for a stack of parts.
+[play] Too short, too long :: Stack plates and spacers, then choose the screw. See it miss the nut or hit the wheel.
+## Things that shake loose
+Explains lock nuts, threadlocker and when to use which.
+[watch] Two hundred impacts :: Three joints shaken side by side. One stays.
+## Heads and tools
+Covers button, socket and countersunk heads, and how not to strip them.
+[compare] Three heads :: The same joint with each head, seen from the side, with the clearance marked.
+-- shafts-and-bearings | Shafts and bearings | How to let something spin without wobbling, rubbing or falling out.
+## Two bearings, always
+Explains why a shaft needs support in two places, far enough apart.
+[play] Hold the shaft :: Move two bearings along a shaft, pull on the wheel and see how much it tilts.
+## REX, hubs and collars
+Shows how the shaft turns the wheel, and what stops it from sliding out.
+[explore] Take a wheel apart :: A real wheel on its shaft. Pull it apart piece by piece. Every piece says why it's there.
+## Who does the turning
+Explains live and dead axles with one wheel built both ways.
+[compare] Live or dead :: Two cutaways turn side by side. The parts that spin are coloured.
+> Bearings with and without a flange | Where the flange goes, and what happens if it's on the wrong side.
+-- wheels | Wheels and rollers | Each one grips something different.
+## Wheels that drive
+Introduces mecanum wheels, and odometry wheels that only measure.
+[play] Push it sideways :: Shove a normal wheel and a mecanum wheel from the side. One slides, one rolls.
+## Wheels that grab
+Covers compliant wheels, Gecko wheels, surgical tubing and our own silicone rollers.
+[compare] Squeeze the ball :: The same ball goes through four kinds of roller. See how much each one bends and grips.
+## Wheels that throw
+Explains why a flywheel is heavy and what the grip on it does.
+[play] Heavy or light :: Choose a flywheel, shoot four balls in a row and watch the speed drop and recover.
+-- motors-servos-sensors | Motors, servos and sensors | Muscles and senses, and the hubs that connect them. | wiring
+## Muscles
+Introduces motors, servos and continuous servos by what they are good at.
+[play] Three jobs, three muscles :: Lift a slide, open a claw, spin an intake. Pick the right one for each and see the wrong ones struggle.
+## Senses
+Shows what encoders, break beams, distance and colour sensors can tell the robot.
+[explore] What the robot sees :: Move a ball around the robot and watch what each sensor reports.
+## The hubs
+Shows the Control Hub, the Expansion Hub, the battery and the ports.
+[explore] Every port :: A close-up of the hub. Tap a port to see what plugs in.
+== power | Power and motion | Motors spin fast and weak. Turn that into the motion you need. | shooter | You will drive that wheel with a motor, at a speed you chose.
+-- speed-and-strength | Speed and strength | One motor, two things to trade.
+## What a motor gives you
+Explains speed, torque and stall with one graph that moves.
+[play] Hold it back :: Squeeze a spinning motor. It slows down, pulls harder and draws more current until it stalls.
+## Where the power is
+Shows why half speed is where a motor does the most work.
+[play] Find the sweet spot :: Drag a point along the motor curve and see a weight go up faster or slower.
+## Current is not free
+Explains battery sag, and what happens when everything runs at once.
+[fix] The robot restarts :: Eight motors stall together and the battery drops. Find which ones to limit.
+-- choose-a-ratio | Pick a motor and a ratio | Work out the ratio instead of guessing it.
+## Trade speed for strength
+Explains the ratio with a lift that has to be fast.
+[play] The lift :: The challenge you have already tried, with real goBILDA gears: find the fastest way to lift each brick. {demo: lift}
+## Work it out
+Gives the short calculation for a slide and for a flywheel.
+[play] The calculator :: Fill in the weight, the distance and the spool. It shows the time, the current and the ratio we would use.
+## Leave some room
+Explains why the real thing is slower than the maths.
+[compare] Paper and reality :: Predicted and measured lift times, side by side. {needs: one measured time from a real slide}
+-- gears-chains-belts | Gears, chains and belts | Three ways to carry the motion. This lesson is a working demo.
+-- servos | Servos | Small, exact, and easy to break. | none
+## It goes where you tell it
+Explains position servos and continuous servos.
+[play] Two kinds of servo :: One slider, two servos. One goes to the angle, the other just keeps spinning.
+## Save the gears
+Shows how impacts strip servo gears and how we protect them.
+[fix] The claw that dies every match :: The robot hits a wall and the servo takes the force. Add the part that saves it.
+> Servo linkages | Get straight motion from a servo.
+== mechanisms | Mechanisms | The machines on the robot. Learn how each one moves, how to size it and how it breaks. | intake | You can take any mechanism apart and explain every choice in it.
+-- mecanum-drivetrain | Mecanum drivetrain | Drive in any direction without turning. | wheel
+## How it moves sideways
+Explains how the slanted rollers push at an angle, and how four of them add up.
+[play] Drive it :: Two on-screen sticks and a robot seen from above. An arrow on each wheel shows its push, and their sum moves the robot.
+## What to decide
+Covers wheel placement, ratio, weight in the middle and ground clearance.
+[play] Move the weight :: Put the heavy parts in the front, the back or the middle and see which wheels lose grip.
+## Knowing where you are
+Shows where the odometry pods go and why they need springs.
+[play] Lift one pod :: Drive over a bump with a loose pod and a sprung one, and compare where the robot thinks it is.
+## How it breaks
+Shows the usual failures: loose hubs, worn rollers, a bent plate.
+[fix] It pulls to the left :: The robot won't drive straight. Check each corner and find the cause.
+-- vertical-slides | Vertical slides | Reach high, quickly, and come back down. | none
+## One string, many stages
+Explains continuous stringing: one string runs through every stage.
+[play] Pull the string :: Pull the end of the string and watch the stages rise one after another. {needs: CAD of one of your slide assemblies}
+## String it yourself
+Shows the way the string goes, with the pulleys numbered.
+[fix] Where does it go next? :: Tap the next pulley. A wrong turn jams the slide, and you see why.
+## The way down
+Explains the return string, the spool and keeping tension.
+[play] Up and down :: One spool winds while the other lets go. Change one diameter and see the string go slack.
+## Size it
+Works out the motor, ratio and spool from the height and the weight.
+[play] Beat the clock :: Get a full extension under one second without stalling.
+-- active-intake | The Into the Deep intake | A small active intake that grabs a sample from the pile. | none
+## Reach, drop, grab
+Follows one cycle: extend, drop down, spin, lift, come back.
+[watch] One cycle, slowly :: The real intake in slow motion, with a label at each step. {needs: CAD of the Into the Deep intake}
+## Rollers and tubing
+Explains why surgical tubing works on samples and how fast it should spin.
+[play] Tubing length :: Change the tubing length and the speed. Too long wraps around the shaft, too short misses.
+## Grab only the right one
+Shows how a colour sensor sends the wrong sample back out.
+[watch] Yes, yes, no :: Three samples arrive. The sensor sees each colour, and one goes back.
+## How it breaks
+Covers jams, two samples at once and a dropdown that doesn't come up.
+[fix] It's jammed :: Find out why the sample is stuck, then free it.
+-- artifact-intake | The DECODE intake | A wide roller intake that never has to stop for a ball.
+## Touch it, own it
+Explains why the first row is wide, soft and faster than the robot drives.
+[play] Faster than the robot :: Change the roller speed and the drive speed. Too slow and the robot pushes the ball away.
+## Squeeze just enough
+Explains compression, the most important number in an intake.
+[play] The gap :: Move the roller closer to the floor and see it slip, grip, then stall. {needs: the compression you used on this robot}
+## Bring it to the middle
+Shows how slanted rollers steer balls to the centre.
+[watch] From the edge to the centre :: Balls enter at both ends and end up in one line.
+## Raise the first row
+Explains the dropdown that lifts the first row when the robot is full.
+[play] Four is enough :: Collect balls until the sensors count four, and the front lifts by itself.
+-- claw | Claws | Hold it firmly, let it go exactly. | none
+## Shape beats force
+Explains how the shape of the fingers holds the object, so the servo doesn't have to.
+[play] Pick it up :: Try flat, V-shaped and soft fingers on the same game piece, then shake it.
+## Both sides together
+Shows how gears or a linkage make both fingers move at once.
+[play] One servo, two fingers :: Turn the servo and see both fingers follow.
+## Turn the wrist
+Explains why most claws need to rotate, and in which directions.
+[fix] It arrives upside down :: Add the joint that lets the claw place it the right way.
+-- shooter | Flywheel shooters | Throw a ball the same way every time. | shooter
+## What makes the ball fly
+Explains contact, compression and wheel speed.
+[play] Launch it :: Set speed and angle, fire, and see the arc. Try to land three in a row.
+## The same shot every time
+Explains why the flywheel slows down after each ball, and what weight and control do about it.
+[play] Four balls, one second :: Fire quickly and watch the speed graph dip. Change the flywheel until the last ball still goes in.
+## Aim up, aim around
+Introduces the hood for the angle and the turret for the direction.
+[explore] The turret, opened :: The real turret of this robot, taken apart: ring gear, servos, hood, stopper and flywheel.
+## Near and far
+Shows how a table of distances becomes a formula the robot can use.
+[play] Draw the curve :: Place test shots on a graph and watch the curve that fits them. It uses the real test shots from this season's code.
+~~ Learn these when your robot needs them
+-- horizontal-slides | Horizontal slides | Reach out over the field with strung slides that don't sag. | none
+## The same string, on its side
+Shows what changes when gravity pulls sideways to the slide.
+[play] Reach further :: Extend the slide and watch it sag. Add overlap between stages until it holds.
+## In as fast as out
+Explains stringing for both directions, since gravity won't bring it back.
+[watch] Two strings, one spool :: Follow both strings as the slide goes out and in. {needs: CAD of your horizontal slides}
+## Hit a wall and survive
+Covers protection for the most exposed part of the robot.
+[fix] Bent at the tip :: The slide hits the wall while extended. Choose what should give way.
+-- arms-and-virtual-four-bars | Arms and virtual four-bars | Swing something over the robot and keep it pointing the right way. | none
+## An arm is a lever
+Explains why the same weight is harder to hold further out.
+[play] Hold it out :: Move the weight along the arm and see the torque the motor needs.
+## The virtual four-bar
+Explains how a belt around a fixed pulley keeps the claw level while the arm swings.
+[play] Keep it level :: Swing the arm with and without the belt. Then change the pulley sizes and see the claw tilt.
+## The real four-bar
+Shows the version with two bars, and why we choose it less often.
+[compare] Belt or bars :: Both do the same move, side by side, with the space each one sweeps.
+## Let a spring do the work
+Explains counter-springing, so the motor only moves the arm and doesn't hold it.
+[play] Add a rubber band :: Hook a spring to the arm and find the spot where it floats.
+-- dropdown-intakes | Dropdown intakes | Put the intake down when you need it, and keep it safe when you don't. | intake
+## Two ways down
+Compares a servo pivot with a linkage.
+[compare] Pivot or linkage :: Both drop from the same robot. The paths they draw show which one clears the bumper.
+## Let it float
+Explains why an intake should follow the floor instead of pressing on it.
+[play] Uneven floor :: Drag the robot over a bump with a stiff intake and with a floating one.
+-- transfer | Transfers | Pass the game piece from one mechanism to the next without dropping it.
+## Never let go
+Explains the rule: the second mechanism holds before the first one releases.
+[play] Hand it over :: Set the moment each side opens and closes. Too early drops it, too late tears it.
+## Balls in a line
+Shows how rollers move and hold several balls until it's time to shoot.
+[watch] Four in the tower :: Balls climb, stop at the top sensor, and wait for the shot.
+-- turrets | Turrets | Aim without turning the robot. | shooter
+## A ring that turns
+Explains the big bearing, the ring gear and what drives it.
+[explore] Inside the ring :: Lift the shooter off and see what carries it.
+## Wires don't like turning
+Explains the limits of rotation and how to choose the short way round.
+[play] Don't rip the cable :: Drive around the target while the turret tracks it, and see when it has to swing back.
+== plan | Plan the robot | Decide everything on paper, where mistakes are free. | plan | You will have a master sketch of a complete robot.
+-- read-the-game | Read the game | Find out what is worth doing before you decide how.
+## Where the points are
+Shows how to list every way to score with its points and its time.
+[play] Points per second :: Sort the tasks by what they really bring in. The favourite isn't always first.
+## Choose what not to do
+Explains why dropping a task can make the whole robot better.
+[play] You have twelve weeks :: Spend your time on features and see how much is left for testing.
+-- choose-a-concept | Choose a concept | Many ideas in, one simple robot out.
+## Get every idea out
+Describes how we run a brainstorm so quiet people are heard too.
+[watch] From forty ideas to three :: Notes pile up, group together and drop out one by one.
+## Compare them fairly
+Introduces a decision table that a judge can understand later.
+[play] Change what matters :: Move the weights for speed, simplicity and risk, and see the winner change.
+## Try the risky part first
+Explains quick prototypes from wood, print and tape.
+[compare] Ugly and useful :: A rough prototype next to the mechanism it became. {needs: one photo of a prototype}
+-- budget | Your budget | Motors, servos, space and weight run out faster than money.
+## Eight motors, no more
+Shows how the motors get shared out between mechanisms.
+[play] Share them out :: Drag the motors and servos to the mechanisms. Something has to go without.
+## Weight, and where it sits
+Explains why low and central is worth more than light.
+[play] Tip it over :: Stack the mechanisms, brake hard and see if the robot stays on its wheels.
+-- master-sketch | The master sketch | One sketch that every part of the robot obeys.
+## Start with the box
+Draws the size limits, the wheels and the floor.
+[watch] The first five lines :: The sketch draws itself, one line at a time, and each line says what it decides.
+## Place what moves
+Adds shafts, slide travel, arm arcs and the path of the game piece.
+[play] Make it fit :: Move the intake, the shooter and the slides around the box until nothing crosses. {needs: the master sketch of one of your robots}
+## Leave room for the boring things
+Reserves space for hubs, battery, wires and hands with tools.
+[fix] Nowhere for the battery :: A lovely layout with one thing forgotten. Make room without breaking the rest.
+## Change it once
+Shows how one number in the master sketch updates the whole robot.
+[play] Ten millimetres wider :: Change the width in the sketch and see all the plates follow.
+-- two-robots | Two games, two layouts | The same method on a shooter and on a pick-and-place robot. | panels
+## Sketch the shooter
+Follows the choices behind the ball path of the shooting robot.
+[watch] Built from the ball outwards :: The layout grows around the path of the ball.
+## Sketch the pick-and-place robot
+Follows the choices behind the slides, the claw and the transfer.
+[watch] Built from the slides outwards :: The layout grows around the slides. {needs: the master sketch of the Into the Deep robot}
+== custom | Custom parts | Our robots are made of plates we draw ourselves. Now you can too. | plates | You will design a plated mechanism, ready to be cut.
+-- advanced-onshape | Onshape, part two | The tools that make big projects possible. | cad
+## Give numbers a name
+Explains variables, so a size lives in one place.
+[play] One variable :: Change the bearing diameter once and see six holes follow.
+## Build on the master sketch
+Shows how to derive the master sketch into each part studio.
+[watch] From sketch to plates :: The master sketch flows into three part studios, and each picks the lines it needs.
+> Useful custom features | The Onshape add-ons that draw belts, gears and lightening pockets for you.
+-- plates | Design a plate | Start from the holes, finish with the outline.
+## Holes first
+Places the bearings, motors and spacers before drawing any edge.
+[watch] A plate in six steps :: Bearings, bolts, outline, ribs, pockets, fillets. The plate appears in the order you should draw it.
+## Get the distances right
+Works out the distance between two shafts for gears and for belts.
+[play] Too close, too far :: Move two shafts. Gears jam or skip, a belt goes slack or tight.
+## Two plates make a box
+Explains spacers, and why the plates need to be held together in many places.
+[play] Twist it :: Grab the corner of two plates and twist. Add spacers until it stops moving.
+-- pockets | Make it light, keep it stiff | Cut away everything that doesn't carry a load.
+## Where the force goes
+Shows the paths between bearings and bolts that must stay.
+[play] Cut it out :: Remove triangles from a real side plate, load it and watch the colours. {needs: one side plate before and after pocketing}
+## Triangles and ribs
+Gives simple rules for rib width and corner radius.
+[compare] Four patterns :: The same plate with four pocket patterns, with the weight and the bend of each.
+-- materials | Which material? | Aluminium, polycarbonate, carbon fibre and wood break in very different ways.
+## Bend all four
+Shows how each behaves under the same load: stiff, springy, brittle, soft.
+[play] Bend them until they break :: Pull the same strip in each material. Aluminium stays bent, polycarbonate springs back, carbon snaps, birch splinters.
+## What each is good for
+Lists the benefits, drawbacks and best uses of each one.
+[compare] Side by side :: Weight, stiffness, impact, price and how you cut it, for all four.
+## Pick the thickness
+Covers the ones we keep: aluminium 2, 3 and 5 mm, polycarbonate 2, 3 and 4 mm, carbon 2 and 3 mm, birch 3 and 5 mm.
+[play] What would you use? :: Six parts of the robot. Choose material and thickness, and see the weight and how it holds up.
+-- laser-cut-wood | Wood and the laser cutter | A new version this afternoon instead of next week. | none
+## Why wood
+Explains prototypes that cost almost nothing and are ready the same day.
+[compare] Wood today, aluminium later :: The same mechanism in birch and in metal. {needs: a photo or CAD of a wooden version}
+## From Onshape to the laser
+Shows the export and the settings for 3 and 5 mm birch.
+[watch] Cut it :: The beam follows the outline, inside cuts first. {needs: your laser cutter's model and settings}
+## Stay safe
+Says what must never go in the cutter, with polycarbonate on top of the list.
+[play] Can it go in? :: Sort the materials into yes and never.
+-- sending-plates | Send plates to be cut | What the workshop needs from you.
+## Export a clean file
+Shows how to export a DXF from a face, and what to check in it.
+[fix] Spot the bad file :: Four drawings, one is right. Find the open line, the doubled line and the wrong scale.
+## The list that goes with it
+Explains the order list: material, thickness, quantity.
+[explore] A real order :: A real order with notes on every line. {needs: one past order}
+-- 3d-printing | 3D printing | When to print, in what, and which way up. | shooter
+## PLA, PETG, ABS or TPU
+Compares the plastics we use by what they survive.
+[play] Heat it, hit it, bend it :: Put the same bracket in four plastics through three tests.
+## Which way up
+Explains why a print splits between its layers.
+[play] Turn it on the bed :: Rotate the part, print it, pull it. Find the direction that holds.
+## Make it fit
+Covers clearance, heat-set inserts and holes for bearings.
+[play] The right gap :: Change the clearance by tenths of a millimetre, from stuck to loose.
+-- silicone | Pour your own silicone | Soft rollers in exactly the shape and grip you need. | intake
+## Why we make our own
+Shows what our silicone rollers do that bought wheels can't.
+[explore] The purple rollers :: The rollers of this robot, cut open to show the hard core and the soft outside.
+## Design the mould
+Explains the two halves, the core, the air holes and how to get the part out.
+[fix] Where does the air go? :: Pour the silicone and see bubbles get trapped. Add air holes until it fills. {needs: CAD of one mould}
+## Mix, pour, wait
+Covers hardness, mixing, curing and taking it out.
+[watch] The whole process :: The steps as a short animation, with the times on it. {needs: the silicone you use and its hardness}
+== wiring | Wiring | One loose plug turns a robot into a very heavy box. | wiring | You will wire a robot that survives being shaken.
+-- the-electrical-system | How it all connects | Follow the power from the battery to the last sensor.
+## From the battery out
+Follows the current through the switch, the hubs and the motors.
+[explore] Turn it on :: Flip the switch and watch the power travel. Tap a wire to see what it carries.
+## Which port goes where
+Shows how we give out ports, and why everything we read goes to the Control Hub.
+[play] Plug it in :: Connect motors, encoders, servos and sensors to the hubs. It tells you when a sensor ends up on the slow side.
+## Name every cable
+Explains a wiring map the programmers can use too.
+[explore] Our wiring map :: The list of ports from this season, linked to the names in the code.
+-- connectors | Connectors and crimping | A bad crimp works perfectly until the match starts.
+## The connectors we use
+Introduces each connector with the plugs it fits.
+[explore] Which plug is which :: Tap a connector to see both halves, the pins and where it lives on the robot.
+## A good crimp
+Shows a good crimp and the usual bad ones.
+[compare] Cut open :: Three crimps in cross-section: too loose, right, crushed.
+## Test before it goes in
+Explains the pull test and the continuity test.
+[watch] Ten seconds of testing :: Pull, beep, done.
+> Crimp or solder? | Why solder cracks on something that shakes.
+-- routing | Route the cables | Plan the way of the wires like any other part.
+## Give wires a road
+Explains channels, clips and staying away from anything that moves.
+[play] Find the way :: Draw a cable from the hub to the motor. Gears and belts will cut it if you pass too close.
+## Take the pull off the plug
+Explains strain relief: the clamp takes the force, not the connector.
+[play] Tug on it :: Pull a cable with and without a clamp and see what comes loose.
+## Easy to fix
+Shows how to leave slack, bundle by mechanism and label both ends.
+[compare] Before and after :: The same robot with loose and with tidy wiring. {needs: one photo of tidy wiring, and one of messy wiring if you have it}
+-- moving-cables | Cables that move | Slides and turrets need wires that travel with them.
+## On a slide
+Compares cable chain, coiled cable and retractors.
+[play] Extend it :: Run the slide out with each solution and see which one snags.
+## On a turret
+Explains how to leave a loop for the rotation, and where to stop.
+[play] Turn, turn, snap :: Turn the turret and watch the loop get shorter. The end of the loop is your software limit.
+-- find-the-fault | Find the fault | It worked yesterday. Now what?
+## From the battery forward
+Gives a fixed order for checking, so nobody guesses.
+[fix] The dead motor :: Test points along the wire with a multimeter until you find the break.
+## Static and random restarts
+Explains what static does to a robot and how to reduce it.
+[watch] Where the charge goes :: Charge builds up on the wheels and looks for a way through the electronics.
+== improve | Make it better | A finished robot is version one. | panels | You will have a list of what to fix next, and proof that it worked.
+-- find-the-weak-spot | Find the weak spot | Measure first, then change one thing. | panels
+## Time every part of a cycle
+Shows how to split a cycle into pieces and find the slowest.
+[play] Where do the seconds go? :: Drag the pieces of a cycle shorter and see which one adds a whole extra cycle.
+## Change one thing
+Explains why two changes at once teach you nothing.
+[fix] What helped? :: Three changes, one better score. Run the tests that tell you which one did it.
+-- iterate | Iterate | How version four gets its shape.
+## Build, test, write down, repeat
+Describes the loop and what to write down each time.
+[compare] One part, five versions :: Slide through every version of one part, with the reason for each change. {needs: CAD of several versions of one part}
+## When to stop
+Explains when a new version is worth it and when it only costs practice time.
+[play] Three weeks to go :: Choose between a rebuild and driver practice. See how the matches turn out.
+-- reliability | Reliability | The robot that works every time wins.
+## Count the ways it can fail
+Shows how a few small risks add up to a lost match.
+[play] Ninety-five percent, ten times :: Add mechanisms that nearly always work and watch the chance of a clean match fall.
+## Shake it before the match does
+Describes the checks and stress tests before a competition.
+[explore] The pre-match check :: Walk around the robot and tap every point that needs a look. Print the list when you're done.
+-- lose-weight | Lose weight | Less mass, faster cycles.
+## What weight costs
+Shows acceleration for a light and a heavy robot.
+[play] Race yourself :: Two robots, one field. Change the mass and see the gap after one cycle.
+## Where to take it from
+Ranks the places that save the most for the least risk.
+[play] Two hundred grams :: Remove material around the robot and hit the target without touching anything that must stay strong.
+-- driver-practice | Driver practice | The cheapest upgrade there is.
+## Hours, not talent
+Explains how cycle time drops with practice, and how to track it.
+[play] The practice curve :: Add hours of practice and watch the cycle time fall, then compare it with a new mechanism. {needs: cycle times from a few of your practices, if you have them}
+## Drills
+Gives a few short drills for the driver, the operator and the coach.
+[watch] Four drills, from above :: Each drill drawn on the field, with its time goal.
+## Practise the bad day
+Trains for a dead mechanism, a pushing opponent and a late start.
+[play] Something just broke :: A random failure appears in the middle of a match. Decide what the team does next.

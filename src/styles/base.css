@@ -1,0 +1,113 @@
+/* BrickBot's shared look, copied from brick-web/packages/ui (core.css) so this repository stands on its own. */
+@layer base, components;
+/* Anek Latin, self-hosted by each app at /fonts/ (public/fonts), plus a metric-matched fallback so the swap moves no line breaks. */
+/* BrickBot CMS · Arena Lights (apps/website/DESIGN.md, apps/auth/DESIGN.md). Fonts: same files and metric-matched fallback as apps/website. */
+@font-face { font-family: 'Anek Latin'; src: url('/fonts/anek-latin-latin.woff2') format('woff2'); font-weight: 100 800; font-stretch: 75% 125%; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Romanian only (ă ș ț, plus the cedilla forms ş ţ; â î are in the latin file): a trimmed subset of Anek's latin-ext. Any other
+   accented letter falls back to the stand-in below. To add characters, see CLAUDE.md §12 "Font". */
+@font-face { font-family: 'Anek Latin'; src: url('/fonts/anek-latin-ro.woff2') format('woff2'); font-weight: 100 800; font-stretch: 75% 125%; font-display: block;
+  unicode-range: U+0102-0103, U+015E-015F, U+0162-0163, U+0218-021B; }
+
+/* font-display: block: text waits for the preloaded font (up to ~3s), so a first visit or hard refresh draws it once, in the right
+   font, with no fallback and no swap. Only past that wait does this metric-matched stand-in show, so the late swap moves no lines. */
+@font-face { font-family: 'Anek Latin Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo'); font-weight: 400; font-stretch: 75% 79%; size-adjust: 65.0%; ascent-override: 138.5%; descent-override: 30.8%; line-gap-override: 0%; }
+@font-face { font-family: 'Anek Latin Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 700; font-stretch: 75% 79%; size-adjust: 70.0%; ascent-override: 128.6%; descent-override: 28.6%; line-gap-override: 0%; }
+@font-face { font-family: 'Anek Latin Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo'); font-weight: 400; font-stretch: 79% 90%; size-adjust: 68.0%; ascent-override: 132.4%; descent-override: 29.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Anek Latin Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 700; font-stretch: 79% 90%; size-adjust: 73.0%; ascent-override: 123.3%; descent-override: 27.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Anek Latin Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo'); font-weight: 400; font-stretch: 90% 103%; size-adjust: 93.0%; ascent-override: 96.8%; descent-override: 21.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Anek Latin Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 700; font-stretch: 90% 103%; size-adjust: 91.5%; ascent-override: 98.4%; descent-override: 21.9%; line-gap-override: 0%; }
+@font-face { font-family: 'Anek Latin Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo'); font-weight: 400; font-stretch: 103% 108%; size-adjust: 100.0%; ascent-override: 90.0%; descent-override: 20.0%; line-gap-override: 0%; }
+@font-face { font-family: 'Anek Latin Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 700; font-stretch: 103% 108%; size-adjust: 97.0%; ascent-override: 92.8%; descent-override: 20.6%; line-gap-override: 0%; }
+@font-face { font-family: 'Anek Latin Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo'); font-weight: 400; font-stretch: 108% 112%; size-adjust: 104.5%; ascent-override: 86.1%; descent-override: 19.1%; line-gap-override: 0%; }
+@font-face { font-family: 'Anek Latin Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 700; font-stretch: 108% 112%; size-adjust: 101.0%; ascent-override: 89.1%; descent-override: 19.8%; line-gap-override: 0%; }
+@font-face { font-family: 'Anek Latin Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo'); font-weight: 400; font-stretch: 112% 116%; size-adjust: 110.0%; ascent-override: 81.8%; descent-override: 18.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Anek Latin Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 700; font-stretch: 112% 116%; size-adjust: 105.5%; ascent-override: 85.3%; descent-override: 19.0%; line-gap-override: 0%; }
+@font-face { font-family: 'Anek Latin Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo'); font-weight: 400; font-stretch: 116% 117%; size-adjust: 113.5%; ascent-override: 79.3%; descent-override: 17.6%; line-gap-override: 0%; }
+@font-face { font-family: 'Anek Latin Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo'); font-weight: 400; font-stretch: 117% 125%; size-adjust: 116.0%; ascent-override: 77.6%; descent-override: 17.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Anek Latin Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 700; font-stretch: 116% 117%; size-adjust: 108.5%; ascent-override: 82.9%; descent-override: 18.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Anek Latin Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight: 700; font-stretch: 117% 125%; size-adjust: 110.5%; ascent-override: 81.4%; descent-override: 18.1%; line-gap-override: 0%; }
+/* Arena Lights tokens: the one source for every app (website, links, donate, auth, cms, stock).
+   Plain custom properties, so Astro pages read them directly; the Tailwind apps map them to utilities in ../theme.css. */
+:root {
+  /* venue */
+  --black: #000000;
+  --diode: #050505;          /* LED strip housing */
+  --surface: #121210;        /* board */
+  --surface-2: #1c1b18;      /* raised board */
+  --unlit: #1b1a17;          /* unlit diodes, hairlines on boards */
+  --rule: rgb(244 241 232 / 0.14);
+  --line: rgb(244 241 232 / 0.24);
+  /* light */
+  --ink: #f4f1e8;
+  --ink-2: #bdb9ad;
+  --ink-3: #8e8b81;
+  --yellow: #ffec17;         /* primary, exact (CLAUDE.md §12): never tint or shift it */
+  --spark: #fffbd6;          /* the hot core of a pulse */
+  --alarm: #ff7b8e;
+
+  --f: 'Anek Latin', 'Anek Latin Fallback', system-ui, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --glow: 0 10px 30px -12px rgb(255 236 23 / 0.6);         /* Floodlight glow: the primary button on hover */
+
+  /* Corners: rounded fallback; squircle where corner-shape is supported (below). A squircle reads smaller than a circle
+     arc, so its radii run about twice as large: concentric maths uses outer - k * padding. */
+  --r-board: 22px;
+  --r-btn: 12px;
+  --r-sm: 10px;
+  --r-inner: 8px;
+  --k: 1;
+}
+@supports (corner-shape: squircle) {
+  :root { --r-board: 44px; --r-btn: 22px; --r-sm: 18px; --r-inner: 16px; --k: 2; }
+  .btn, .board, .input, .notice, .skip-link, .tag { corner-shape: squircle; }
+}
+/* Element defaults shared by every app. In a layer, so any class (shared or an app's own) beats them:
+   an unlayered `a { color: inherit }` would otherwise outrank `.btn--primary` on an <a>. */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { background: var(--black); color-scheme: dark; scrollbar-color: #3a3933 var(--black); -webkit-text-size-adjust: 100%; }
+  body { min-height: 100svh; background: var(--black); color: var(--ink); font-family: var(--f); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--yellow); color: var(--black); }
+  :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; border-radius: 4px; }
+  img, svg { display: block; max-width: 100%; }
+  img { -webkit-user-drag: none; user-drag: none; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  input { caret-color: var(--yellow); }
+  h1, h2 { font-weight: 800; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  [hidden] { display: none !important; }
+}
+
+@keyframes spin { to { transform: rotate(1turn); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+@layer components {
+  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .skip-link { position: fixed; left: 16px; top: 12px; z-index: 100; background: var(--yellow); color: var(--black); padding: 12px 18px; border-radius: var(--r-sm); font-weight: 700; text-decoration: none; transform: translateY(-160%); }
+  .skip-link:focus { transform: none; }
+
+  .arr { translate: 0 0.05em; width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease); }
+  .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: var(--btn-h, 56px); padding: 0 var(--btn-px, 28px);
+    font-family: inherit; font-weight: 700; font-size: var(--btn-fs, 1.1rem); font-stretch: 112%; line-height: 1; border-radius: var(--r-btn); border: 0; cursor: pointer; text-decoration: none; white-space: nowrap;
+    transition: background-color 0.25s, color 0.25s, box-shadow 0.25s, border-color 0.25s, transform 0.25s var(--ease); }
+  .btn:hover .arr { transform: translateX(4px); }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:focus-visible { outline-offset: 4px; }
+  .btn:disabled { cursor: default; }
+  .btn[aria-busy='true'] { cursor: progress; }
+  .btn[aria-busy='true'] .arr { display: none; }
+  .btn--sm { --btn-h: 46px; --btn-px: 20px; --btn-fs: 1.02rem; border-radius: var(--r-sm); }
+  .btn--primary { background: var(--yellow); color: var(--black); }
+  .btn--primary:hover:not(:disabled) { box-shadow: var(--glow); }
+  .btn--primary:disabled { background: var(--surface-2); color: var(--ink-3); box-shadow: none; }
+  .btn--ghost { color: var(--ink); background: rgb(0 0 0 / 0.28); background-clip: padding-box; border: 1.5px solid rgb(244 241 232 / 0.62); }
+  .btn--ghost:hover:not(:disabled) { color: var(--yellow); border-color: var(--yellow); }
+  .btn--ghost:disabled { color: var(--ink-3); border-color: var(--rule); }
+  .btn--dark { background: var(--black); color: var(--yellow); }
+}

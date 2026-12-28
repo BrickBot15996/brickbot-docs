@@ -1,0 +1,14 @@
+---
+/** A row of choices (radio buttons). Toys read it by `name`. */
+interface Props { name: string; legend: string; value: string; options: { value: string; label: string; note?: string }[]; hideLegend?: boolean }
+const { name, legend, value, options, hideLegend } = Astro.props;
+const id = `${name}-${Math.random().toString(36).slice(2, 7)}`;
+---
+<fieldset class="seg">
+  <legend class:list={[hideLegend && 'sr-only']}>{legend}</legend>
+  <div class="seg__row">
+    {options.map((o) => (
+      <label><input type="radio" name={id} data-name={name} value={o.value} checked={o.value === value} /><span><b>{o.label}</b>{o.note && <small>{o.note}</small>}</span></label>
+    ))}
+  </div>
+</fieldset>

@@ -1,0 +1,15 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { strings } from '../../../i18n';
+import { LANGS, courses, lessonsOf } from '../../../lib/courses';
+import { dives } from '../../../lib/dives';
+export const getStaticPaths = async () => (await Promise.all(LANGS.map(async (lang) => (await dives(lang)).map((dive) => ({ params: { lang, dive: dive.slug }, props: { dive } }))))).flat();
+const { dive } = Astro.props, lang = Astro.currentLocale!, t = strings(lang, 'deep'), { Content } = await render(dive);
+const places = courses(lang).flatMap(lessonsOf), from = dive.data.from.map((id) => { const p = places.find((x) => `${x.course.id}/${x.lesson.slug}` === id); if (!p) throw new Error(`The deep dive "${dive.slug}" belongs to "${id}", which isn't in any outline.`); return { url: `/${lang}/${id}`, title: p.lesson.title }; });
+---
+<Base title={dive.data.title} description={dive.data.description}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={`/${lang}/deep`}>{t.title}</a><span>{dive.data.topic}</span></nav>
+  <article class="dive"><h1>{dive.data.title}</h1><p class="dive__lead">{dive.data.description}</p><Content />
+    <p class="dive__from">{t.from} {from.map((f, i) => <>{i > 0 && ', '}<a href={f.url}>{f.title}</a></>)}</p></article>
+</Base>

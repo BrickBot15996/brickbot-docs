@@ -1,0 +1,8 @@
+---
+import ToyBox from './ToyBox.astro';
+import Segmented from './Segmented.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'fly');
+---
+<ToyBox tag="heavy-light" t={t} view="-90 -64 188 122" two><Segmented name="fly" legend={t.pick} value="light" options={(['light', 'heavy'] as const).map((v) => ({ value: v, label: t[`w_${v}`] }))} /><div class="buttons"><button type="button" class="btn btn--primary btn--sm" data-ref="go">{t.go}</button></div></ToyBox>
+<script>import '../toys/wheels';</script>

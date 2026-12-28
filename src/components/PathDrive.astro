@@ -1,0 +1,19 @@
+---
+import robot from '../assets/robot/top.webp?url';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'path'), seams = [24, 48, 72, 96, 120];
+const code = `<code>Path path = <i>curve</i>(\n${[0, 1, 2, 3].map((i) => `  <i>new</i> Pose(<b data-ref="p${i}"></b>)`).join(',\n')}\n).<i>tangent</i>();</code>`;
+---
+<path-drive class="toy" data-t={JSON.stringify(t)}>
+  <div class="toy__scene"><svg class="field" data-ref="field" viewBox="0 0 144 144" role="img" aria-label={t.label}>
+    <rect class="field__floor" width="144" height="144" rx="2" /><path class="field__seams" d={seams.map((v) => `M${v} 0V144M0 ${v}H144`).join('')} />
+    <path class="field__path" data-ref="path" /><g data-ref="trail" class="field__trail"><path data-ref="path" pathLength="1" /></g>
+    <path class="field__arms" data-ref="arms" />
+    <g data-ref="robot"><image href={robot} x="-12" y="-12" width="24" height="24" /></g>
+    {[0, 1, 2, 3].map((i) => <g class="field__point grab" data-ref="point" tabindex="0" role="button" aria-label={t.point.replace('{n}', String(i + 1))}><circle r="8" class="hit" /><circle r="2.6" /></g>)}
+  </svg><p class="toy__hint field__hint" aria-hidden="true">{t.hint}</p></div>
+  <pre class="code" set:html={code} />
+  <div class="toy__controls drive__controls"><p class="readout"><span>{t.x} <b data-ref="x"></b></span><span>{t.y} <b data-ref="y"></b></span><span>{t.heading} <b data-ref="h"></b></span></p><button type="button" class="btn btn--primary btn--sm" data-ref="go">{t.go}</button></div>
+
+</path-drive>
+<script>import '../toys/path-drive';</script>

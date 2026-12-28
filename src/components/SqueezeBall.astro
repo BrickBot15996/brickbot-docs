@@ -1,0 +1,9 @@
+---
+import ToyBox from './ToyBox.astro';
+import Slider from './Slider.astro';
+import Segmented from './Segmented.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'squeeze');
+---
+<ToyBox tag="squeeze-ball" t={t} view="-100 -64 216 122" two><Slider name="squeeze" label={t.squeeze} min={0} max={20} value={0} low={t.none} high={t.lots} out="squeeze" /><Segmented name="roller" legend={t.roller} value="compliant" options={(['compliant', 'gecko', 'tubing', 'silicone'] as const).map((v) => ({ value: v, label: t[v] }))} /></ToyBox>
+<script>import '../toys/wheels';</script>

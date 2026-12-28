@@ -1,0 +1,7 @@
+---
+import ToyBox from './ToyBox.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'loose');
+---
+<ToyBox tag="loose-line" t={t} view="-16 -96 182 112" hint={t.hint}><div class="chips" role="group" aria-label={t.fixes} data-ref="fixes" hidden>{t.fix.map(([label], i) => <button type="button" data-fix={i} aria-pressed="false">{label}</button>)}</div></ToyBox>
+<script>import '../toys/sketches';</script>

@@ -1,0 +1,7 @@
+---
+import ToyBox from './ToyBox.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'tame'), keys = ['corner', 'level', 'upright', 'width', 'height'] as const;
+---
+<ToyBox tag="tame-sketch" t={t} view="-60 -150 300 200" hint={t.hint}><div class="chips" role="group" aria-label={t.rules}>{keys.map((k) => <button type="button" data-rule={k} aria-pressed="false">{t[k]}</button>)}</div></ToyBox>
+<script>import '../toys/sketches';</script>

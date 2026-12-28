@@ -1,0 +1,11 @@
+---
+/** The frame most toys share: a drawing, a line that says what's going on, and the controls (the slot). `t` holds the toy's words, `hint` sits on the drawing. */
+interface Props { tag: string; t: { label: string; small?: string } & Record<string, unknown>; view: string; two?: boolean; hint?: string }
+const { tag: Tag, t, view, two, hint } = Astro.props;
+---
+<Tag class="toy" data-t={JSON.stringify(t)}>
+  <div class="toy__scene">{hint && <p class="toy__hint">{hint}</p>}<svg viewBox={view} class="fit" role="img" aria-label={t.label}><slot name="scene" /><g data-ref="scene" /></svg></div>
+  <p class="toy__status" data-ref="status" aria-live="polite"></p>
+  {Astro.slots.has('default') && <div class:list={['toy__controls', two && 'toy__controls--two']}><slot /></div>}
+  {t.small && <p class="toy__small">{t.small}</p>}
+</Tag>

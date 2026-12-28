@@ -1,0 +1,76 @@
+# judging | Talk to judges | Five minutes to present, then the questions. Learn to enjoy both. | brick
+== the-day | How judging works | Know the day and it stops being scary. | brick | You will know who asks what, when and why.
+-- three-meetings | Where you meet judges | In a room, at your pit, and when you don't notice.
+## The interview
+Explains the ten minutes: up to five for you, the rest for questions.
+[watch] Ten minutes on a clock :: The interview as a clock that fills with what happens in each part.
+## At the pit
+Explains why judges come back, and what they want then.
+[play] A judge walks up :: They ask about one thing. Choose who answers, and see if the talk stays on topic.
+## Always on
+Explains that kindness and calm get noticed all day.
+[explore] The pit, seen from outside :: A drawing of our pit. Tap what a visitor sees first, good and bad. {needs: one photo of your pit at a competition}
+-- what-they-look-for | What judges look for | They want a reason to pick you.
+## Listen for the award
+Shows how the first question tells you which award it is about.
+[play] Which award is this? :: Ten real-sounding questions. Guess the award behind each one.
+## Say the same thing twice
+Explains why the room, the pit and the portfolio must agree.
+[fix] Two answers :: Two members describe the same mechanism differently. Find the version that fits the portfolio.
+== the-presentation | The five minutes | Your team, in your own words. | brick | You will have a five-minute talk that sounds like you.
+-- build-the-talk | Build the talk | A story with a robot in it.
+## What to put in
+Divides the time between the robot, the team and the people you helped.
+[play] Five minutes, that's all :: Drag blocks onto a five-minute line. Something has to stay out.
+## Start with something they'll remember
+Shows openings that work, and ones judges hear all day.
+[compare] Four first sentences :: Listen to four openings and choose the one you'd keep watching.
+## The robot is your best slide
+Shows how to point, move and hand over parts while you talk.
+[watch] Hands and words :: A short talk where every sentence has a movement on the robot.
+-- say-it-well | Say it well | Clear beats fast.
+## Voice and pace
+Gives exercises for speaking slower and louder.
+[play] Read this aloud :: Text moves at a good pace. Try to stay with it.
+## Don't recite
+Explains how to learn ideas instead of sentences.
+[play] The words disappear :: Your text loses words each time, until only the key ones are left.
+## Hand over smoothly
+Shows how to pass the word, and what the others do meanwhile.
+[fix] Six people, one voice :: A group on stage with five small mistakes. Tap them.
+== questions | The questions | The part most teams don't practise. | brick | You will answer any question in under a minute.
+-- answer-well | Answer well | Point first, proof second, then stop.
+## Three steps
+Teaches a simple answer: the point, an example, what you learned.
+[play] Build an answer :: Put the pieces of an answer in order and hear how it sounds.
+## Stop talking
+Shows how long an answer should be, and how to end it.
+[play] Long, short, right :: Start the clock, answer, and see where you should have stopped.
+## When you don't know
+Explains how to say it honestly and bring in the right person.
+[compare] Guess or admit :: Two answers to the same hard question, and what the judge writes down.
+-- practise | Practise with cards | Fifteen minutes before every meeting.
+## Draw a card
+Collects the questions we have been asked, and similar ones.
+[play] The question deck :: Draw a random question, choose a topic or a difficulty, and start the clock. {needs: questions you remember from past competitions}
+## The hard ones
+Prepares for "which award do you deserve?" and "anything else?".
+[explore] What they really want to know :: Turn over each hard question to see what is behind it.
+## Everyone can answer
+Shows how programmers learn to explain the budget, and the other way round.
+[play] Swap roles :: You get a topic from another department. Explain it in thirty seconds.
+== at-the-pit | At the pit | Short talks, all day long. | brick | You will be ready when a judge appears between two matches.
+-- welcome | Welcome anyone | Stand up, smile, phones away.
+## The first ten seconds
+Shows how to greet, and how to find out what they came for.
+[play] What do you say? :: A judge, a rookie team and a sponsor walk up. Choose how you begin with each.
+## Keep it ready
+Lists what should lie within reach: portfolio, old versions, the robot or a video of it.
+[explore] The table :: Our pit table with everything in its place, and what each thing is good for.
+-- under-pressure | When it all happens at once | The match is in five minutes and a judge is here.
+## Split up
+Explains who stays, who fixes and who talks.
+[play] Who goes where? :: Send four people to four jobs before the timer runs out.
+## After a bad match
+Shows how to talk about something that failed as something you learned.
+[compare] An excuse and a lesson :: The same failure told twice.

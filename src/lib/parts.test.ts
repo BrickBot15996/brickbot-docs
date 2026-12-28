@@ -1,0 +1,4 @@
+import { test } from 'node:test'; import assert from 'node:assert/strict';
+import { SIDE, bend, stiffness } from './channel.ts'; import { WHEEL, shoot } from './flywheel.ts';
+test('low-side channel is weak on its flat face and stiff on its edge', () => { assert.ok(Math.abs(stiffness(SIDE.low, 'flat') - 1645) < 10); assert.ok(bend(20, SIDE.low, 'flat') > 25 * bend(20, SIDE.normal, 'flat')); assert.ok(bend(20, SIDE.low, 'edge') < 0.05 * bend(20, SIDE.low, 'flat')); });
+test('a heavy flywheel keeps more speed over four shots, and takes longer to spin up', () => { const at = (k: keyof typeof WHEEL) => { const r = shoot(WHEEL[k]); return { last: r.before.at(-1)!, first: r.before[0]!, ready: r.speed.find(([, v]) => v > 0.9)![0] }; }; const l = at('light'), h = at('heavy'); console.log(l, h); assert.ok(h.last > l.last + 0.05 && h.ready > l.ready && h.first > 0.9 && l.first > 0.9); });

@@ -1,0 +1,10 @@
+---
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'bracket');
+---
+<bracket-steps class="toy" data-t={JSON.stringify(t)}>
+  <div class="toy__scene"><p class="toy__hint">{t.hint}</p><svg viewBox="-46 -34 92 68" class="fit" role="img" aria-label={t.label}><g data-ref="scene" /></svg></div>
+  <p class="bracket__no" data-ref="no"></p><p class="toy__status" data-ref="status" aria-live="polite"></p>
+  <div class="toy__controls"><div class="buttons"><button class="btn btn--ghost btn--sm" type="button" data-ref="back">{t.back}</button><button class="btn btn--primary btn--sm" type="button" data-ref="next">{t.next}</button></div></div>
+</bracket-steps>
+<script>import '../toys/first-part';</script>

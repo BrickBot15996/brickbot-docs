@@ -1,0 +1,12 @@
+---
+import Slider from './Slider.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'ten');
+---
+<ten-matches class="toy" data-t={JSON.stringify(t)}>
+  <div class="ten">{(['simple', 'clever'] as const).map((k) => <div class="ten__row"><p><b>{t[k]}</b><span data-ref={`${k}Is`}>{t[`${k}Is`]}</span></p>
+    <ol data-ref={k} aria-hidden="true">{Array.from({ length: 10 }, () => <li><i></i><span></span></li>)}</ol><p class="ten__sum" data-ref={`${k}Sum`}>0</p></div>)}</div>
+  <p class="toy__status" data-ref="status" aria-live="polite">{t.ready}</p>
+  <div class="toy__controls toy__controls--two"><Slider name="works" label={t.works} min={10} max={100} step={10} value={30} low={t.rarely} high={t.always} out="worksOut" /><div class="buttons"><button class="btn btn--primary btn--sm" type="button" data-ref="go">{t.go}</button></div></div>
+</ten-matches>
+<script>import '../toys/ten-matches';</script>

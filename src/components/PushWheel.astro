@@ -1,0 +1,8 @@
+---
+import ToyBox from './ToyBox.astro';
+import Segmented from './Segmented.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'push');
+---
+<ToyBox tag="push-wheel" t={t} view="-104 -74 208 148" two hint={t.hint}><Segmented name="wheel" legend={t.wheel} value="normal" options={(['normal', 'mecanum', 'odo'] as const).map((v) => ({ value: v, label: t[v] }))} /><p class="push__count" data-ref="count"></p></ToyBox>
+<script>import '../toys/wheels';</script>

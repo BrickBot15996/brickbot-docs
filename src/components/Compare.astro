@@ -1,0 +1,18 @@
+---
+/** Side-by-side table with a small drawing on top of each column. Rows: [question, gears, chain, belt]. */
+import { TAU, beltTeeth, chainLinks, gear, loop, meshAngle, pitchRadius, pulley, sprocket, wheelAngles } from '../lib/geom';
+interface Props { heads: [string, string, string]; rows: [string, string, string, string][]; caption: string }
+const { heads, rows, caption } = Astro.props;
+const deg = (a: number) => (a * 360) / TAU;
+const rb = pitchRadius(12, 13), bl = loop(40, 44, rb, 40 + (28 - 12) * 6.5, 44, rb), [b1, b2] = wheelAngles(bl, 28, 12, 12, 0);
+const rc = pitchRadius(9, 17), cl = loop(40, 44, rc, 40 + (22 - 9) * 8.5, 44, rc), [c1, c2] = wheelAngles(cl, 22, 9, 9, 0), links = chainLinks(cl, 22, 0);
+---
+<div class="compare"><table>
+  <caption class="sr-only">{caption}</caption>
+  <thead><tr><td></td>
+    <th scope="col"><svg viewBox="0 0 190 88" aria-hidden="true"><g class="gear" data-role="drive"><path fill-rule="evenodd" transform="translate(52 44)" d={gear(14, 3.9, 6)} /></g><g class="gear" data-role="last"><path fill-rule="evenodd" transform={`translate(${52 + 34 * 1.95} 44) rotate(${deg(meshAngle(0, 14, 20, 0))})`} d={gear(20, 3.9, 6)} /></g></svg>{heads[0]}</th>
+    <th scope="col"><svg viewBox="0 0 190 88" aria-hidden="true"><g class="gear" data-role="drive"><path fill-rule="evenodd" transform={`translate(40 44) rotate(${deg(c1)})`} d={sprocket(9, 17, 6)} /></g><g class="gear" data-role="last"><path fill-rule="evenodd" transform={`translate(${40 + 13 * 8.5} 44) rotate(${deg(c2)})`} d={sprocket(9, 17, 6)} /></g><g class="chain" style="--w: 8"><path class="chain__inner" d={links.inner} /><path class="chain__outer" d={links.outer} /><path class="chain__pins" d={links.pins} /></g></svg>{heads[1]}</th>
+    <th scope="col"><svg viewBox="0 0 190 88" aria-hidden="true"><g class="gear" data-role="drive"><path fill-rule="evenodd" transform={`translate(40 44) rotate(${deg(b1)})`} d={pulley(12, 13, 6)} /></g><g class="gear" data-role="last"><path fill-rule="evenodd" transform={`translate(${40 + 16 * 6.5} 44) rotate(${deg(b2)})`} d={pulley(12, 13, 6)} /></g><g class="belt"><path class="belt__band" d={bl.d} style="--w: 5" /><path class="belt__teeth" d={beltTeeth(bl, 28, 0, 5)} /></g></svg>{heads[2]}</th>
+  </tr></thead>
+  <tbody>{rows.map(([q, ...cells]) => <tr><th scope="row">{q}</th>{cells.map((c, i) => <td data-head={heads[i]}>{c}</td>)}</tr>)}</tbody>
+</table></div>

@@ -1,0 +1,8 @@
+---
+import ToyBox from './ToyBox.astro';
+import Segmented from './Segmented.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'jobs');
+---
+<ToyBox tag="three-jobs" t={t} view="-96 -56 192 108" two><Segmented name="job" legend={t.job} value="lift" options={(['lift', 'claw', 'intake'] as const).map((v) => ({ value: v, label: t[v] }))} /><Segmented name="muscle" legend={t.muscle} value="servo" options={(['motor', 'servo', 'crservo'] as const).map((v) => ({ value: v, label: t[v] }))} /></ToyBox>
+<script>import '../toys/electronics';</script>

@@ -1,0 +1,14 @@
+---
+import Segmented from './Segmented.astro';
+import { strings } from '../i18n';
+interface Props { gears?: 2 | 3 | 4 }
+const { gears = 2 } = Astro.props, t = strings(Astro.currentLocale, 'gearTrain');
+---
+<gear-train class="toy" data-t={JSON.stringify(t)}>
+  <div class="toy__scene toy__scene--parts"><canvas data-ref="parts" aria-hidden="true"></canvas><svg data-ref="scene" class="fit" viewBox="-44 -44 112 100" tabindex="0" role="application" aria-label={t.label}>
+    {[0, 1, 2, 3].map(() => <g class="grab" data-ref="gear" hidden><circle class="hit" /><path class="arrow" /></g>)}
+  </svg><p class="toy__hint" aria-hidden="true">{t.hint}</p></div>
+  <p class="toy__status" data-ref="status" aria-live="polite"></p>
+  <div class="toy__controls"><Segmented name="count" legend={t.count} value={String(gears)} options={['2', '3', '4'].map((v) => ({ value: v, label: v }))} /></div>
+</gear-train>
+<script>import '../toys/gear-train';</script>

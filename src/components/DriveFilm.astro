@@ -1,0 +1,25 @@
+---
+/** A Blender film of the robot doing an autonomous run: out for three balls and back. The numbers are its real place on the field in each frame; 20 of them a second. */
+import film from '../assets/robot/drive.mp4?url';
+import filmSmall from '../assets/robot/drive-s.mp4?url';
+import poster from '../assets/robot/drive.webp?url';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'path');
+---
+<drive-film class="drive" data-src={film} data-small={filmSmall}>
+  <video muted loop playsinline preload="none" poster={poster} width="1080" height="1000" aria-label={t.film} disablepictureinpicture></video>
+  <p class="readout" aria-hidden="true"><span>{t.x} <b>94.8</b></span><span>{t.y} <b>56.3</b></span><span>{t.heading} <b>187°</b></span></p>
+</drive-film>
+<script>
+  import poses from '../assets/robot/drive.json';
+  import { still } from '../lib/toy';
+  customElements.define('drive-film', class extends HTMLElement {
+    connectedCallback() {
+      const video = this.querySelector('video')!, out = this.querySelectorAll('b'); let raf = 0, at = -1;
+      const write = () => { const f = Math.min(poses.length - 1, Math.floor(video.currentTime * 20)); if (f !== at) { at = f; const [x, y, h] = poses[f]!; out[0]!.textContent = x!.toFixed(1); out[1]!.textContent = y!.toFixed(1); out[2]!.textContent = `${h}°`; } raf = requestAnimationFrame(write); };
+      video.addEventListener('playing', () => { cancelAnimationFrame(raf); write(); }); video.addEventListener('pause', () => cancelAnimationFrame(raf));
+      if (still.matches) return;
+      new IntersectionObserver(([e]) => { if (!e!.isIntersecting) return video.pause(); if (!video.src) video.src = this.offsetWidth * devicePixelRatio < 800 ? this.dataset.small! : this.dataset.src!; video.play().catch(() => {}); }).observe(this);
+    }
+  });
+</script>

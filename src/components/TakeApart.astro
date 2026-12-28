@@ -1,0 +1,43 @@
+---
+import Slider from './Slider.astro';
+import { strings } from '../i18n';
+import { loop, pitchRadius, pulleyOutline } from '../lib/geom';
+import { Z_AXIS, cap, innerWalls, ngon, outerWalls, shift, solid, type Solid } from '../lib/solid';
+const t = strings(Astro.currentLocale, 'apart');
+// The belt drive, in arbitrary units: two shafts, one above the other.
+const S = [-78, 78], P = 12, Z = 24, R = pitchRadius(Z, P);
+const plate = [...ngon(24, 62, 0, -78, Math.PI).slice(0, 13), ...ngon(24, 62, 0, 78, 0).slice(0, 13)];
+const windows = [ngon(4, 26, 0, 0, 0)];
+const l = loop(0, S[0], R, 0, S[1], R), ring = (off: number) => Array.from({ length: 150 }, (_, i) => { const p = l.at((i / 150) * l.length); return [p.x + p.nx * off, p.y + p.ny * off] as const; });
+const pieces: { part: string; go: number; key: number; svg: string }[] = [];
+const add = (part: string, go: number, o: Solid, bump = 0) => pieces.push({ part, go, key: o.z1 + bump, svg: solid(o) });
+const plateAt = (z0: number, go: number) => add('plate', go, { outline: plate, holes: [...S.map((y) => ngon(28, 17, 0, y)), ...windows], z0, z1: z0 + 7, color: '#77736a' });
+plateAt(-54, -235); plateAt(47, 235);
+S.forEach((y, i) => {
+  const e = i / 100; // the lower shaft is a hair nearer
+  for (const side of [-1, 1]) {
+    const hex = ngon(6, 9, 0, y);
+    add('bearing', side * 188, { outline: ngon(32, 17, 0, y), holes: [hex], z0: side < 0 ? -55 : 46, z1: side < 0 ? -45 : 56, color: '#d9d5c9' }, e);
+    add('spacer', side * 142, { outline: ngon(24, 13.500, 0, y), holes: [hex], z0: side < 0 ? -45 : 17, z1: side < 0 ? -17 : 45, color: '#f4f1e8' }, e);
+    add('pulley', 88, { outline: ngon(48, R + 8, 0, y), holes: [hex], z0: side < 0 ? -17 : 14, z1: side < 0 ? -14 : 17, color: '#ffec17' }, e);
+  }
+  add('pulley', 88, { outline: shift(pulleyOutline(Z, P), 0, y), holes: [hex(y)], z0: -14, z1: 14, color: '#ffec17' }, e);
+  for (let z = -66; z < 66; z += 6) add('shaft', -92, { outline: ngon(6, 8.600, 0, y), z0: z, z1: z + 6, color: '#b9b5a8' }, e - 0.02);
+});
+function hex(y: number) { return ngon(6, 9, 0, y); }
+const belt: Solid = { outline: ring(4), holes: [ring(-1)], z0: -12, z1: 12, color: '#a3203f' };
+pieces.push({ part: 'belt', go: 18, key: -13, svg: innerWalls(belt) }, { part: 'belt', go: 18, key: 14.5, svg: outerWalls(belt) + cap(belt) });
+pieces.sort((a, b) => a.key - b.key);
+const names = ['belt', 'pulley', 'shaft', 'bearing', 'spacer', 'plate'] as const;
+---
+<take-apart class="toy" data-t={JSON.stringify(t)} data-zx={Z_AXIS[0]} data-zy={Z_AXIS[1]}>
+  <div class="toy__scene"><svg viewBox="-300 -215 600 430" role="img" aria-label={t.label}>
+    <g data-ref="pieces">{pieces.map((p) => <g data-ref="piece" class="piece" data-part={p.part} data-go={p.go} data-key={p.key} set:html={p.svg} />)}</g>
+  </svg></div>
+  <p class="toy__status" data-ref="status" aria-live="polite">{t.pick}</p>
+  <div class="toy__controls toy__controls--two">
+    <Slider name="open" label={t.slider} min={0} max={100} value={0} low={t.together} high={t.open} inputRef="openIn" />
+    <div class="chips" role="group" aria-label={t.parts}>{names.map((n) => <button type="button" data-part={n} aria-pressed="false">{t[`n_${n}`]}</button>)}</div>
+  </div>
+</take-apart>
+<script>import '../toys/take-apart';</script>

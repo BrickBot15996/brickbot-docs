@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import Brick from '../components/Brick.astro';
+import { strings } from '../i18n';
+const t = strings('en', 'ui');
+---
+<Base title={t.lost} description={t.lostText}><div class="lost"><Brick says={['Oops.']} /><div><h1>{t.lost}</h1><p>{t.lostText}</p><a class="btn btn--primary" href="/en">{t.goHome}</a></div></div></Base>

@@ -1,0 +1,23 @@
+---
+/** The robot as a line drawing that turns into the real one. The pointer moves the line between them; left alone it moves by itself. */
+import Picture from './Picture.astro';
+---
+<wire-robot class="wire"><Picture name="wire" sizes="(max-width: 900px) 122vw, 760px" /><Picture name="cover-cad-real" class="wire__real" sizes="(max-width: 900px) 122vw, 760px" /></wire-robot>
+<script>
+  import { still } from '../lib/toy';
+  customElements.define('wire-robot', class extends HTMLElement {
+    connectedCallback() {
+      const card = this.closest<HTMLElement>('a') ?? this; let raf = 0, seen = false, now = 0.5, held: number | undefined, t = 0, last = 0;
+      const put = () => { this.style.setProperty('--cut', `${(now * 100).toFixed(2)}%`); this.style.setProperty('--line-on', Math.min(1, Math.min(now - 0.02, 0.9 - now) * 12).toFixed(2)); };
+      if (still.matches) return put();
+      const tick = (ms: number) => {
+        const dt = Math.min(0.05, (ms - last) / 1000); last = ms; if (held === undefined) t += dt;
+        // stays on each side for a moment
+        const want = held ?? Math.max(0, Math.min(1, 0.5 + 0.75 * Math.cos(t * 0.8))); now += (want - now) * (1 - Math.exp(-dt * 7)); put(); raf = seen ? requestAnimationFrame(tick) : 0;
+      };
+      new IntersectionObserver(([e]) => { seen = e!.isIntersecting; if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }).observe(this);
+      card.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = this.getBoundingClientRect(); held = Math.max(0, Math.min(1, (e.clientX - r.x) / r.width)); });
+      card.addEventListener('pointerleave', () => { if (held !== undefined) t = Math.acos(Math.max(-1, Math.min(1, (held - 0.5) / 0.75))) / 0.8; held = undefined; });
+    }
+  });
+</script>

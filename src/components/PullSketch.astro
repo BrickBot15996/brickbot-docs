@@ -1,0 +1,8 @@
+---
+import ToyBox from './ToyBox.astro';
+import Slider from './Slider.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'pull');
+---
+<ToyBox tag="pull-sketch" t={t} view="-84 -62 168 124" two hint={t.hint}><Slider name="add" label={t.add} min={0} max={24} value={0} low={t.flat} high={t.thick} out="add" /><Slider name="cut" label={t.cut} min={0} max={24} value={0} low={t.none} high={t.through} out="cut" /></ToyBox>
+<script>import '../toys/part-studios';</script>

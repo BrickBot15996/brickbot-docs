@@ -1,0 +1,26 @@
+---
+/** Everything on one page while the lessons are being written: what's planned, and what the team has to provide. */
+import Base from '../../layouts/Base.astro';
+import KindArt from '../../components/KindArt.astro';
+import { strings } from '../../i18n';
+import { KINDS } from '../../lib/outline';
+import { LANGS, courses, lessonsOf } from '../../lib/courses';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.currentLocale!, kinds = strings(lang, 'kinds'), all = courses(lang), places = all.flatMap(lessonsOf);
+const visuals = places.flatMap((p) => p.lesson.parts.flatMap((part) => part.visuals.map((v) => ({ ...p, part, v })))), needs = visuals.filter((x) => x.v.needs);
+const what: Record<string, string> = { play: 'You drag, slide or tap something and it reacts.', explore: 'You open it up or tap its parts to see what they are.', watch: 'A short loop or a few steps. Nothing to do but look.', compare: 'Two or more versions side by side, or one slider between them.', fix: 'Something is broken and you work out why.', code: 'Real code next to the thing it moves.' };
+---
+<Base title="The whole plan" description="Every lesson and visual planned for BrickDocs, and what the team needs to provide.">
+  <div class="plan">
+    <h1>The whole plan</h1>
+    <p class="plan__lead">{places.length} lessons and {visuals.length} visuals. Every lesson has its own page with the visuals described in place.</p>
+    <h2>Kinds of visuals</h2>
+    <ul class="plan__kinds">{KINDS.map((k) => <li><KindArt kind={k} small /><b>{kinds[k]}</b><span>{what[k]}</span><i>{visuals.filter((x) => x.v.kind === k).length}</i></li>)}</ul>
+    <h2 id="needs">What we need from the team</h2>
+    <p>{needs.length} of the {visuals.length} visuals need something first. The rest can be made with what we already have.</p>
+    <ul class="plan__needs">{needs.map(({ course, lesson, part, v }) => <li><b>{v.needs![0]!.toUpperCase() + v.needs!.slice(1)}</b><a href={`/${lang}/${course.id}/${lesson.slug}#${part.id}`}>{lesson.title}: {v.title}</a></li>)}</ul>
+    {all.map((c) => <section><h2><a href={`/${lang}/${c.id}`}>{c.title}</a></h2>
+      {c.stages.map((s) => <details><summary><b>{s.title}</b><span>{s.lessons.length} lessons</span></summary>
+        <ul>{s.lessons.map((l) => <li><a href={`/${lang}/${c.id}/${l.slug}`}>{l.title}</a><ul>{l.parts.map((p) => <li><p>{p.text}</p>{p.visuals.map((v) => <p class="plan__visual"><KindArt kind={v.kind} small /><span><b>{v.title}.</b> {v.does}</span></p>)}</li>)}{l.deeper.map((d) => <li><p>Go deeper: {d.title}. {d.text}</p></li>)}</ul></li>)}</ul></details>)}</section>)}
+  </div>
+</Base>

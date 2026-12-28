@@ -1,0 +1,7 @@
+---
+import ToyBox from './ToyBox.astro';
+import { strings } from '../i18n';
+const t = strings(Astro.currentLocale, 'view');
+---
+<ToyBox tag="view-match" t={t} view="-100 -72 200 144" hint={t.hint}><div class="chips" role="group" aria-label={t.views}>{t.names.map((n, i) => <button type="button" data-view={i} aria-pressed="false">{n}</button>)}</div></ToyBox>
+<script>import '../toys/first-look';</script>
