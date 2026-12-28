@@ -1,0 +1,66 @@
+---
+title: "Our controller: PDFS"
+description: Four numbers that move a slide to the right height.
+---
+<Intro>
+
+“Go to 60 centimetres” sounds simple. But a motor only understands power, so something has to decide how much, in every loop. That’s our **PDFS controller**.
+
+</Intro>
+
+<Step id="p-go-towards-it" title="P: go towards it">
+
+  The **error** is how far you still have to go. P pushes harder the bigger the error is.
+
+  <Play slot="toy" name="only-p" />
+
+  <Fragment slot="remember">
+
+  `power = kP * error`. Far away means a strong push, close means a gentle one.
+
+  </Fragment>
+</Step>
+
+<Step id="d-slow-down-in-time" title="D: slow down in time">
+
+  With a strong P, the slide is still fast when it arrives. D pushes against the speed, like a brake that knows how quick you are.
+
+  <Play slot="toy" name="add-d" />
+
+  <Fragment slot="remember">
+
+  First raise P until it’s fast and goes a little too far. Then add D until it doesn’t.
+
+  </Fragment>
+</Step>
+
+<Step id="f-and-s-beat-gravity-and-friction" title="F and S: beat gravity and friction">
+
+  A slide is heavy, and it rubs. **F** is a constant push that carries the weight. **S** is a small kick that beats friction close to the target.
+
+  <Play slot="toy" name="let-go" />
+
+  <Fragment slot="remember">
+
+  Tune F first: the slide should stay where you put it. Then P, then D, and S at the end.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="What does it look like in the code?">
+
+  You create it once, and call `compute` exactly once per loop:
+
+  `controller = new PDFSController(kP, kD, kF, kStatic)`
+
+  `power = controller.compute(motor.getCurrentPosition(), target)`
+
+  The numbers here fit the slide on this page. Yours will be different, because a real encoder counts in ticks and not in centimetres.
+
+  </Fold>
+  <Fold q="And for an arm?">
+
+  An arm is heaviest when it’s level, and weighs nothing when it points straight up. So F has to change with the angle. For that, give the controller the cosine of the angle with `setFeedforwardMultiplier()` in every loop.
+
+  </Fold>
+  </Fragment>
+</Step>

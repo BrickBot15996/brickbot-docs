@@ -99,5 +99,11 @@ export const PLAYS = plays({
   'two-drivers': { file: 'subsystems', view: '-108 -62 216 124', two: true, controls: [['slide', 'heading', 0, 180, 180, 15, true], ['go', ['away', 'reset=x']]] },
   'done-yet': { file: 'commands', view: '-108 -50 216 100', controls: [['go', ['go']]] },
   'build-shot': { file: 'commands', view: '-112 -66 224 132', controls: [['pick', 'group', ['Sequential', 'Parallel']], ['go', ['go', 'clear=x']], ['go', ['open=x', 'wait=x', 'feed=x', 'close=x']]] },
+  'only-p': { file: 'control', view: '-108 -62 216 124', two: true, controls: [['slide', 'p', 0, 400, 5, 5, true], ['go', ['jump']], ['out', ['error', 'power']]] },
+  'add-d': { file: 'control', view: '-108 -62 216 124', two: true, controls: [['slide', 'd', 0, 100, 0, 2, true], ['go', ['jump']]] },
+  'let-go': { file: 'control', view: '-108 -62 216 124', controls: [['tick', ['f', 's'], ['f', 's']], ['out', ['error', 'power']]] },
+  'jump-glide': { file: 'control', view: '-108 -62 216 124', two: true, controls: [['slide', 'top', 40, 160, 100, 10, true], ['slide', 'push', 50, 600, 200, 25, true], ['go', ['go']], ['out', ['time']]] },
+  'hold-speed': { file: 'control', view: '-108 -62 216 124', two: true, controls: [['slide', 'f', 0, 6, 0, 0.1, true], ['slide', 'p', 0, 60, 0, 1, true], ['go', ['go']], ['out', ['hits']]] },
+  'full-power': { file: 'control', view: '-108 -62 216 124', two: true, controls: [['slide', 'under', 20, 200, 60, 10, true], ['go', ['go']], ['out', ['with_', 'without']]] },
 });
 export type PlayName = keyof typeof PLAYS;

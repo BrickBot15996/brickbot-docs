@@ -155,7 +155,7 @@ Explains the push that holds the slide up, and the small kick for the last milli
 -- motion-profiles | Motion profiles | Speed up, cruise, slow down.
 ## A plan for the movement
 Explains why a planned move is smoother than a jump.
-[compare] Jump or glide :: The same arm with and without a profile, carrying a full cup.
+[compare] Jump or glide :: The same slide with and without a profile, carrying a full cup.
 -- flywheel-control | Hold the flywheel at speed | Control speed instead of position.
 ## Aim for a speed
 Explains the speed controller and the feedforward that does most of the work.

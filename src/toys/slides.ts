@@ -3,8 +3,8 @@ import { put } from '../lib/shots';
 import { MOTORS, pull } from '../lib/motor';
 
 const at = (el: Element, x: number, y: number, a = 0) => el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a.toFixed(2)})`);
-const rail = (x: number, y: number, w: number, h: number) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1" fill="url(#alu)"/><path d="M${x + w / 2} ${y + 3}V${y + h - 3}" stroke="#000" stroke-opacity=".25" stroke-width="1.400" stroke-dasharray="1.200 5"/>`;
-const ALU = '<defs><linearGradient id="alu"><stop offset="0" stop-color="#8f8d86"/><stop offset=".3" stop-color="#e4e2da"/><stop offset=".7" stop-color="#b4b1a8"/><stop offset="1" stop-color="#6f6c64"/></linearGradient></defs>';
+export const rail = (x: number, y: number, w: number, h: number) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1" fill="url(#alu)"/><path d="M${x + w / 2} ${y + 3}V${y + h - 3}" stroke="#000" stroke-opacity=".25" stroke-width="1.400" stroke-dasharray="1.200 5"/>`;
+export const ALU = '<defs><linearGradient id="alu"><stop offset="0" stop-color="#8f8d86"/><stop offset=".3" stop-color="#e4e2da"/><stop offset=".7" stop-color="#b4b1a8"/><stop offset="1" stop-color="#6f6c64"/></linearGradient></defs>';
 const wheel = (x: number, y: number, r = 3.4) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#26251f" stroke="#8e8b81" stroke-width="1.200"/><circle cx="${x}" cy="${y}" r=".9" fill="#8e8b81"/>`;
 const LEN = 62, STEP = 40; // drawn length of a rail, and how far each one can go
 /** Three rails, the second and third move. `u` from 0 to 1 over both. One string: from the spool over the top of each rail to the foot of the next. */
