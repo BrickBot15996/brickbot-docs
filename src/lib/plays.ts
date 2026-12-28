@@ -71,5 +71,14 @@ export const PLAYS = plays({
   'cable-slide': { file: 'wires', view: '-108 -50 216 106', two: true, controls: [['slide', 'out', 0, 100, 0], ['pick', 'how', ['loose', 'chain', 'coil', 'reel']]] },
   'turn-snap': { file: 'wires', view: '-108 -62 216 124', two: true, controls: [['slide', 'a', -300, 300, 0, 5, true], ['out', ['left']], ['go', ['again']]] },
   'probe-it': { file: 'wires', view: '-112 -62 224 104', controls: [['go', ['again']]] },
+  // Make it better
+  'cycle-time': { file: 'better', view: '-108 -40 216 102', two: true, controls: [['slide', 'there', 1, 6, 4, 0.5, true], ['slide', 'grab', 1, 6, 5, 0.5, true], ['slide', 'back', 1, 6, 4, 0.5, true], ['slide', 'shoot', 1, 6, 3, 0.5, true], ['out', ['one', 'n']]] },
+  'what-helped': { file: 'better', view: '-108 -56 216 112', controls: [['tick', ['rubber', 'hood', 'speed']], ['go', ['go', 'again']]] },
+  'three-weeks': { file: 'better', view: '-108 -50 216 92', two: true, controls: [['slide', 'build', 0, 21, 0, 1, true], ['out', ['score']]] },
+  'ninety-five': { file: 'better', view: '-108 -34 216 70', two: true, controls: [['slide', 'n', 1, 12, 10, 1, true], ['slide', 'p', 80, 100, 95, 1, true], ['out', ['clean']]] },
+  'race-self': { file: 'better', view: '-108 -50 216 100', two: true, controls: [['slide', 'kg', 8, 18, 15, 1, true], ['out', ['gap']], ['go', ['go']]] },
+  'lose-grams': { file: 'better', view: '-240 -310 480 320', controls: [['tick', ['pockets', 'screws', 'brackets', 'cables', 'gearbox', 'axles']], ['out', ['sum']]] },
+  'practice-curve': { file: 'better', view: '-108 -54 216 104', two: true, controls: [['slide', 'h', 0, 40, 0, 1, true], ['out', ['drive', 'make']]] },
+  'field-drill': { file: 'better', view: '-108 -64 216 128', controls: [['pick', 'drill', ['stop', 'eight', 'fetch', 'call']]] },
 });
 export type PlayName = keyof typeof PLAYS;
