@@ -1,0 +1,73 @@
+---
+title: Find your way around the project
+description: Lots of folders, and you will only touch two of them.
+---
+<Intro>
+
+The project has hundreds of files. Almost all of them belong to somebody else, and you can ignore them.
+
+</Intro>
+
+<Step id="two-folders-that-matter" title="Two folders that matter">
+
+  The yellow ones are ours. Open the folders to see what’s inside.
+
+  <Tree slot="toy" label="The folders of the quickstart" items={[
+    ['FtcRobotController', 'The official app that runs on the robot. Never change it.'],
+    ['TeamCode', 'All our code.', '', [
+      ['java/org/brickbot/ftc/examplecode', 'This season’s robot. You work here.', 'ours', [
+        ['RobotHardware.java', 'The whole robot in one object'],
+        ['Constants.java', 'The numbers you tune'],
+        ['TeleOpBindings.java', 'Which button does what'],
+        ['subsystems', 'One file for each mechanism: Intake, Turret, MecanumDrive…'],
+        ['teleop', 'The programs the drivers can start'],
+      ]],
+      ['kotlin/brickbot/quickstart', 'Our framework. The same every season.', 'ours', [
+        ['commandbase', 'Doing things in order, without waiting'],
+        ['controlalgorithms', 'Moving to a position and staying there'],
+        ['devices', 'Our motors, servos and encoders'],
+        ['opmode', 'What happens between start and stop'],
+        ['subsystems', 'Runs all the mechanisms, in every loop'],
+      ]],
+    ]],
+    ['build.dependencies.gradle', 'The list of libraries. It changes about once a season.'],
+    ['libs', 'Files the build needs. Leave them alone.'],
+  ]} />
+
+  <Fragment slot="remember">
+
+  You’ll spend nearly all your time in the season folder.
+
+  </Fragment>
+  <Fragment slot="more">
+  <Fold q="Why is one folder Java and the other one Kotlin?">
+
+  They’re two languages that understand each other. The season code is in Java, because that’s what most examples and teams use. The framework is in Kotlin, because it’s shorter to write. You can use the framework without knowing any Kotlin.
+
+  </Fold>
+  </Fragment>
+</Step>
+
+<Step id="shared-code-season-code" title="Shared code, season code">
+
+  Ask one question: would next year’s robot need this too, whatever the game is?
+
+  <Sort slot="toy" label="Pieces of code and where they belong" ask="Where does it go?" bins={['Season code', 'Quickstart']} cards={[
+    ['How many balls fit into the robot', 0, 'Next year there may not even be balls.'],
+    ['A motor that skips writes that are too small', 1, 'Every robot has motors, so every robot profits.'],
+    ['The angle of the hood for a long shot', 0, 'It only makes sense for this shooter.'],
+    ['Running commands one after another', 1, 'Every season needs that.'],
+    ['Which button starts the intake', 0, 'Drivers and mechanisms change every year.'],
+    ['A fix for the controller that holds a slide in place', 1, 'If it was wrong here, it’s wrong for every future robot too.'],
+    ['The name of the front left motor', 0, 'It belongs to this robot’s wiring.'],
+    ['Reading all sensors of a hub at once', 1, 'The hubs stay the same, and it makes every robot faster.'],
+    ['Where the goal is on the field', 0, 'A new game, a new field.'],
+    ['A quick hack for tomorrow’s competition', 0, 'Never put a hack in the shared code. Next year’s team will find it at midnight.'],
+  ]} />
+
+  <Fragment slot="remember">
+
+  If you’re not sure, put it in the season code. It’s easy to move later.
+
+  </Fragment>
+</Step>

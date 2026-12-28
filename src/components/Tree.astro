@@ -1,0 +1,9 @@
+---
+/** Folders that open.  items: [name, what it's for, 'ours' or '', what's inside] */
+type Item = [name: string, note: string, is?: 'ours' | '', inside?: Item[]];
+interface Props { items: Item[]; label?: string; inner?: boolean }
+const { items, label, inner } = Astro.props;
+---
+<ul class:list={['tree', !inner && 'toy']} aria-label={label}>{items.map(([name, note, is, inside]) => <li data-is={is || undefined}>{inside
+  ? <details open={is === 'ours' || inside.some((i) => i[2] === 'ours' || i[3])}><summary><code>{name}</code> <span>{note}</span></summary><Astro.self items={inside} inner /></details>
+  : <p><code>{name}</code> <span>{note}</span></p>}</li>)}</ul>
