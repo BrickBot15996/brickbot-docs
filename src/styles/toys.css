@@ -53,6 +53,8 @@
 .gear .spool { fill: var(--steel); } .gear .spool-hole { fill: var(--surface); }
 .gear .mark-line, .mark-line { fill: none; stroke: var(--black); stroke-width: 6; stroke-linecap: round; }
 .hit { fill: transparent; }
+/* A moving drawing with nothing to grab lets the mouse through: many are redrawn every frame, and a scroll dies when the shape it started on disappears */
+.toy[data-moving] [data-ref='scene']:not(:has([tabindex], .grab, .grip)) { pointer-events: none; }
 /* touch-action does nothing on an SVG group, so it goes on the shapes inside */
 .grab { cursor: grab; } .grab * { touch-action: none; } .grab:active { cursor: grabbing; }
 .arrow { fill: none; stroke: var(--yellow); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }

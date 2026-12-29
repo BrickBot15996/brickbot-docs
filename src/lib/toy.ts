@@ -37,7 +37,8 @@ export abstract class Toy extends HTMLElement {
     const step = (now: number) => {
       const dt = Math.min(0.05, Math.max(0, (now - this.last) / 1000));
       this.last = now;
-      this.frame = this.seen && this.tick(dt, now / 1000) ? requestAnimationFrame(step) : 0;
+      const more = this.seen && this.tick(dt, now / 1000);
+      this.toggleAttribute('data-moving', more); this.frame = more ? requestAnimationFrame(step) : 0;
     };
     this.frame = requestAnimationFrame(step);
   }
