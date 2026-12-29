@@ -138,8 +138,8 @@ belt-name .toy__status { text-align: center; }
 .ball__stops { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; gap: 6px; padding: 0; list-style: none; font-size: clamp(0.8rem, 2.4vw, 1rem); color: var(--ink-3); } .ball__stops li { transition: color 0.2s; } .ball__stops [data-past] { color: var(--ink-2); } .ball__stops [data-on] { color: var(--yellow); font-weight: 700; }
 
 /* the season */
-.toy__scene.season { aspect-ratio: 4 / 3; background: #000; margin-bottom: 18px; } .season > * { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-height: none; opacity: 0; transition: opacity 0.45s; } .season > img { object-fit: cover; }
-[data-show='field'] [data-ref='field'], [data-show='sketch'] [data-ref='sketch'], [data-show='film'] video, [data-show='top'] [data-ref='top'] { opacity: 1; }
+.toy__scene.season { aspect-ratio: 4 / 3; background: #000; margin-bottom: 18px; } .season > * { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-height: none; opacity: 0; transition: opacity 0.45s; } .season > [data-ref='top'] { object-fit: cover; }
+[data-show='field'] [data-ref='field'], [data-show='sketch'] [data-ref='sketch'], [data-show='film'] [data-ref='film'], [data-show='top'] [data-ref='top'] { opacity: 1; }
 .season__sketch { fill: none; stroke: var(--yellow); stroke-width: 5; stroke-linejoin: round; } .season__idea, .season__mark { fill: none; stroke: var(--yellow); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } .season__idea { stroke-dasharray: 5 5; } .season__mark { stroke: var(--ink); }
 .season__now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; } .season__now b { font-size: 1.7rem; font-weight: 800; font-stretch: 114%; line-height: 1.1; } .season__now span { color: var(--ink-3); } .toy__status.season__text { margin-top: 6px; font-weight: 400; color: var(--ink-2); } .season__link a { display: inline-block; padding: 10px 0; }
 

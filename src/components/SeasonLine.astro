@@ -1,8 +1,10 @@
 ---
-/** The season as a line you scrub: the home page's build film, stopped at the picture that fits each step. Before and after the film, a drawing or another render takes over. */
+/** The season as a line you scrub: the home page's build film, stopped at the picture that fits each step. Before and after the film, a drawing or the film of the robot driving takes over. */
 import film from '../assets/robot/build.mp4?url';
 import filmSmall from '../assets/robot/build-s.mp4?url';
 import data from '../assets/robot/build.json';
+import drive from '../assets/robot/drive.mp4?url';
+import driveSmall from '../assets/robot/drive-s.mp4?url';
 import top from '../assets/robot/drive.webp?url';
 import { strings } from '../i18n';
 import { courses, lessonsOf } from '../lib/courses';
@@ -12,11 +14,11 @@ const at = [-1, 0, s[1]!, s[2]!, s[5]!, s[6]!, data.frames - 40, -2, s[1]!];
 for (const [, , , path] of t.steps) if (!places.some((p) => `${p.course.id}/${p.lesson.slug}` === path)) throw new Error(`The season line links to "${path}", which isn't in any outline.`);
 const ring = (q: number[][]) => `M${q.map((p) => p.join(' ')).join('L')}Z`;
 ---
-<season-line class="toy" data-src={film} data-small={filmSmall} data-at={at.join()} data-t={JSON.stringify({ steps: t.steps, link: t.link, lang })}>
-  <div class="toy__scene toy__scene--bleed season"><video muted playsinline preload="none" width="1280" height="960" aria-hidden="true" disablepictureinpicture></video>
+<season-line class="toy" data-src={film} data-small={filmSmall} data-drive={drive} data-drive-small={driveSmall} data-at={at.join()} data-t={JSON.stringify({ steps: t.steps, link: t.link, lang })}>
+  <div class="toy__scene toy__scene--bleed season"><video data-ref="film" muted playsinline preload="none" width="1280" height="960" aria-hidden="true" disablepictureinpicture></video>
     <svg viewBox="0 0 1600 1200" aria-hidden="true" data-ref="sketch"><path class="season__sketch" d={ring(data.outline) + data.holes.map(ring).join('')} /></svg>
     <svg viewBox="-60 -20 264 184" aria-hidden="true" data-ref="field"><rect width="144" height="144" class="field__floor" /><path class="field__tiles" d={[24, 48, 72, 96, 120].map((v) => `M${v} 0V144M0 ${v}H144`).join('')} /><path class="season__idea" d="M20 120C30 70 60 100 72 84S96 40 124 30" /><path class="season__idea" d="M112 26l13 3-5 12" /><g class="season__mark"><circle cx="20" cy="120" r="7" /><path d="M66 66l12 12M78 66 66 78" /></g></svg>
-    <img src={top} alt="" loading="lazy" data-ref="top" width="1080" height="1000" /></div>
+    <video data-ref="top" muted loop playsinline preload="none" poster={top} width="1080" height="1000" aria-hidden="true" disablepictureinpicture></video></div>
   <p class="season__now"><b data-ref="name">{t.steps[0]![0]}</b><span data-ref="when">{t.steps[0]![1]}</span></p>
   <p class="toy__status season__text" data-ref="status" aria-live="polite">{t.steps[0]![2]}</p>
   <label class="slider"><span class="sr-only">{t.slider}</span><input type="range" min="0" max={t.steps.length - 1} step="1" value="0" autocomplete="off" /></label>
