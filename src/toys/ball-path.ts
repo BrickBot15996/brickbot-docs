@@ -1,3 +1,4 @@
+import { loadFilm } from '../lib/film';
 import { Toy, holdPage, still } from '../lib/toy';
 
 const ENDS = [12, 34, 55, 74, 88, 101]; // where on the path each stop ends, in percent
@@ -16,8 +17,8 @@ class BallPath extends Toy {
       for (let i = Math.max(0, now - 24); i <= Math.min(200, now + 24); i++) { const d = Math.hypot(spots[i]![0] - p.x, spots[i]![1] - p.y); if (d < near) { near = d; best = i; } } input.value = String(best / 2); draw();
     });
     for (const k of ['pointerup', 'pointercancel']) ball.addEventListener(k, () => { on = false; });
-    const video = this.querySelector('video')!;
-    if (!still.matches) new IntersectionObserver(([e]) => { if (!e!.isIntersecting) return video.pause(); if (!video.src) video.src = this.offsetWidth * devicePixelRatio < 1000 ? this.dataset.small! : this.dataset.src!; video.play().catch(() => {}); }).observe(this);
+    const video = this.querySelector('video')!; let seen = false;
+    if (!still.matches) new IntersectionObserver(([e]) => { seen = e!.isIntersecting; if (!seen) return video.pause(); loadFilm(video, this.offsetWidth * devicePixelRatio < 1000 ? this.dataset.small! : this.dataset.src!).then(() => { if (seen) video.play().catch(() => {}); }); }).observe(this);
     draw();
   }
 }

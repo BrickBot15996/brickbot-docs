@@ -12,14 +12,15 @@ const t = strings(Astro.currentLocale, 'path');
 </drive-film>
 <script>
   import poses from '../assets/robot/drive.json';
+  import { loadFilm } from '../lib/film';
   import { still } from '../lib/toy';
   customElements.define('drive-film', class extends HTMLElement {
     connectedCallback() {
-      const video = this.querySelector('video')!, out = this.querySelectorAll('b'); let raf = 0, at = -1;
+      const video = this.querySelector('video')!, out = this.querySelectorAll('b'); let raf = 0, at = -1, seen = false;
       const write = () => { const f = Math.min(poses.length - 1, Math.floor(video.currentTime * 20)); if (f !== at) { at = f; const [x, y, h] = poses[f]!; out[0]!.textContent = x!.toFixed(1); out[1]!.textContent = y!.toFixed(1); out[2]!.textContent = `${h}°`; } raf = requestAnimationFrame(write); };
       video.addEventListener('playing', () => { cancelAnimationFrame(raf); write(); }); video.addEventListener('pause', () => cancelAnimationFrame(raf));
       if (still.matches) return;
-      new IntersectionObserver(([e]) => { if (!e!.isIntersecting) return video.pause(); if (!video.src) video.src = this.offsetWidth * devicePixelRatio < 800 ? this.dataset.small! : this.dataset.src!; video.play().catch(() => {}); }).observe(this);
+      new IntersectionObserver(([e]) => { seen = e!.isIntersecting; if (!seen) return video.pause(); loadFilm(video, this.offsetWidth * devicePixelRatio < 800 ? this.dataset.small! : this.dataset.src!).then(() => { if (seen) video.play().catch(() => {}); }); }).observe(this);
     }
   });
 </script>

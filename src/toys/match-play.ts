@@ -1,18 +1,19 @@
 import { AUTO, DRIVE, FLOWERS_OPEN, LAST, SCORES, SPEED, total } from '../lib/match';
+import { loadFilm } from '../lib/film';
 import { Toy } from '../lib/toy';
 
 class MatchPlay extends Toy {
   at = 0; slider!: HTMLInputElement; film!: HTMLVideoElement;
   setup() {
     this.slider = this.querySelector('input[type=range]')!; this.film = this.$<HTMLVideoElement>('film');
-    this.$('go').addEventListener('click', () => { if (!this.film.paused) return this.film.pause(); this.near(); if (this.at >= LAST) { this.at = 0; this.seek(); } this.film.play().catch(() => {}); });
+    this.$('go').addEventListener('click', () => { if (!this.film.paused) return this.film.pause(); if (this.at >= LAST) this.at = 0; const go = this.$('go'); go.setAttribute('aria-busy', 'true'); this.near().then(() => this.film.play()).catch(() => {}).finally(() => go.removeAttribute('aria-busy')); });
     for (const e of ['play', 'pause', 'ended']) this.film.addEventListener(e, () => { if (e === 'ended') this.at = LAST; this.draw(); this.wake(); });
     this.film.addEventListener('seeked', () => { if (this.film.paused) this.seek(); }); // the line may have moved on while the film was still looking
-    this.onChange(() => { this.near(); this.film.pause(); this.at = Number(this.slider.value); this.seek(); this.draw(); });
+    this.onChange(() => { this.film.pause(); this.at = Number(this.slider.value); this.near(); this.draw(); });
     new IntersectionObserver(([e]) => { if (!e!.isIntersecting) this.film.pause(); }).observe(this.film);
     this.draw();
   }
-  near() { if (!this.film.src) { this.film.preload = 'metadata'; this.film.src = this.film.offsetWidth * devicePixelRatio < 800 ? this.dataset.small! : this.dataset.src!; } }
+  near() { const w = this.film.offsetWidth; return loadFilm(this.film, w < 500 || w * devicePixelRatio < 800 ? this.dataset.small! : this.dataset.src!).then(() => { if (this.film.paused) this.seek(); }); }
   seek() { const to = this.at / SPEED; if (!this.film.seeking && Math.abs(this.film.currentTime - to) > 0.02) this.film.currentTime = to; }
   tick() { if (this.film.paused) return false; if (!this.film.seeking) this.at = Math.min(LAST, this.film.currentTime * SPEED); this.draw(); return true; }
   draw() {
