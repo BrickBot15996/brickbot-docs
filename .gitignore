@@ -9,5 +9,3 @@ dist/
 assets/cad/*
 !assets/cad/.gitkeep
 
-# what docs-preview.brickbot.ro serves
-.preview/
