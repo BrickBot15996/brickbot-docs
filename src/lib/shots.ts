@@ -10,3 +10,5 @@ const image = (name: ShotName, x: number, y: number, w: number, h: number, more:
 export const lay = (name: ShotName, k = 1, more = '') => { const [x, y, w, h] = box(name); return image(name, x * k, y * k, w * k, h * k, more); };
 /** With its middle on (x, y). */
 export const put = (name: ShotName, x = 0, y = 0, k = 1, more = '') => { const [, , w, h] = box(name); return image(name, x - (w * k) / 2, y - (h * k) / 2, w * k, h * k, more); };
+/** An arm from (0, 0) to (l, 0): a real square beam with its first and last hole on the ends, or a channel when it is long. */
+export const bar = (l: number) => (l > 60 ? put('channel-side', l / 2, 0, (l + 8) / 216) : put('beam-face', l / 2, 0, l / 48));

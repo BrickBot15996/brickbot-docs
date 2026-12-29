@@ -1,5 +1,6 @@
 import { Toy, clamp, holdPage, still } from '../lib/toy';
 import { spot } from '../lib/spin';
+import { rail } from './slides';
 import { box, lay, put, type ShotName } from '../lib/shots';
 
 const at = (el: Element, x: number, y: number, a = 0) => el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a.toFixed(2)})`);
@@ -33,7 +34,7 @@ customElements.define('share-out', ShareOut);
 const RAISE: Record<string, number> = { battery: 25, shooter: 40, slides: 55 };
 class TipOver extends Toy {
   static lazy = true; a = 0; v = 0; t0 = -1;
-  setup() { this.$('scene').innerHTML = `<path class="ground" d="M-104 56H104"/><g data-ref="bot"><g transform="translate(-20 56) scale(.25)">${lay('chassis-side')}<g data-ref="top">${lay('turret-side')}</g><g data-ref="rails">${[0, 1, 2].map((i) => `<rect x="${-150 + i * 16}" y="${-330 - i * 90}" width="14" height="${i ? 200 : 270}" fill="#c9c5b8" stroke="#000"/>`).join('')}</g><g data-ref="bat">${put('battery', 0, 0, 0.7)}</g></g><g data-ref="cg"><circle r="5" fill="none" stroke="#ffec17" stroke-width="1.500"/><path d="M-5 0H5M0 -5V5" stroke="#ffec17" stroke-width="1.500"/></g></g><path data-ref="plumb" class="hot" stroke-width="1" stroke-dasharray="2 3"/>`; this.onChange(() => { this.t0 = -1; this.a = this.v = 0; this.draw(); }); this.$('go').addEventListener('click', () => { this.t0 = 0; this.a = this.v = 0; this.wake(); }); this.draw(); }
+  setup() { this.$('scene').innerHTML = `<path class="ground" d="M-104 56H104"/><g data-ref="bot"><g transform="translate(-20 56) scale(.25)">${lay('chassis-side')}<g data-ref="top">${lay('turret-side')}</g><g data-ref="rails">${[0, 1, 2].map((i) => rail(-150 + i * 16, -330 - i * 90, 14, 270)).join('')}</g><g data-ref="bat">${put('battery', 0, 0, 0.7)}</g></g><g data-ref="cg"><circle r="5" fill="none" stroke="#ffec17" stroke-width="1.500"/><path d="M-5 0H5M0 -5V5" stroke="#ffec17" stroke-width="1.500"/></g></g><path data-ref="plumb" class="hot" stroke-width="1" stroke-dasharray="2 3"/>`; this.onChange(() => { this.t0 = -1; this.a = this.v = 0; this.draw(); }); this.$('go').addEventListener('click', () => { this.t0 = 0; this.a = this.v = 0; this.wake(); }); this.draw(); }
   get high() { return [...ticked(this)].reduce((n, k) => n + RAISE[k]!, 130); }
   tick(dt: number) { if (this.t0 < 0) return false; this.t0 += dt; const push = this.t0 < 0.9 ? 0.62 : 0, h = this.high, r = 112, a = this.a; this.v += ((push * (h * Math.cos(a) + r * Math.sin(a)) - (r * Math.cos(a) - h * Math.sin(a))) / 4) * dt; this.a = clamp(a + this.v * dt * (still.matches ? 4 : 1), 0, 1.45); if (this.a === 0 || this.a >= 1.45) this.v = 0; this.draw(); return this.t0 < 2.6; }
   draw() {

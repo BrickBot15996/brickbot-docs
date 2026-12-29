@@ -123,6 +123,8 @@
  "roll-pod-4": {"take":"3110-0001-0002 <3>.*32mm Omni","view":"top","pitch":40,"px":240},
  "roll-pod-5": {"take":"3110-0001-0002 <3>.*32mm Omni","view":"top","pitch":50,"px":240},
  "nut-plain": {"file":"Into The Deep robot.gltf","take":"M3 Nut  REV-41-1126 #0$","box":[[14,24],[60,80],[-60,-40]],"view":"front","px":300},
+ "beam-face": {"take":"1106 Series.*#0$","view":"front","px":500},
+ "channel-side": {"take":"1121 Series.*#0$","view":"top","px":900},
  "nectar-red": {"file":"BioBuzz field.gltf","take":"Red Nectar #0","view":"front","px":300},
  "nectar-blue": {"file":"BioBuzz field.gltf","take":"Blue Nectar #0","view":"front","px":300},
  "bee-gate": {"file":"BioBuzz robot.gltf","take":"Part 17 #","view":"left","px":300},

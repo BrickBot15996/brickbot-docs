@@ -1,5 +1,6 @@
 import { Toy, clamp, holdPage, still } from '../lib/toy';
 import { spot } from '../lib/spin';
+import { rail } from './slides';
 import { lay, put } from '../lib/shots';
 
 const at = (el: Element, x: number, y: number, a = 0) => el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a.toFixed(2)})`);
@@ -52,7 +53,7 @@ customElements.define('tug-it', TugIt);
 
 class CableSlide extends Toy {
   static lazy = true;
-  setup() { this.$('scene').innerHTML = `<g transform="translate(-60 50) scale(.2)">${put('chassis-side', 0, -150)}</g><path class="ground" d="M-104 50H104"/><rect x="-96" y="-18" width="86" height="7" rx="1.500" fill="#8f8d86"/><g data-ref="car"><rect x="-96" y="-9" width="86" height="6" rx="1.500" fill="#d9d7ce"/>${put('servo-side', -4, -8, 0.3)}</g><path data-ref="wire" fill="none" stroke="#ff9b2f" stroke-width="2.200" stroke-linejoin="round"/><g data-ref="more"></g>`; this.onChange(() => this.draw()); this.draw(); }
+  setup() { this.$('scene').innerHTML = `<g transform="translate(-60 50) scale(.2)">${put('chassis-side', 0, -150)}</g><path class="ground" d="M-104 50H104"/><g transform="translate(-53 -14.500) rotate(90)">${rail(-3, -43, 6, 86)}</g><g data-ref="car"><g transform="translate(-53 -8.500) rotate(90)">${rail(-2, -43, 4, 86)}</g>${put('servo-side', -4, -8, 0.3)}</g><path data-ref="wire" fill="none" stroke="#ff9b2f" stroke-width="2.200" stroke-linejoin="round"/><g data-ref="more"></g>`; this.onChange(() => this.draw()); this.draw(); }
   draw() {
     const e = Number(this.value('out')) / 100, how = this.value('how'), x = -8 + e * 84; at(this.$('car'), e * 84, 0); const w = this.$('wire'), more = this.$('more'); more.innerHTML = ''; w.setAttribute('stroke-width', '2.2');
     if (how === 'loose') { const sag = 84 - e * 72; w.setAttribute('d', `M-90 -20C-70 ${-20 + sag * 0.4} ${x - 40} ${10 + sag * 0.9} ${x} -4`); if (e > 0.3 && e < 0.75) more.innerHTML = `<path class="bad" stroke-width="2" d="M${x - 34} ${24 - e * 14}l8 8m0 -8l-8 8"/>`; }

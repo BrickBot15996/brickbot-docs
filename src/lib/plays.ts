@@ -40,7 +40,7 @@ export const PLAYS = plays({
   // Arms and dropdowns
   'hold-out': { file: 'arms', view: '-108 -106 216 170', two: true, controls: [['slide', 'r', 5, 40, 35, 1, true], ['slide', 'a', 0, 90, 0, 1, true], ['out', ['torque']]] },
   'keep-level': { file: 'arms', view: '-108 -92 216 156', two: true, controls: [['slide', 'a', 0, 150, 40, 1, true], ['pick', 'belt', ['none', 'same', 'big', 'half']], ['out', ['tilt']]] },
-  'belt-bars': { file: 'arms', view: '-108 -46 216 110', controls: [['slide', 'a', -25, 125, 30]] },
+  'belt-bars': { file: 'arms', view: '-108 -46 216 120', controls: [['slide', 'a', -25, 125, 30]] },
   'add-spring': { file: 'arms', view: '-108 -104 216 168', two: true, controls: [['slide', 'a', 0, 85, 10], ['slide', 'k', 0, 120, 0, 5], ['out', ['motor']]] },
   'pivot-link': { file: 'arms', view: '-108 -72 216 134', two: true, controls: [['slide', 'down', 0, 100, 0], ['pick', 'how', ['pivot', 'link']]] },
   'uneven-floor': { file: 'arms', view: '-108 -58 216 120', two: true, controls: [['slide', 'x', 0, 100, 0], ['pick', 'how', ['stiff', 'soft']]] },

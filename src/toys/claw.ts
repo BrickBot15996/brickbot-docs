@@ -1,6 +1,6 @@
 import { Toy, clamp, still } from '../lib/toy';
 import { clawSide, clawTop } from '../lib/claw';
-import { lay, put } from '../lib/shots';
+import { bar, lay, put } from '../lib/shots';
 
 const at = (el: Element, x: number, y: number, a = 0) => el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a.toFixed(2)})`);
 const STEEL = 'fill="none" stroke="#c9c5b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"';
@@ -27,7 +27,7 @@ customElements.define('two-fingers', TwoFingers);
 
 class TurnWrist extends Toy {
   static lazy = true;
-  setup() { this.$('scene').innerHTML = `<path class="ground" d="M-104 56H104"/><path d="M-104 -6H-74V0H-104Z" class="lightpart"/><g transform="translate(0 56) scale(.17)">${put('chassis-side', 0, -150)}</g><path d="M0 24V-6" stroke="#55524a" stroke-width="7"/><g data-ref="arm" transform="translate(0 -6)"><path d="M0 0H52" stroke="#c9c5b8" stroke-width="6" stroke-linecap="round"/><circle r="6" class="solidpart"/><g data-ref="hand">${clawSide(0.35, '<path d="M0 5V-4M-4 0L0 -5L4 0" fill="none" stroke="#000" stroke-width="2"/>')}</g></g>`; this.onChange(() => this.draw()); this.draw(); }
+  setup() { this.$('scene').innerHTML = `<path class="ground" d="M-104 56H104"/><path d="M-104 -6H-74V0H-104Z" class="lightpart"/><g transform="translate(0 56) scale(.17)">${put('chassis-side', 0, -150)}</g><path d="M0 24V-6" stroke="#55524a" stroke-width="7"/><g data-ref="arm" transform="translate(0 -6)">${bar(52)}<circle r="6" class="solidpart"/><g data-ref="hand">${clawSide(0.35, '<path d="M0 5V-4M-4 0L0 -5L4 0" fill="none" stroke="#000" stroke-width="2"/>')}</g></g>`; this.onChange(() => this.draw()); this.draw(); }
   draw() {
     const v = Number(this.value('swing')) / 100, j = this.value('joint'), a = -180 * v; this.$('arm').setAttribute('transform', `translate(0 -6) rotate(${a})`); const roll = j === 'roll' ? Math.cos(Math.PI * v) : 1, pitch = j === 'pitch' ? 180 * v : 0; this.$('hand').setAttribute('transform', `translate(52 0) rotate(${pitch}) scale(1 ${roll.toFixed(3)})`);
     this.status(this.t[v < 0.05 ? 'start' : v < 0.95 ? 'mid' : `end_${j}`]!, v < 0.95 ? 'plain' : j === 'roll' ? 'good' : 'bad');

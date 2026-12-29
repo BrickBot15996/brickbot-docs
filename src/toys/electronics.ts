@@ -2,6 +2,7 @@ import { Toy, clamp, holdPage, still } from '../lib/toy';
 import { clawTop } from '../lib/claw';
 import { box, put } from '../lib/shots';
 import { spot } from '../lib/spin';
+import { rail } from './slides';
 
 const BEST = { lift: 'motor', claw: 'servo', intake: 'motor' } as const;
 class ThreeJobs extends Toy {
@@ -10,7 +11,7 @@ class ThreeJobs extends Toy {
   tick(dt: number) { if (still.matches) return false; this.t0 += dt; this.draw(); return true; }
   draw() {
     const job = this.value('job') as keyof typeof BEST, m = this.value('muscle'), t = this.t0, swing = still.matches ? 1 : (1 - Math.cos(t * 1.6)) / 2; let art = '';
-    if (job === 'lift') { const h = m === 'motor' ? swing * 50 : m === 'servo' ? Math.min(1, swing) * 9 : swing * 16 + (still.matches ? 0 : Math.sin(t * 40) * 0.5); art = `<path class="ground" d="M-60 46H60"/><rect class="sk-plate" x="-5" y="-46" width="10" height="92" rx="1.500"/><path class="sk-dim" d="M5 ${34 - h}V40"/><g transform="translate(0 ${-h})"><rect class="sk-part ${m === 'motor' ? '' : 'is-bad'}" x="-24" y="26" width="48" height="8" rx="2"/>${put('bee-ball', 0, 13, 26 / 73.9)}</g>`; }
+    if (job === 'lift') { const h = m === 'motor' ? swing * 50 : m === 'servo' ? Math.min(1, swing) * 9 : swing * 16 + (still.matches ? 0 : Math.sin(t * 40) * 0.5); art = `<path class="ground" d="M-60 46H60"/>${rail(-5, -46, 10, 92)}<path class="sk-dim" d="M5 ${34 - h}V40"/><g transform="translate(0 ${-h})"><rect class="sk-part ${m === 'motor' ? '' : 'is-bad'}" x="-24" y="26" width="48" height="8" rx="2"/>${put('bee-ball', 0, 13, 26 / 73.9)}</g>`; }
     if (job === 'claw') { const a = m === 'servo' ? 26 * swing : m === 'motor' ? 26 * swing + (still.matches ? 16 : Math.sin(t * 9) * 11) : 26 + (still.matches ? 20 : (t * 26) % 40); art = `<g transform="translate(0 26)">${clawTop(1, a)}</g>`; }
     if (job === 'intake') { const v = m === 'motor' ? 420 : m === 'crservo' ? 130 : 0, a = m === 'servo' ? 90 * swing : (t * v) % 360, x = still.matches ? 10 : m === 'motor' ? -70 + ((t * 70) % 130) : m === 'crservo' ? -70 + ((t * 20) % 130) : -34; art = `<path class="ground" d="M-84 40H70"/>${put('bee-ball', x, 24, 30 / 73.9)}<g transform="translate(-6 -14) rotate(${(-a).toFixed(1)})">${put('roller-side', 0, 0, 0.74)}</g>`; }
     this.$('scene').innerHTML = `${art}${m === 'motor' ? put('motor-side', 66, -34, 0.5) : put('servo-side', 72, -30, 0.62)}`; const good = BEST[job] === m, soso = job === 'intake' && m === 'crservo'; this.status(this.t[`${job}_${m}`]!, good ? 'good' : soso ? 'plain' : 'bad');
