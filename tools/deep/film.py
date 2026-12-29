@@ -4,8 +4,9 @@ Pictures: 0000.png and so on. SAMPLES=n and SIZE=width in front of the command c
 FILM=up films only the slides going up, FILM=out only the slides reaching out. The times of the steps are in src/lib/deep.ts too.
 Lengths are in mm in the robot's own axes (x to its left, y up, z to its front); angles are about x, and a positive one tips something forward and down."""
 import bpy, json, math, os, re, sys
+import numpy as np
 from mathutils import Matrix, Quaternion, Vector
-src, out, *span = sys.argv[sys.argv.index('--') + 1:]; FPS, FILM = 24, os.environ.get('FILM', 'sample'); SECONDS = 21 if FILM == 'sample' else 4; COUNT = FPS * SECONDS + 1; a, b, step = (list(map(int, span)) + [0, COUNT, 1][len(span):])[:3]
+src, out, *span = sys.argv[sys.argv.index('--') + 1:]; FPS, FILM = 24, os.environ.get('FILM', 'sample'); SECONDS = 14.5 if FILM == 'sample' else 3; COUNT = int(FPS * SECONDS) + 1; a, b, step = (list(map(int, span)) + [0, COUNT, 1][len(span):])[:3]
 rad, up = math.radians, lambda x, y, z: Vector((x, -z, y)) / 1000
 # ── the robot's joints, from its CAD: (y, z) of each axis ──
 MID, FLOOR = (99, 27), 100  # the middle of the chassis (x, z), and how far the CAD's zero is above the field's
@@ -13,7 +14,7 @@ SLIDES, ARM, WRIST, HANG, HOOK = (20.6, -33.3), (204.5, -33), (211, 117), (143.5
 CRANK, PIN, LINK = (-16, 95), (60.2, 15.1), (153.5, -83)  # tube, crank pin, and the link's end on the slides: in one line when the slides stand, so they can't fall
 SPIN, FINGER, LEVEL = (99.1, 228), (9.5, 155), rad(15.5)  # the claw's own axis (x, y); a finger's axis (to the side, z); how far the claw is turned in the CAD
 HOLD = 210  # z of the middle of a held sample, with the claw level
-RUNG, RUNG_IN_HOOK = (512.3, 358.8), (186, 163)  # the low rung on the field (y, z), and where it lies in the hook (y, z)
+RUNG, BAR, RUNG_IN_HOOK = (512.3, 358.8), 13, (179.6, 162.1)  # the low rung on the field (y, z), its radius, and where it lies in the hook (y, z)
 MASS = (0, 35)  # shortcut: the robot's centre of mass is a guess (y, z), weigh the CAD when the angle it hangs at matters
 turn = lambda p, about, t: (about[0] + (p[0] - about[0]) * math.cos(t) - (p[1] - about[1]) * math.sin(t), about[1] + (p[0] - about[0]) * math.sin(t) + (p[1] - about[1]) * math.cos(t))
 def linkage(tilt):
@@ -28,37 +29,50 @@ def sample_at(s):
     q = turn((SPIN[1], HOLD), WRIST, s['claw']); return w[0] + q[0] - WRIST[0], w[1] + q[1] - WRIST[1]
 # ── what it does when. arm and claw are angles to the floor: 0 is level to the front, 90 down, -90 up, -180 to the back ──
 TARGET = 53; SAMPLE = (46, 30, -25, 63)  # the sample it takes: its number in the field's CAD, its middle (x, y, z) and how it is turned there
-BASKET, LIP = 1788 - 203 / math.sqrt(2), 1107
+BASKET, LIP = 1788 - 218 / math.sqrt(2), 1107
 low = dict(tilt=rad(89.8), arm=rad(1.6), claw=rad(90), ext=0); Z0 = 400 + 205 - MID[1]  # where the robot stands to reach in
 low['ext'] = (Z0 + MID[1] - SAMPLE[2]) - sample_at(low)[1]
 high = dict(tilt=0, arm=rad(-118), claw=rad(-196), ext=0); high['ext'] = LIP + 62 - FLOOR - sample_at(high)[0]; BACK = MID[1] - sample_at(high)[1]
 corner = BASKET - BACK / math.sqrt(2)
-EDGE = [(-80, z) for z in range(-123, 178, 12)] + [(y, -123) for y in range(-80, 150, 10)] + [(-85, 126), (-85, -72), (2, 200), (2, 302)]  # the robot's outline from the side: bottom, back, wheels, tip of the slides lying flat
-def hung(t):
-    """The robot with its hooks on the rung and the arms at angle t: how far it leans, and where its zero is on the field (y, z).
-    Its back slides up along the barrier (y up to 68, z from 346 to 371), and once it is above that it swings in and hangs under the rung."""
-    r = turn(RUNG_IN_HOOK, HANG, t)
-    def pose(l): q = turn(r, (0, 0), l); return RUNG[0] - q[0], RUNG[1] - q[1]
-    def free(l): y0, z0 = pose(l); return all(y + y0 > 13 and (y + y0 > 68 or z + z0 > 371) for y, z in (turn(p, (0, 0), l) for p in EDGE))
-    lo, hi = rad(-45), rad(.25)
-    if free(hi): lo = hi
-    for _ in range(24): m = (lo + hi) / 2; lo, hi = (m, hi) if free(m) else (lo, m)
-    k = max(0, min(1, (math.degrees(t) + 25) / 13)); k = k * k * (3 - 2 * k); l = lo + (math.atan2(MASS[1] - r[1], r[0] - MASS[0]) - lo) * k; return l, *pose(l)
+EDGE = [(-80, z) for z in range(-123, 178, 6)] + [(y, -123) for y in range(-80, 150, 5)] + [(-85, 126), (-85, -72), (2, 200), (2, 302)]  # the robot's outline from the side: bottom, back, wheels, tip of the slides lying flat
+def swing(arms):
+    """The robot hanging by its hooks while the arms turn: `arms` gives their angle at a time. Yields how far it leans and where its zero is on the field (y, z), picture by picture.
+    A damped pendulum that can't go through the floor or the barrier (y up to 70, z up to 375), so its back slides up the barrier and then swings in over it."""
+    def pose(l, r): q = turn(r, (0, 0), l); return RUNG[0] - q[0], RUNG[1] - q[1]
+    def free(l, r): y0, z0 = pose(l, r); return all(y + y0 > 14 and (y + y0 > 70 or z + z0 > 375) for y, z in (turn(p, (0, 0), l) for p in EDGE))
+    l = v = 0.; sub = 10; dt = 1 / FPS / sub
+    for i in range(10 ** 6):
+        r = turn(RUNG_IN_HOOK, HANG, arms(i * dt)); m = turn(MASS, (0, 0), l); q = turn(r, (0, 0), l); arm = (m[0] - q[0]) / 1000, (m[1] - q[1]) / 1000  # from the rung to the centre of mass
+        v += (9.81 * arm[1] / (arm[0] ** 2 + arm[1] ** 2 + .15 ** 2) - 7 * v) * dt; new = l + v * dt
+        if not free(new, r): new = next((n for k in range(1, 400) for n in (new - k * 5e-4, new + k * 5e-4) if free(n, r)), new); v = max(-1.5, min(1.5, (new - l) / dt))
+        l = new
+        if i % sub == 0: yield l, *pose(l, r)
+def ease(u, a, d):
+    """From 0 to 1: speeds up during the first `a` of the time, holds its speed, and slows down during the last `d`."""
+    f = lambda x: x * x * x - x ** 4 / 2; u = max(0, min(1, u)); return (a * f(u / a) if u < a else u - a / 2 if u < 1 - d else 1 - a / 2 - d / 2 - d * f((1 - u) / d)) / (1 - a / 2 - d / 2)
+assert abs(ease(.3, .3, .4) - ease(.3 - 1e-9, .3, .4)) < 1e-6 and abs(ease(.6, .3, .4) - ease(.6 - 1e-9, .3, .4)) < 1e-6 and ease(1, .3, .4) == 1
+RAMP = {'h': (.3, .4), 'tilt': (.3, .45), 'ext': (.2, .4), 'arm': (.25, .45), 'claw': (.2, .4), 'spin': (.2, .4), 'grip': (.2, .2), 'hang': (.3, .4)}  # motors with a load start slower than servos, and all of them brake softer than they start
+GRAB, DROP, ON = 3.05, 7.25, 10.75  # when the claw has the sample, when it lets go, and when the strings start to pull
+STAND = RUNG[1] - turn(RUNG_IN_HOOK, HANG, rad(-90))[1] + MID[1]  # where the robot stands when its hooks close
+WAY = [(0, 1.25, [(SAMPLE[0], 1050), (SAMPLE[0], 900), (SAMPLE[0], 750), (SAMPLE[0], Z0)]),  # from second to second, along a curve with these four points (x, z)
+       (4.5, 6.45, [(SAMPLE[0], Z0), (SAMPLE[0], Z0 + 450), (corner - 450, corner - 450), (corner, corner)]),
+       (8.2, 10.55, [(corner, corner), (corner - 500, corner - 500), (60, 1150), (60, STAND)])]
+def where(t):
+    k = max([i for i, w in enumerate(WAY) if t >= w[0]] or [0]); t0, t1, p = WAY[k]
+    at = [tuple(sum(c * q[i] for c, q in zip(((1 - u) ** 3, 3 * u * (1 - u) ** 2, 3 * u * u * (1 - u), u ** 3), p)) for i in (0, 1)) for u in (j / 200 for j in range(201))]
+    run = np.cumsum([0] + [math.dist(q, r) for q, r in zip(at, at[1:])]); d = run[-1] * ease((t - t0) / (t1 - t0), .3, .45); return tuple(float(np.interp(d, run, [q[i] for q in at])) for i in (0, 1))
 KEYS = {  # channel: (second, value), eased from one to the next
-    'x': [(0, SAMPLE[0]), (9.0, SAMPLE[0]), (11.2, corner), (14.3, corner), (16.2, 60)],
-    'z': [(0, 1050), (1.5, Z0), (8.2, Z0), (9.2, Z0 + 230), (11.2, corner), (14.3, corner), (16.2, 690), (17.3, 0)],
-    'h': [(0, 180), (8.6, 180), (11.0, 225), (14.4, 225), (16.1, 360)],
-    'tilt': [(1.2, 0), (2.7, 89.8), (7.0, 89.8), (8.4, 0), (14.2, 0), (15.6, 89.8)],
-    'ext': [(2.5, 0), (4.0, low['ext']), (5.9, low['ext']), (7.2, 0), (10.6, 0), (12.0, high['ext']), (13.1, high['ext']), (14.3, 0)],
-    'arm': [(0, -60), (1.4, -60), (2.8, -22), (3.9, -22), (4.7, 1.6), (5.5, 1.6), (6.0, -20), (7.0, -20), (8.4, -60), (11.0, -60), (12.2, -118), (13.1, -118), (14.1, -75), (15.5, -15)],
-    'claw': [(0, 0), (1.4, 0), (2.8, -10), (3.9, -10), (4.6, 90), (5.5, 90), (6.2, 30), (7.2, 0), (11.0, 0), (12.2, -196), (13.1, -196), (14.1, -60), (15.5, 0)],
-    'spin': [(3.3, 0), (4.3, SAMPLE[3] - 90), (6.0, SAMPLE[3] - 90), (6.8, 0)],
-    'grip': [(3.4, 1), (3.5, 0), (4.95, 0), (5.35, 1), (12.45, 1), (12.7, 0), (14.0, 0), (14.6, 1)],
-    'hang': [(15.4, 0), (16.2, -84), (17.3, -90), (17.7, -90), (20.2, -12)],
-    'hook': [(16.6, 0), (16.95, -32), (17.2, -32), (17.35, 0)],  # shortcut: how far the hook gives way as it snaps over the rung is a guess
+    'h': [(4.6, 180), (6.2, 225), (8.3, 225), (9.8, 360)],
+    'tilt': [(.65, 0), (1.5, 89.8), (4.0, 89.8), (4.85, 0), (8.6, 0), (9.5, 89.8)],
+    'ext': [(1.3, 0), (2.15, low['ext']), (3.3, low['ext']), (4.05, 0), (6.0, 0), (6.95, high['ext']), (7.7, high['ext']), (8.5, 0)],
+    'arm': [(.65, -60), (1.55, -22), (2.1, -22), (2.6, 1.6), (3.1, 1.6), (3.45, -20), (4.0, -20), (4.8, -60), (6.4, -60), (7.05, -118), (7.4, -118), (8.0, -60), (8.6, -60), (9.4, -15)],
+    'claw': [(.65, 0), (1.55, -10), (2.05, -10), (2.55, 90), (3.1, 90), (3.55, 30), (4.1, 0), (6.4, 0), (7.05, -196), (7.4, -196), (8.0, -60), (9.4, 0)],
+    'spin': [(1.75, 0), (2.4, SAMPLE[3] - 90), (3.35, SAMPLE[3] - 90), (3.9, 0)],
+    'grip': [(1.75, 1), (1.87, 0), (2.8, 0), (GRAB, 1), (DROP - .1, 1), (DROP + .05, 0), (8.1, 0), (8.4, 1)],
+    'hang': [(9.1, 0), (9.65, -90), (ON, -90), (13.0, -12)],
 }
 if FILM != 'sample':  # the robot alone, standing still; out: as far as the 42 inch limit (R104) lets it reach
-    flat = FILM == 'out'; KEYS = {k: [(0, 0)] for k in KEYS} | {'x': [(0, MID[0])], 'tilt': [(0, 89.8 if flat else 0)], 'arm': [(0, 0 if flat else -60)], 'grip': [(0, 1)], 'ext': [(.1, 0), (3.9, 600 if flat else 780)]}
+    flat = FILM == 'out'; KEYS = {k: [(0, 0)] for k in KEYS} | {'tilt': [(0, 89.8 if flat else 0)], 'arm': [(0, 0 if flat else -60)], 'grip': [(0, 1)], 'ext': [(.1, 0), (2.8, 600 if flat else 780)]}; WAY = [(0, 1, [(MID[0], 0)] * 4)]
 def out_by(ext, i):
     """How far stage i has moved when the last one has moved `ext`. Going up, the last stage carries the least and leaves first."""
     return sum(max(0, min(195, ext - 195 * (4 - k))) for k in range(1, i + 1)) if FILM == 'up' else ext * i / 4
@@ -66,10 +80,9 @@ def key(name, t):
     ks = KEYS[name]
     for (t0, v0), (t1, v1) in zip(ks, ks[1:]):
         if t < t0: return v0
-        if t < t1: u = (t - t0) / (t1 - t0); return v0 + (v1 - v0) * u * u * u * (u * (6 * u - 15) + 10)
+        if t < t1: return v0 + (v1 - v0) * ease((t - t0) / (t1 - t0), *RAMP[name])
     return ks[-1][1]
-if FILM == 'sample': z_hook = RUNG[1] - (turn(RUNG_IN_HOOK, HANG, rad(-90))[1] - MID[1]); KEYS['z'][-1] = (17.3, z_hook)
-def state(t): s = {k: key(k, t) for k in KEYS}; s.update({k: rad(s[k]) for k in ('h', 'tilt', 'arm', 'claw', 'spin', 'hang', 'hook')}); s['on_rung'] = FILM == 'sample' and t > 17.7; return s
+def state(t): s = {k: key(k, t) for k in KEYS}; s.update({k: rad(s[k]) for k in ('h', 'tilt', 'arm', 'claw', 'spin', 'hang')}); s['x'], s['z'] = where(t); return s
 # ── scene ──
 os.makedirs(out, exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene
 S.render.engine = 'CYCLES'; S.cycles.use_denoising = True; S.cycles.denoiser = 'OPENIMAGEDENOISE'; S.cycles.denoising_use_gpu = True; S.cycles.samples = int(os.environ.get('SAMPLES', 24)); S.cycles.max_bounces = 4; S.cycles.transparent_max_bounces = 12; S.render.use_persistent_data = True; S.view_settings.view_transform = 'Khronos PBR Neutral'
@@ -98,6 +111,13 @@ root = add('robot', None); lean = add('lean', None, root); J = {'base': (lean, V
 def joint(name, parent, at): e = add(name, None, J[parent][0]); e.location = at - J[parent][1]; e.rotation_mode = 'QUATERNION'; J[name] = (e, at); return e
 yz = lambda p, x=0: up(x, *p)
 joint('slides', 'base', yz(SLIDES)); joint('crank', 'base', yz(CRANK)); joint('link', 'base', yz(PIN)); joint('hang', 'base', yz(HANG)); joint('hook', 'hang', yz(HOOK))
+def open_by(at):
+    """How far the bar, at (y, z) in the arms' own axes, pushes the sprung hook open: as little as lets it pass without cutting into it."""
+    for a in range(0, 120):
+        c = np.array(turn(at, HOOK, -rad(a / 2))); u = np.clip(((c - HOOK_A) * HOOK_D).sum(1) / np.maximum((HOOK_D ** 2).sum(1), 1e-9), 0, 1)
+        if np.hypot(*(HOOK_A + HOOK_D * u[:, None] - c).T).min() >= BAR - .1: return rad(a / 2)
+    raise AssertionError(f'the hook cannot pass the bar at {at}')
+vs = np.array([(v.co.z * 1000, -v.co.y * 1000) for me in robot['hook'] for v in me.vertices]); es = np.array([e.vertices[:] for e in robot['hook'][0].edges]); HOOK_A = vs[es[:, 0]]; HOOK_D = vs[es[:, 1]] - HOOK_A; assert len(robot['hook']) == 1
 for i in range(5): joint(f'stage{i}', 'slides', yz(SLIDES))
 joint('arm', 'stage4', yz(ARM)); joint('wrist', 'arm', yz(WRIST)); joint('claw', 'wrist', up(*SPIN, 0)); side = Vector((math.cos(LEVEL), 0, math.sin(LEVEL))); AXIS = Vector((-math.sin(LEVEL), 0, math.cos(LEVEL)))
 for n, k in (('l', 1), ('r', -1)): joint(f'finger-{n}', 'claw', up(*SPIN, FINGER[1]) + side * k * FINGER[0] / 1000)
@@ -128,7 +148,7 @@ floor = bpy.data.meshes.new('floor'); floor.from_pydata([(-30, -30, -.03), (30, 
 for at, power, size, color in (((3.6, -3.6, 4.2), 420, 2.4, (1, .97, .92)), ((-2.4, -3.4, 3.6), 260, 2.4, (.92, .95, 1)), ((.5, 3.6, 3.4), 240, 2.0, (1, .93, .7))):
     l = bpy.data.lights.new('a', 'AREA'); l.energy = power; l.size = size; l.color = color; o = add('lamp', l); o.location = at; o.rotation_euler = (Vector(at) - Vector((.6, -.6, .3))).to_track_quat('Z', 'Y').to_euler()
 # camera: (second, from, to), metres, in Blender's axes
-CAM = [(0, (-1.25, -1.95, .95), (.02, -.68, .24)), (2.6, (-1.0, -1.6, .85), (.04, -.36, .2)), (4.4, (-.72, -1.22, .8), (.06, -.17, .12)), (5.8, (-.72, -1.22, .8), (.06, -.2, .15)), (8.4, (-1.2, -1.75, .9), (.08, -.6, .3)), (11.2, (-.5, -2.35, 1.2), (1.32, -1.42, .7)), (13.4, (-.5, -2.35, 1.2), (1.32, -1.42, .7)), (16.0, (-1.2, -1.65, .7), (.05, -.58, .32)), (21, (-1.05, -1.5, .6), (.05, -.46, .33))]
+CAM = [(0, (-1.25, -1.95, .95), (.02, -.68, .24)), (1.5, (-1.0, -1.6, .85), (.04, -.36, .2)), (2.6, (-.72, -1.22, .8), (.06, -.17, .12)), (3.4, (-.72, -1.22, .8), (.06, -.2, .15)), (4.8, (-1.15, -1.7, .9), (.12, -.6, .3)), (6.5, (-.5, -2.35, 1.2), (1.32, -1.42, .7)), (7.8, (-.5, -2.35, 1.2), (1.32, -1.42, .7)), (9.9, (-1.2, -1.65, .7), (.05, -.58, .32)), (14.5, (-1.05, -1.5, .6), (.05, -.46, .33))]
 if FILM == 'up': CAM = [(0, (.7, 1.5, .92), (0, 0, .655)), (4, (.7, 1.5, .92), (0, 0, .655))]
 if FILM == 'out': CAM = [(0, (1.3, -1.12, .86), (0, -.37, .13)), (4, (1.3, -1.12, .86), (0, -.37, .13))]
 CAM = json.loads(os.environ['CAM']) if 'CAM' in os.environ else CAM
@@ -137,18 +157,18 @@ def mix(i, t):
         if t <= r[0]: u = max(0, (t - q[0]) / (r[0] - q[0])); u = u * u * (3 - 2 * u); return Vector(q[i]).lerp(Vector(r[i]), u)
     return Vector(CAM[-1][i])
 c = bpy.data.cameras.new('c'); c.lens = 40; cam = add('c', c); S.camera = cam; W = int(os.environ.get('SIZE', 1280)); S.render.resolution_x, S.render.resolution_y = W, {'up': W, 'out': W // 2}.get(FILM, W * 3 // 4); S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGB'
-X = Vector((1, 0, 0)); held = None; spin = dict(l1=0., l2=0., r1=0., r2=0.); was = None; fell = None
+X = Vector((1, 0, 0)); held = None; spin = dict(l1=0., l2=0., r1=0., r2=0.); was = None; fell = None; hangs = swing(lambda t: rad(key('hang', math.ceil(ON * FPS) / FPS + t)))
 for n in range(COUNT):
     t = n / FPS; s = state(t); y, z, l = 0, s['z'], 0.
-    on = s['on_rung']
-    if on: l, y, z = hung(s['hang']); y -= FLOOR
+    on = FILM == 'sample' and t >= ON
+    if on: l, y, z = next(hangs); y -= FLOOR
     root.location = up(s['x'], FLOOR + y, z); root.rotation_euler.z = s['h']; lean.rotation_mode = 'XYZ'; lean.rotation_euler.x = l; lean.location = up(-MID[0], 0, 0 if on else -MID[1])
     q = lambda who, ang, axis=X: setattr(J[who][0], 'rotation_quaternion', Quaternion(axis, ang))
     crank, link, pin = linkage(s['tilt']); q('slides', s['tilt']); q('crank', crank); q('link', link); J['link'][0].location = yz(pin)
     for i in range(5): J[f'stage{i}'][0].location = up(0, out_by(s['ext'], i), 0)
     q('arm', s['arm'] - s['tilt']); q('wrist', s['claw'] - s['arm']); q('claw', s['spin'] + LEVEL, Vector((0, 1, 0)))
     for n_, k in (('l', 1), ('r', -1)): q(f'finger-{n_}', -k * rad(33) * s['grip'], AXIS)
-    q('hang', s['hang']); q('hook', s['hook'])
+    q('hang', s['hang']); q('hook', open_by(turn((RUNG[0] - FLOOR, RUNG[1] - z + MID[1]), HANG, -s['hang'])) if FILM == 'sample' and not on else 0)
     for route, left, sp in strings:
         for pt, (x, py, pz, k) in zip(sp.points, route): pt.co = (*(up(198 - x if left else x, py + out_by(s['ext'], k), pz) - yz(SLIDES)), 1)
     now = (s['x'], z, s['h'])
@@ -159,8 +179,8 @@ for n in range(COUNT):
     for k, v in spin.items(): q(f'wheel-{k}', v)
     bpy.context.view_layer.update()
     hand = J['claw'][0].matrix_world @ Matrix.Rotation(-LEVEL, 4, Vector((0, 1, 0)))
-    if t < 5.35: piece.matrix_world = Matrix.Translation(up(*SAMPLE[:3]))
-    elif t < 12.6: held = held or hand.inverted() @ piece.matrix_world; piece.matrix_world = hand @ held; fell = piece.matrix_world.copy()
-    else: d = min(.5 * 9.81 * (t - 12.6) ** 2, fell.translation.z - 1.02); piece.matrix_world = Matrix.Translation(Vector((0, 0, -d))) @ fell
+    if t < GRAB: piece.matrix_world = Matrix.Translation(up(*SAMPLE[:3]))
+    elif t < DROP: held = held or hand.inverted() @ piece.matrix_world; piece.matrix_world = hand @ held; fell = piece.matrix_world.copy()
+    else: d = min(.5 * 9.81 * (t - DROP) ** 2, fell.translation.z - 1.02); piece.matrix_world = Matrix.Translation(Vector((0, 0, -d))) @ fell
     if (str(n) not in os.environ['ONLY'].split(',') if 'ONLY' in os.environ else not (a <= n < b and (n - a) % step == 0)) or os.path.exists(f'{out}/{n:04d}.png'): continue
     cam.location = mix(1, t); cam.rotation_euler = (cam.location - mix(2, t)).to_track_quat('Z', 'Y').to_euler(); S.render.filepath = f'{out}/{n:04d}.png'; bpy.ops.render.render(write_still=True)
