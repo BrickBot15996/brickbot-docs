@@ -1,18 +1,20 @@
 ---
-/** Drag a ball through the see-through robot. PATH is on the same 0 to 100 scale as the picture (inside.webp). */
+/** Drag a ball through the see-through robot, seen flat from the side. The drawing is in mm of the robot's CAD, x to the front and y down, in the frame of the film (XRAY in tools/robot/render.py). */
 import film from '../assets/robot/inside.mp4?url';
 import filmSmall from '../assets/robot/inside-s.mp4?url';
 import poster from '../assets/robot/inside.webp?url';
 import { strings } from '../i18n';
+import { put } from '../lib/shots';
 const t = strings(Astro.currentLocale, 'ball');
-const PATH = 'M8 96C16 88 22 78 30 71S38 58 43 53S55 53 61 49S70 43 71 36S70 22 62 10';
+// along the floor, under the rollers, straight up into the turret, then round the flywheel (its axle is at 74, -274) and out
+const PATH = 'M370 -56H265C235 -56 213 -65 187.500 -71.500C160 -77 105 -84 64 -100.500C36 -110 13 -122 -2 -138C-12 -149 -21 -170 -21 -194.500V-274A95 95 0 0 1 18.200 -350.900Q118 -424 270 -450';
 ---
 <ball-path class="toy" data-t={JSON.stringify(t)} data-src={film} data-small={filmSmall}>
   <div class="toy__scene toy__scene--bleed ball">
     <video muted loop playsinline preload="none" poster={poster} width="1600" height="1326" aria-hidden="true" disablepictureinpicture></video>
-    <svg viewBox="0 0 100 82.875" role="img" aria-label={t.label}><defs><radialGradient id="ballskin" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#d9a4ff" /><stop offset=".5" stop-color="#9b3fe0" /><stop offset="1" stop-color="#4d1580" /></radialGradient></defs>
-      <g transform="scale(1 .82875)"><path class="ball__path" data-ref="path" d={PATH} vector-effect="non-scaling-stroke" /></g>
-      <g data-ref="ball" class="grab"><circle r="7" class="hit" /><circle r="3.6" fill="url(#ballskin)" />{[[0, 0], [1.9, 0.6], [-1.8, 0.8], [0.4, -2], [0.2, 2.1]].map(([x, y]) => <circle cx={x} cy={y} r=".55" class="ball__hole" />)}</g></svg>
+    <svg viewBox="-200 -515.4 640 530.4" role="img" aria-label={t.label}>
+      <path class="ball__path" data-ref="path" d={PATH} vector-effect="non-scaling-stroke" />
+      <g data-ref="ball" class="grab"><circle r="74" class="hit" /><g set:html={put('ball-purple')} /></g></svg>
   </div>
   <ol class="ball__stops" aria-hidden="true">{t.stops.map(([name]) => <li data-ref="stop">{name}</li>)}</ol>
   <p class="toy__status" data-ref="status" aria-live="polite"></p>

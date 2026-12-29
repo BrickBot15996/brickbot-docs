@@ -134,7 +134,7 @@ belt-name .toy__status { text-align: center; }
 
 /* follow the ball */
 .toy__scene.ball > video { display: block; width: 100%; height: auto; } .toy__scene.ball > svg { position: absolute; inset: 0; height: 100%; max-height: none; } .toy__scene.ball { margin-bottom: 14px; max-height: none; }
-.ball__path { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 3 8; stroke-linecap: round; opacity: 0.75; } .ball__hole { fill: #2a0a48; }
+.ball__path { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 3 8; stroke-linecap: round; opacity: 0.75; }
 .ball__stops { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; gap: 6px; padding: 0; list-style: none; font-size: clamp(0.8rem, 2.4vw, 1rem); color: var(--ink-3); } .ball__stops li { transition: color 0.2s; } .ball__stops [data-past] { color: var(--ink-2); } .ball__stops [data-on] { color: var(--yellow); font-weight: 700; }
 
 /* the season */

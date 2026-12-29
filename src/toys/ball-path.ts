@@ -1,11 +1,11 @@
 import { loadFilm } from '../lib/film';
 import { Toy, holdPage, still } from '../lib/toy';
 
-const ENDS = [12, 34, 55, 74, 88, 101]; // where on the path each stop ends, in percent
+const ENDS = [12, 29, 51.5, 56.5, 69.5, 101]; // where on the path each stop ends, in percent
 class BallPath extends Toy {
   setup() {
     const ball = this.$('ball'), path = this.$<SVGPathElement>('path'), input = this.querySelector<HTMLInputElement>('input')!, svg = ball.closest('svg')!, length = path.getTotalLength();
-    const spots = Array.from({ length: 201 }, (_, i) => { const p = path.getPointAtLength((length * i) / 200); return [p.x, p.y * 0.82875] as const; }); let on = false;
+    const spots = Array.from({ length: 201 }, (_, i) => { const p = path.getPointAtLength((length * i) / 200); return [p.x, p.y] as const; }); let on = false;
     const draw = () => {
       const v = Number(input.value), [x, y] = spots[Math.round(v * 2)]!, k = ENDS.findIndex((e) => v < e), [name, text] = (this.t.stops as unknown as [string, string][])[k]!;
       ball.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`); this.status(text); input.setAttribute('aria-valuetext', name); this.$$('stop').forEach((li, i) => { li.toggleAttribute('data-on', i === k); li.toggleAttribute('data-past', i < k); });

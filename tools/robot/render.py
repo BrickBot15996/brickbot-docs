@@ -113,7 +113,7 @@ def span(job, n): a = list(map(int, job.split(':')[1:])); return range(*(a + [n,
 def plane(size, m, z=FLOOR): me = bpy.data.meshes.new('floor'); h = size / 2; me.from_pydata([(-h, -h, z), (h, -h, z), (h, h, z), (-h, h, z)], [], [(0, 1, 2, 3)]); o = bpy.data.objects.new('floor', me); S.collection.objects.link(o); me.materials.append(m); return o
 def bare_ball(m): o = balls[0].copy(); o.data = balls[0].data.copy(); o.data.transform(Matrix.Translation(-box[balls[0].name])); o.parent = None; o.matrix_world = Matrix(); o.data.materials.clear(); o.data.materials.append(m); o.hide_render = False; S.collection.objects.link(o); return o
 def world(color, strength): b = w.node_tree.nodes['Background'].inputs; b[0].default_value = (*color, 1); b[1].default_value = strength
-XRAY = dict(angle=50, dist=1.62, lift=.24, look=(0, 0, .185), lens=79.7, res=(1600, 1326), shift=(-.096, 0))
+XRAY = dict(angle=180, dist=2, lift=0, look=(0, -.12, .2502), res=(1600, 1326))  # flat, straight from the left: .64 m wide, the frame BallPath.astro counts on
 SHAFTS = [(.1377, .2304, 1), (.1656, .1592, 1), (.181, .0865, 1), (.1946, .0544, 1), (.1616, -.103, 1), (.1318, -.0887, -1), (.1946, -.1019, -1)]  # y, z in the CAD, and which way each turns
 FLY, FLY_AXIS = Vector((.0789, .0734, .274)), Vector((.5478, -.8366, 0)).normalized()
 extra = []  # things a job adds, taken away again after it
@@ -153,7 +153,10 @@ for job in jobs:
         for q in parts: q.is_holdout = False
         S.view_settings.view_transform = 'Khronos PBR Neutral'
     elif job.startswith('inside'):  # what is running inside the robot: 60 frames, a perfect loop
-        lights(math.radians(90 - XRAY['angle'])); camera(**XRAY); world((.5, .52, .6), .35)
+        lights(math.radians(90 - XRAY['angle'])); camera(**XRAY); S.camera.data.type = 'ORTHO'; S.camera.data.ortho_scale = .64; world((.5, .52, .6), .35)
+        face = Matrix.Rotation(math.radians(-FACING), 4, 'Z'); ahead = Matrix.Translation(TURRET) @ face @ Matrix.Translation(-TURRET)  # the turret looks over the intake, so that the shot stays in the picture's plane
+        for o in parts:
+            if o['mover'] in ('turret', 'flywheel', 'stopper'): o.data.transform(ahead)
         ghost = bpy.data.materials.new('ghost'); ghost.use_nodes = True; n, l = ghost.node_tree.nodes, ghost.node_tree.links; e, t, x, f, k = (n.new('ShaderNode' + q) for q in ('Emission', 'BsdfTransparent', 'MixShader', 'LayerWeight', 'Math'))
         e.inputs[0].default_value = (*lin('ffec17'), 1); e.inputs[1].default_value = .3; f.inputs[0].default_value = .5; k.operation = 'POWER'; k.inputs[1].default_value = 4; l.new(f.outputs['Facing'], k.inputs[0]); l.new(k.outputs[0], x.inputs[0]); l.new(t.outputs[0], x.inputs[1]); l.new(e.outputs[0], x.inputs[2]); l.new(x.outputs[0], n['Material Output'].inputs[0])
         S.cycles.transparent_max_bounces = 48; bright = mat('bright', lin('ffec17'), rough=.38, coat=.3); grey = mat('grey', (.16, .16, .17), rough=.45); metal = made['aluminium']
@@ -165,14 +168,19 @@ for job in jobs:
             if g.startswith(('shaft', 'wheel', 'flywheel')): o.data.materials[0] = metal if o['mat'] in ('aluminium', 'steel') else grey if o['mat'] in ('printed', 'rubber') and g != 'flywheel' else bright; turning.setdefault(g, []).append(o)
             elif max(o.dimensions) < .014: o.hide_render = True  # screws only make noise
             else: ghosts.append(o); o.data.materials[0] = ghost; o.visible_shadow = False; o.visible_diffuse = o.visible_glossy = False
-        axes = {f'shaft{i}': (Vector((0, -z, y)), Vector((d, 0, 0)), 1) for i, (y, z, d) in enumerate(SHAFTS)} | {f'wheel{i}': (c, Vector((1, 0, 0)), 1) for i, c in enumerate(WHEELS)} | {'flywheel': (FLY, FLY_AXIS, 1)}
+        axes = {f'shaft{i}': (Vector((0, -z, y)), Vector((d, 0, 0)), 1) for i, (y, z, d) in enumerate(SHAFTS)} | {f'wheel{i}': (c, Vector((1, 0, 0)), 1) for i, c in enumerate(WHEELS)} | {'flywheel': (ahead @ FLY, face @ FLY_AXIS, -1)}
         for some in (ghosts, *turning.values()):  # one object for each thing that turns: quick to draw
             bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in some]; bpy.context.view_layer.objects.active = some[0]; gone = set(some[1:]); parts[:] = [o for o in parts if o not in gone]; bpy.ops.object.join(); del some[1:]
+        moving = [o for some in turning.values() for o in some]  # the body stands still, so it is drawn once and pack.sh lays the wheels over it
+        for o in moving: o.hide_render = True
+        still('inside-body', 48, True)
+        for o in moving: o.hide_render = False
+        for o in ghosts: o.hide_render = True
         for f in span(job, 60):
             for g, some in turning.items():
                 c, axis, turns = axes[g]
                 for o in some: o.matrix_world = Matrix.Translation(c) @ Matrix.Rotation(f / 60 * math.tau * turns, 4, axis) @ Matrix.Translation(-c)
-            still(f'inside/{f:04d}', 48, True)
+            still(f'inside/{f:04d}', 12, True)
     elif job.startswith('build'):  # the home page's film: the robot built as a list of CAD steps, then waking up. build.json says where the steps are and where the sketch and dimensions fall on the picture
         from mathutils import Euler
         FAR = dict(angle=30, dist=1.75, lift=.27, look=(0, -.03, .2)); RES = (1280, 960)
@@ -269,8 +277,8 @@ for job in jobs:
             turn, look = awake(f)
             for o, off, first, takes in slides:
                 k = 1 - land((f - first) / takes); g = name.get(o); m = Matrix.Translation(Vector(off) * k)
-                if g in spins: m = m @ about(*spins[g], turn * math.tau * 4 * (.5 if g.startswith('wheel') else 1) + k * 4)
-                if o in dome: m = Matrix.Translation(Vector(off) * k) @ about(TURRET, Vector((0, 0, 1)), math.radians(look) + k * 1.9) @ (about(*spins[g], turn * math.tau * 4) if g in spins else Matrix())
+                if g in spins: m = m @ about(*spins[g], turn * math.tau * 2 + k * 4)  # any faster and the rollers, with 8 equal spokes, seem to run backwards
+                if o in dome: m = Matrix.Translation(Vector(off) * k) @ about(TURRET, Vector((0, 0, 1)), math.radians(look) + k * 1.9) @ (about(*spins[g], -turn * math.tau * 4) if g in spins else Matrix())
                 key(o, m, f); shown[o, f] = f >= first
             for j, (o, home, _) in enumerate(scraps):  # cut free one after another, pushed out and dropped
                 s = (f - STOPS[1] - 9 - j * 1.15) / 30; k = max(0, s - .1)

@@ -20,8 +20,8 @@ if [ -d "$in/build" ]; then
 fi
 if [ -d "$in/inside" ]; then
   # transparent pictures, laid on black so that the edges stay soft
-  peek() { ffmpeg -v error -y -f lavfi -i color=0x000000:s=1600x1326:r=30 -framerate 30 -i "$in/inside/%04d.png" -filter_complex "[0][1]overlay=shortest=1,scale=$1,format=yuv420p" -c:v libx264 -preset slow -crf "$2" -movflags +faststart -an "$out/$3.mp4"; }
-  peek 1600:1326 24 inside & peek 840:696 25 inside-s & ffmpeg -v error -y -f lavfi -i color=0x000000:s=1600x1326 -i "$in/inside/0000.png" -filter_complex "[0][1]overlay=shortest=1" -frames:v 1 "$tmp/inside.png" && cwebp -quiet -q 76 -m 6 -resize 1200 995 "$tmp/inside.png" -o "$out/inside.webp" &
+  peek() { ffmpeg -v error -y -f lavfi -i color=0x000000:s=1600x1326:r=30 -i "$in/inside-body.png" -framerate 30 -i "$in/inside/%04d.png" -filter_complex "[0][1]overlay[a];[a][2]overlay=shortest=1,scale=$1,format=yuv420p" -c:v libx264 -preset slow -crf "$2" -movflags +faststart -an "$out/$3.mp4"; }
+  peek 1600:1326 24 inside & peek 840:696 25 inside-s & ffmpeg -v error -y -f lavfi -i color=0x000000:s=1600x1326 -i "$in/inside-body.png" -i "$in/inside/0000.png" -filter_complex "[0][1]overlay[a];[a][2]overlay" -frames:v 1 "$tmp/inside.png" && cwebp -quiet -q 76 -m 6 -resize 1200 995 "$tmp/inside.png" -o "$out/inside.webp" &
 fi
 if [ -d "$in/drive" ]; then
   cp "$in/drive.json" "$out/drive.json"; cwebp -quiet -q 78 -resize 720 667 "$in/drive/0024.png" -o "$out/drive.webp" &
