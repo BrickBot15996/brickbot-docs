@@ -1,9 +1,9 @@
 import { Toy, clamp, holdPage, still } from '../lib/toy';
-import { box, put } from '../lib/shots';
+import { box, put, type ShotName } from '../lib/shots';
 import { spot } from '../lib/spin';
 import { WHEEL, shoot } from '../lib/flywheel';
 
-const TREAD = { normal: 0, mecanum: 45, odo: 90 } as const;
+const TAU = Math.PI * 2;
 /** Seen from above. The wheel rolls up and down the page; sideways, the rollers decide. */
 class PushWheel extends Toy {
   x = 0; y = 0; roll = 0; side = 0; skids = ''; dir = '';
@@ -22,10 +22,10 @@ class PushWheel extends Toy {
     this.x = x; this.y = y; this.roll -= dy + (kind === 'mecanum' ? dx : 0); this.side += dx; if (Math.hypot(dx, dy) > 0.3) this.dir = Math.abs(dx) > Math.abs(dy) ? 'side' : 'ahead'; this.draw();
   }
   draw() {
-    const kind = this.value('wheel') as keyof typeof TREAD, w = kind === 'odo' ? 9 : 16, h = 30, turn = (((this.roll % 7.5) + 7.5) % 7.5); let tread = '';
-    for (let y = -h - 22; y <= h + 22; y += 7.5) tread += kind === 'normal' ? `<path d="M${-w} ${y - turn}H${w}"/>` : kind === 'odo' ? `<rect x="${-w + 1.5}" y="${y - turn - 2.4}" width="${2 * w - 3}" height="4.800" rx="2.400"/>` : `<rect x="${-w - 3}" y="${y - turn - 2.4}" width="${2 * w + 6}" height="4.800" rx="2.400" transform="rotate(-45 0 ${y - turn})"/>`;
+    const kind = this.value('wheel') as 'normal' | 'mecanum' | 'odo', turn = this.roll / 30, step = (TAU / (kind === 'odo' ? 6 : 11)) / 6, i = ((Math.floor(turn / step) % 6) + 6) % 6; // six pictures from one roller to the next
+    const tire = Array.from({ length: 12 }, (_, n) => { const a = turn + (n * TAU) / 12; return Math.cos(a) > 0 ? `<path d="M-9 ${(-29 * Math.sin(a)).toFixed(1)}H9"/>` : ''; }).join('');
     this.$('skid').innerHTML = `<path class="skid" d="${this.skids}"/>`;
-    this.$('wheel').innerHTML = `<g transform="translate(${this.x.toFixed(1)} ${this.y.toFixed(1)})"><clipPath id="wheelTop"><rect x="${-w}" y="${-h}" width="${2 * w}" height="${2 * h}" rx="4"/></clipPath><rect class="hit" x="${-w - 12}" y="${-h - 8}" width="${2 * w + 24}" height="${2 * h + 16}"/><rect class="wheel__body" x="${-w}" y="${-h}" width="${2 * w}" height="${2 * h}" rx="4"/><g class="wheel__tread is-${kind}" clip-path="url(#wheelTop)">${tread}</g></g>`;
+    this.$('wheel').innerHTML = `<g transform="translate(${this.x.toFixed(1)} ${this.y.toFixed(1)})"><rect class="hit" x="-28" y="-38" width="56" height="76"/>${kind === 'normal' ? put('gecko-edge', 0, 0, 60 / 48) + `<g class="wheel__tread">${tire}</g>` : put(`roll-${kind === 'odo' ? 'pod' : 'mecanum'}-${i}` as ShotName, 0, 0, 60 / (kind === 'odo' ? 32 : 104))}</g>`;
     this.text('count', kind === 'odo' ? this.say('count', { n: Math.round(this.roll) }) : ''); this.status(this.t[this.dir ? `${kind}_${this.dir}` : 'start']!, kind === 'normal' && this.dir === 'side' ? 'bad' : this.dir ? 'good' : 'plain');
   }
 }

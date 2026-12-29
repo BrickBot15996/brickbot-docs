@@ -1,4 +1,5 @@
 import { Toy, dragTurn, still } from '../lib/toy';
+import { clawTop } from '../lib/claw';
 import { box, put, type ShotName } from '../lib/shots';
 
 const at = (el: Element, x: number, y: number, a = 0) => el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a.toFixed(2)})`);
@@ -32,9 +33,9 @@ customElements.define('ignores-me', IgnoresMe);
 
 class ServoStep extends Toy {
   heat = 0;
-  setup() { const jaw = (s: number) => `<g data-ref="jaw"><path d="M${s * 6} 34L${s * 40} 14V-28L${s * 30} -36L${s * 27} -30V8L${s * 4} 22Z" class="lightpart" stroke="#000"/></g>`; this.$('scene').innerHTML = `<g transform="translate(0 -14)">${fit('ball-purple', 34)}</g>${jaw(-1)}${jaw(1)}<g transform="translate(0 34)">${fit('servo-face', 34)}</g><circle data-ref="glow" cy="34" r="20" fill="#ff5a3c" style="filter:blur(5px)"/>`; this.onChange(() => { this.draw(); this.wake(); }); this.draw(); }
+  setup() { this.$('scene').innerHTML = '<g transform="translate(0 28)"><g data-ref="claw"></g><circle data-ref="glow" cy="7" r="20" fill="#ff5a3c" style="filter:blur(5px)"/></g>'; this.onChange(() => { this.draw(); this.wake(); }); this.draw(); }
   tick(dt: number) { const over = Number(this.value('pos')) > 0.6; this.heat = Math.max(0, Math.min(1, this.heat + (over ? 0.35 : -0.6) * dt)); this.$('glow').setAttribute('opacity', (this.heat * 0.55).toFixed(2)); if (over && this.heat > 0.7) this.status(this.t.burn!, 'bad'); return over ? this.heat < 1 : this.heat > 0; }
-  draw() { const p = Number(this.value('pos')), m = Math.min(p, 0.62), [l, r] = this.$$('jaw'); l!.setAttribute('transform', `rotate(${(-34 + (m / 0.6) * 41).toFixed(1)} -4 30)`); r!.setAttribute('transform', `rotate(${(34 - (m / 0.6) * 41).toFixed(1)} 4 30)`); this.text('posOut', this.num(p, 2)); this.text('amps', p > 0.6 ? this.t.lots! : this.t.little!); this.$('glow').setAttribute('opacity', (this.heat * 0.55).toFixed(2)); this.status(this.t[p < 0.05 ? 'end' : p < 0.45 ? 'open' : p < 0.56 ? 'near' : p <= 0.6 ? 'touch' : 'push']!, p > 0.6 ? 'bad' : p >= 0.56 ? 'good' : 'plain'); }
+  draw() { const p = Number(this.value('pos')); this.$('claw').innerHTML = clawTop(1.05, (1 - Math.min(p, 0.6) / 0.6) * 33); this.text('posOut', this.num(p, 2)); this.text('amps', p > 0.6 ? this.t.lots! : this.t.little!); this.$('glow').setAttribute('opacity', (this.heat * 0.55).toFixed(2)); this.status(this.t[p < 0.05 ? 'end' : p < 0.45 ? 'open' : p < 0.56 ? 'near' : p <= 0.6 ? 'touch' : 'push']!, p > 0.6 ? 'bad' : p >= 0.56 ? 'good' : 'plain'); }
 }
 customElements.define('servo-step', ServoStep);
 
@@ -48,7 +49,7 @@ class ServoFight extends Toy {
 customElements.define('servo-fight', ServoFight);
 
 /** The four places a ball can sit, each with its break beam. Balls travel to the top, so the highest place fills first. */
-export const lane = () => `<path d="M-100 34L60 -34" stroke="#55524a" stroke-width="3" transform="translate(0 22)"/>${[0, 1, 2, 3].map((i) => `<g transform="translate(${-72 + i * 40} ${26 - i * 17})"><g data-ref="ball">${fit('bee-ball', 32)}</g><path data-ref="beam" d="M0 -25V24" stroke-width="2"/><circle data-ref="lamp" cy="-29" r="4.500"/><text class="lbl" y="-37">sensor${i + 1}</text></g>`).join('')}`;
+export const lane = () => `<path d="M-100 34L60 -34" stroke="#55524a" stroke-width="3" transform="translate(0 22)"/>${[0, 1, 2, 3].map((i) => `<g transform="translate(${-72 + i * 40} ${26 - i * 17})"><g data-ref="ball">${fit('bee-ball', 32)}</g><path data-ref="beam" d="M0 -25V24" stroke-width="2"/><g transform="translate(0 -26) scale(.44)">${put('beam-side')}</g><g transform="translate(0 25) scale(.44 -.44)">${put('beam-side')}</g><circle data-ref="lamp" cy="-32" r="2.500"/><text class="lbl" y="-37">sensor${i + 1}</text></g>`).join('')}`;
 export const fill = (toy: Toy, n: number) => [0, 1, 2, 3].forEach((i) => { const on = i >= 4 - n; toy.$$('ball')[i]!.style.display = on ? '' : 'none'; toy.$$('beam')[i]!.style.stroke = on ? 'none' : '#ff5a3c'; toy.$$('lamp')[i]!.style.fill = on ? '#ffec17' : '#3a3933'; });
 class BallCount extends Toy {
   n = 0; drop = 1;

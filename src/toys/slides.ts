@@ -3,8 +3,8 @@ import { put } from '../lib/shots';
 import { MOTORS, pull } from '../lib/motor';
 
 const at = (el: Element, x: number, y: number, a = 0) => el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a.toFixed(2)})`);
-export const rail = (x: number, y: number, w: number, h: number) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1" fill="url(#alu)"/><path d="M${x + w / 2} ${y + 3}V${y + h - 3}" stroke="#000" stroke-opacity=".25" stroke-width="1.400" stroke-dasharray="1.200 5"/>`;
-export const ALU = '<defs><linearGradient id="alu"><stop offset="0" stop-color="#8f8d86"/><stop offset=".3" stop-color="#e4e2da"/><stop offset=".7" stop-color="#b4b1a8"/><stop offset="1" stop-color="#6f6c64"/></linearGradient></defs>';
+/** A real slide, as long as `h` is high: the wide outer rail, or the thin inner one when there is little room. */
+export const rail = (x: number, y: number, w: number, h: number) => put(w / h < 0.06 ? 'slide-in' : 'slide-out', x + w / 2, y + h / 2, h / 300);
 const wheel = (x: number, y: number, r = 3.4) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#26251f" stroke="#8e8b81" stroke-width="1.200"/><circle cx="${x}" cy="${y}" r=".9" fill="#8e8b81"/>`;
 const LEN = 62, STEP = 40; // drawn length of a rail, and how far each one can go
 /** The pulleys in the order the string visits them: [x, y, name]. */
@@ -12,7 +12,7 @@ const ROUTE: [number, number, string][] = [[-62, 46, 'spool'], [-38, -34, 'top0'
 class NextPulley extends Toy {
   static lazy = true; n = 1;
   setup() {
-    this.$('scene').innerHTML = `${ALU}${[-34, 4, 42].map((x, i) => `${rail(x, -46, 9, 104)}<text class="lbl" x="${x + 4.5}" y="-51">${this.t[`rail${i}`]}</text>`).join('')}<path data-ref="string" fill="none" stroke="var(--yellow)" stroke-width="2"/><path data-ref="wrong" class="bad" stroke-width="2" stroke-dasharray="4 3"/>${ROUTE.map(([x, y, k], i) => `<g data-ref="p" data-i="${i}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${this.t[k]}" style="cursor:pointer"><circle r="11" class="hit"/>${k === 'end' ? '<circle r="4" class="fillhot"/>' : wheel(0, 0, k === 'spool' ? 9 : 6)}</g>`).join('')}`;
+    this.$('scene').innerHTML = `${[-34, 4, 42].map((x, i) => `${rail(x, -46, 9, 104)}<text class="lbl" x="${x + 4.5}" y="-51">${this.t[`rail${i}`]}</text>`).join('')}<path data-ref="string" fill="none" stroke="var(--yellow)" stroke-width="2"/><path data-ref="wrong" class="bad" stroke-width="2" stroke-dasharray="4 3"/>${ROUTE.map(([x, y, k], i) => `<g data-ref="p" data-i="${i}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${this.t[k]}" style="cursor:pointer"><circle r="11" class="hit"/>${k === 'end' ? '<circle r="4" class="fillhot"/>' : wheel(0, 0, k === 'spool' ? 9 : 6)}</g>`).join('')}`;
     this.$$('p').forEach((g) => { const go = () => this.tap(Number((g as unknown as HTMLElement).dataset.i)); g.addEventListener('click', go); g.addEventListener('keydown', (e) => { const k = (e as KeyboardEvent).key; if (k === 'Enter' || k === ' ') { e.preventDefault(); go(); } }); }); this.$('again').addEventListener('click', () => { this.n = 1; this.draw(); this.status(this.t.ask!); }); this.draw(); this.status(this.t.ask!);
   }
   tap(i: number) {
@@ -25,7 +25,7 @@ customElements.define('next-pulley', NextPulley);
 
 class UpDown extends Toy {
   static lazy = true;
-  setup() { this.$('scene').innerHTML = `${ALU}<path class="ground" d="M-90 58H90"/>${rail(-5, -50, 10, 108)}${wheel(0, -46, 5)}${wheel(24, 52, 4)}<path data-ref="up" class="hot" stroke-width="1.500"/><path data-ref="down" fill="none" stroke="#b98cff" stroke-width="1.500"/><g data-ref="car"><rect x="-13" y="-8" width="26" height="16" rx="3" class="lightpart"/></g><g transform="translate(-62 34)"><g data-ref="spin"><circle data-ref="s2" fill="none" stroke="#b98cff" stroke-width="3"/><circle data-ref="s1" fill="#3a3933" stroke="var(--yellow)" stroke-width="3"/><path d="M0 0V-9" stroke="#f4f1e8" stroke-width="2"/></g></g>`; this.onChange(() => this.draw()); this.draw(); }
+  setup() { this.$('scene').innerHTML = `<path class="ground" d="M-90 58H90"/>${rail(-5, -50, 10, 108)}${wheel(0, -46, 5)}${wheel(24, 52, 4)}<path data-ref="up" class="hot" stroke-width="1.500"/><path data-ref="down" fill="none" stroke="#b98cff" stroke-width="1.500"/><g data-ref="car"><rect x="-13" y="-8" width="26" height="16" rx="3" class="lightpart"/></g><g transform="translate(-62 34)"><g data-ref="spin"><circle data-ref="s2" fill="none" stroke="#b98cff" stroke-width="3"/><circle data-ref="s1" fill="#3a3933" stroke="var(--yellow)" stroke-width="3"/><path d="M0 0V-9" stroke="#f4f1e8" stroke-width="2"/></g></g>`; this.onChange(() => this.draw()); this.draw(); }
   draw() {
     const h = Number(this.value('h')) / 100, d2 = Number(this.value('d')), r1 = 10, r2 = d2 / 4, wound = h * 78, given = (wound * r2) / r1, slack = given - wound, y = 36 - wound; at(this.$('car'), 0, y); at(this.$('spin'), 0, 0, (wound / r1) * 57.3); this.$('s1').setAttribute('r', String(r1)); this.$('s2').setAttribute('r', String(r2 + 3)); this.text('dOut', `${d2} mm`);
     this.$('up').setAttribute('d', `M-62 ${34 - r1}L-5 -46A5 5 0 0 1 0 -51V${y - 8}`); const sag = clamp(slack, 0, 40); this.$('down').setAttribute('d', `M-62 ${37 + r2}Q-20 ${60 + sag * 0.9} 24 56A4 4 0 0 0 28 52Q${30 + sag * 0.9} ${(52 + y) / 2} 13 ${y + 4}`); this.$('down').style.stroke = slack < -3 ? 'var(--alarm)' : '#b98cff';
@@ -36,7 +36,7 @@ customElements.define('up-down', UpDown);
 
 class BeatClock extends Toy {
   static lazy = true; t0 = 9; best = Infinity;
-  setup() { this.$('scene').innerHTML = `${ALU}<path class="ground" d="M-90 58H90"/>${rail(-19, 58 - LEN, 9, LEN)}<g data-ref="s1">${rail(-5, 58 - LEN, 9, LEN)}</g><g data-ref="s2">${rail(9, 58 - LEN, 9, LEN)}<rect x="8" y="${58 - LEN - 7}" width="34" height="6" rx="1.500" class="lightpart"/></g><g transform="translate(-60 40)">${put('motor-side', 0, 0, 0.42)}</g><text class="lbl big" x="70" y="4" data-ref="clock"></text>`; this.$('go').addEventListener('click', () => { this.t0 = still.matches ? 9 : 0; this.show(); this.wake(); }); this.onChange(() => this.plan()); this.plan(); }
+  setup() { this.$('scene').innerHTML = `<path class="ground" d="M-90 58H90"/>${rail(-19, 58 - LEN, 9, LEN)}<g data-ref="s1">${rail(-5, 58 - LEN, 9, LEN)}</g><g data-ref="s2">${rail(9, 58 - LEN, 9, LEN)}<rect x="8" y="${58 - LEN - 7}" width="34" height="6" rx="1.500" class="lightpart"/></g><g transform="translate(-60 40)">${put('motor-side', 0, 0, 0.42)}</g><text class="lbl big" x="70" y="4" data-ref="clock"></text>`; this.$('go').addEventListener('click', () => { this.t0 = still.matches ? 9 : 0; this.show(); this.wake(); }); this.onChange(() => this.plan()); this.plan(); }
   run() { const m = MOTORS.find(([r]) => r === Number(this.value('rpm')))!; return pull(...m, 5, 80, Number(this.value('mm')), Number(this.value('n')), 0.3); }
   plan() { this.t0 = -1; this.text('mmOut', `${this.value('mm')} mm`); this.show(); this.status(this.t.ask!); }
   tick(dt: number) { if (this.t0 < 0) return false; this.t0 += dt; this.show(); return this.t0 < Math.min(this.run().seconds, 2.5); }
@@ -50,7 +50,7 @@ customElements.define('beat-clock', BeatClock);
 /** A slide reaching out sideways: it sags more the further it goes, and less with more overlap. */
 class ReachOut extends Toy {
   static lazy = true;
-  setup() { this.$('scene').innerHTML = `<defs><linearGradient id="alv" x2="0" y2="1"><stop offset="0" stop-color="#8f8d86"/><stop offset=".3" stop-color="#e4e2da"/><stop offset="1" stop-color="#6f6c64"/></linearGradient></defs><path class="ground" d="M-104 50H104"/><g transform="translate(-72 50) scale(.17)">${put('chassis-side', 0, -150)}</g><path class="thin" stroke-dasharray="3 3" d="M-50 -2H100"/>${[0, 1, 2].map((i) => `<g data-ref="s"><rect x="0" y="${i * 4 - 6}" width="62" height="5" rx="1" fill="url(#alv)"/></g>`).join('')}<g data-ref="tip">${put('s-roller', 0, 4, 0.3)}</g>`; this.onChange(() => this.draw()); this.draw(); }
+  setup() { this.$('scene').innerHTML = `<path class="ground" d="M-104 50H104"/><g transform="translate(-72 50) scale(.17)">${put('chassis-side', 0, -150)}</g><path class="thin" stroke-dasharray="3 3" d="M-50 -2H100"/>${[0, 1, 2].map((i) => `<g data-ref="s"><g transform="translate(31 ${i * 4 - 3.5}) rotate(90)">${rail(-2, -31, 4, 62)}</g></g>`).join('')}<g data-ref="tip">${put('s-roller', 0, 4, 0.3)}</g>`; this.onChange(() => this.draw()); this.draw(); }
   draw() {
     const e = Number(this.value('out')) / 100, over = Number(this.value('over')), free = 62 - over * 0.62, reach = free * 2 * e, play = 0.9 / Math.max(6, 62 - free * e), a1 = play * e * 260, a2 = a1 + play * e * 420; let x = -96, y = 0; const g = this.$$('s');
     at(g[0]!, x, y); const r1 = (a1 * Math.PI) / 180, r2 = (a2 * Math.PI) / 180; const x1 = x + free * e, y1 = y; at(g[1]!, x1, y1, a1); const x2 = x1 + free * e * Math.cos(r1), y2 = y1 + free * e * Math.sin(r1); at(g[2]!, x2, y2, a2); at(this.$('tip'), x2 + 62 * Math.cos(r2), y2 + 62 * Math.sin(r2)); const sag = y2 + 62 * Math.sin(r2);

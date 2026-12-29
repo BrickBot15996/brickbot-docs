@@ -1,5 +1,6 @@
 import { Toy, clamp, still } from '../lib/toy';
 import { draw, plate, ring, type Slab } from '../lib/turntable';
+import { put } from '../lib/shots';
 import { spin } from '../lib/spin';
 
 const PLAY = 0.1, OUT = 20, RADIUS = 48; // mm of play in a bearing, from the outer bearing to the wheel, and the wheel's radius
@@ -9,8 +10,8 @@ class HoldShaft extends Toy {
   tick(_dt: number, now: number) { if (still.matches) return false; this.draw(Math.sin(now * 5)); return true; }
   draw(k: number) {
     const d = Number(this.value('d')), one = d === 0, lean = one ? 0.06 : PLAY / d, move = lean * RADIUS, big = clamp(lean * 6, 0, 0.36) * k, deg = ((big * 180) / Math.PI).toFixed(2); this.text('d', one ? this.t.one! : this.say('mm', { n: d }));
-    const bearing = (x: number) => `<rect class="sk-plate" x="${x - 3}" y="-34" width="6" height="68"/><rect class="shaft__bearing" x="${x - 4}" y="-13" width="8" height="26" rx="1.500"/>`;
-    this.$('scene').innerHTML = `${bearing(0)}${one ? '' : bearing(-d)}<g transform="rotate(${deg})"><rect class="shaft__rod" x="-96" y="-4" width="126" height="8" rx="1"/><rect class="sk-part" x="${OUT - 7}" y="-${RADIUS}" width="14" height="${RADIUS * 2}" rx="4"/></g><path class="sk-limit" d="M${OUT} -58V58"/>`;
+    const bearing = (x: number) => `<rect class="sk-plate" x="${x - 3}" y="-34" width="6" height="68"/>${put('bearing-edge', x, 0, 1)}`;
+    this.$('scene').innerHTML = `${bearing(0)}${one ? '' : bearing(-d)}<g transform="rotate(${deg})">${put('shaft-side', -33, 0, 0.93)}${put('roll-mecanum-0', OUT + 12, 0, (2 * RADIUS) / 104)}</g><path class="sk-limit" d="M${OUT + 12} -58V58"/>`;
     this.status(this.say(one ? 'single' : d < 24 ? 'close' : 'far', { n: this.num(move, move < 0.95 ? 2 : 1) }), d < 24 ? 'bad' : 'good');
   }
 }

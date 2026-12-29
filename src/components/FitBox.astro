@@ -3,16 +3,16 @@
 import Segmented from './Segmented.astro';
 import Slider from './Slider.astro';
 import { strings } from '../i18n';
+import { lay, put } from '../lib/shots';
 const t = strings(Astro.currentLocale, 'fit');
 ---
 <fit-box class="toy" data-t={JSON.stringify(t)}>
   <div class="toy__scene"><svg viewBox="-14 -84 90 92" class="fit fitbox" role="img" aria-label={t.label}>
     <path class="ground" d="M-14 .6H76" stroke-width=".5" />
     <rect data-ref="box" class="fitbox__box" rx="1" /><text data-ref="wide" class="fitbox__size" y="5.6"></text><text data-ref="high" class="fitbox__size end" x="-2"></text>
-    <g data-ref="lift" class="grab"><rect class="fitbox__rail" x="6" width="3.4" /><rect class="fitbox__rail" x="13" width="3.4" /><rect data-ref="claw" class="fitbox__top" x="4" width="15" height="7" rx="1.4" /></g>
-    <path class="fitbox__body" d="M1.5 4.5h33a1.5 1.5 0 0 1 1.5 1.5v19a1.5 1.5 0 0 1-1.5 1.5h-33A1.5 1.5 0 0 1 0 25V6a1.5 1.5 0 0 1 1.5-1.5z" transform="matrix(1 0 0 -1 0 0)" />
-    {[7, 29].map((x) => <g class="fitbox__wheel"><circle cx={x} cy="-5.2" r="5.2" /><circle cx={x} cy="-5.2" r="1.5" /></g>)}
-    <g data-ref="arm" class="grab"><rect class="fitbox__arm" x="-1.8" y="-1.8" width="20" height="3.6" rx="1.8" /><circle class="fitbox__roller" cx="17" r="3" /><circle r="1" class="fitbox__pin" /></g>
+    <g data-ref="lift" class="grab" set:html={[0, 1, 2].map((i) => `<g data-ref="stage">${put(i ? 'slide-in' : 'slide-out', 8 + i * 1.8, -19, 0.1)}${i === 2 ? `<rect x="4" y="-35" width="20" height="12" fill="transparent"/>${put('claw-side', 14.5, -30.2, 0.1)}` : ''}</g>`).join('')} />
+    <g set:html={put('chassis-side', 18, -14.8, 36 / 372.3)} />
+    <g data-ref="arm" class="grab" set:html={lay('deep-arm', 20 / 228.7)} />
   </svg></div>
   <p class="toy__status" data-ref="status" aria-live="polite"></p>
   <div class="toy__controls"><Segmented name="when" legend={t.when} value="before" options={[{ value: 'before', label: t.before, note: t.beforeN }, { value: 'after', label: t.after, note: t.afterN }]} />

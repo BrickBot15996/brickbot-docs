@@ -13,10 +13,10 @@ class FitBox extends Toy {
   }
   draw() {
     const when = this.value('when') as 'before' | 'after', [w, h] = BOX[when], a = (Number(this.value('arm')) * Math.PI) / 180, top = 34 + Number(this.value('lift')) * 0.44;
-    const reach = Math.max(BODY, PIVOT[0] + (ARM - 3) * Math.cos(a) + 3), overW = reach - w, overH = top - h, bad = overW > 0.05 || overH > 0.05;
+    const reach = Math.max(BODY, PIVOT[0] + ARM * Math.cos(a) + 2.4 * Math.sin(a)), overW = reach - w, overH = top - h, bad = overW > 0.05 || overH > 0.05;
     const set = (ref: string, o: Record<string, number>) => { for (const [k, v] of Object.entries(o)) this.$(ref).setAttribute(k, v.toFixed(2)); };
     set('box', { width: w, height: h, y: -h, x: 0 }); set('wide', { x: w / 2 }); set('high', { y: -h / 2 }); this.text('wide', this.say('cm', { n: this.num(w) })); this.text('high', this.say('cm', { n: this.num(h) }));
-    for (const r of this.$('lift').querySelectorAll('.fitbox__rail')) { r.setAttribute('y', String(-top + 2)); r.setAttribute('height', String(top - 12)); } set('claw', { y: -top });
+    this.$$('stage').forEach((s, i) => s.setAttribute('transform', `translate(0 ${((34 - top) * i) / 2})`));
     this.$('arm').setAttribute('transform', `translate(${PIVOT[0]} ${-PIVOT[1]}) rotate(${-this.value('arm')})`); this.toggleAttribute('data-bad', bad);
     const n = (x: number) => this.num(x);
     if (!bad) return this.status(this.t[when === 'before' ? 'okBefore' : reach > BOX.before[0] || top > BOX.before[1] ? 'okAfter' : 'okSmall']!, 'good');

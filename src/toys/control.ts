@@ -2,7 +2,7 @@ import { Toy, clamp, holdPage, still } from '../lib/toy';
 import { put } from '../lib/shots';
 import { spot } from '../lib/spin';
 import { OK, Slide, TOP, WANT, WEIGHT, FRICTION, fly, plan, respond, type Gains } from '../lib/control';
-import { ALU, rail } from './slides';
+import { rail } from './slides';
 
 const at = (el: Element, x: number, y: number, a = 0) => el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a.toFixed(2)})`);
 const line = (p: [number, number][]) => (p.length ? `M${p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}` : '');
@@ -14,7 +14,7 @@ abstract class Tune extends Toy {
   abstract gains(): Gains; abstract say_(): void;
   setup() {
     this.slide = new Slide(25, this.heavy);
-    this.$('scene').innerHTML = `${ALU}<path class="ground" d="M-104 58H-44"/>${rail(-88, -56, 10, 114)}<g data-ref="car"><rect x="-13" y="-4" width="26" height="8" rx="2" class="lightpart"/><g transform="translate(0 -15)">${put('ball-purple', 0, 0, 0.17)}</g></g><g data-ref="aim" class="grab" tabindex="0" role="slider" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-label="${this.t.target}"><rect x="-22" y="-12" width="44" height="24" fill="transparent"/><path d="M-16 0L-3 -7V7Z" fill="#ffec17"/><path d="M-3 0H12" class="hot" stroke-width="2"/></g><path class="thin" d="M-28 58H104M-28 -56V58"/><text class="lbl end" x="104" y="55">${this.t.time}</text><path data-ref="want" fill="none" stroke="#ffec17" stroke-width="1.300" stroke-dasharray="3 3"/><path data-ref="is" fill="none" stroke="#f4f1e8" stroke-width="2.200" stroke-linejoin="round"/>`;
+    this.$('scene').innerHTML = `<path class="ground" d="M-104 58H-44"/>${rail(-88, -56, 10, 114)}<g data-ref="car"><rect x="-13" y="-4" width="26" height="8" rx="2" class="lightpart"/><g transform="translate(0 -15)">${put('ball-purple', 0, 0, 0.17)}</g></g><g data-ref="aim" class="grab" tabindex="0" role="slider" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-label="${this.t.target}"><rect x="-22" y="-12" width="44" height="24" fill="transparent"/><path d="M-16 0L-3 -7V7Z" fill="#ffec17"/><path d="M-3 0H12" class="hot" stroke-width="2"/></g><path class="thin" d="M-28 58H104M-28 -56V58"/><text class="lbl end" x="104" y="55">${this.t.time}</text><path data-ref="want" fill="none" stroke="#ffec17" stroke-width="1.300" stroke-dasharray="3 3"/><path data-ref="is" fill="none" stroke="#f4f1e8" stroke-width="2.200" stroke-linejoin="round"/>`;
     const a = this.$('aim'), set = (cm: number) => { this.target = clamp(cm, 5, 95); this.wake(); }; let id = -1; holdPage(a);
     a.addEventListener('pointerdown', (e) => { id = e.pointerId; a.setPointerCapture(id); e.preventDefault(); }); a.addEventListener('pointermove', (e) => { if (e.pointerId === id) set((48 - spot(e, a).y) / 0.94); }); for (const k of ['pointerup', 'pointercancel'] as const) a.addEventListener(k, () => { id = -1; });
     a.addEventListener('keydown', (e) => { const d = { ArrowUp: 5, ArrowDown: -5 }[e.key]; if (d) { e.preventDefault(); set(this.target + d); } });
@@ -48,7 +48,7 @@ const FAR = 100, SPILL = 0.36, X0 = -92; // cm, radians the water may lean, left
 class JumpGlide extends Toy {
   static lazy = true; t0 = -1; jump = new Slide(0, false, 120); lean = [0, 0]; rate = [0, 0]; full = [1, 1]; trace: [number, number][][] = [[], []]; old = 0;
   setup() {
-    this.$('scene').innerHTML = `${ALU}${[-30, 16].map((y, i) => `<g transform="translate(-4 ${y + 5}) rotate(90)">${rail(-4, -100, 8, 200)}</g><text class="lbl start" x="-104" y="${y - 26}">${this.t[i ? 'glideName' : 'jumpName']}</text><g data-ref="cup"><rect x="-12" y="-1" width="24" height="5" rx="1.500" class="lightpart"/><path data-ref="water" fill="#4aa3e0"/><path d="M-8.500 -21L-6.500 -1H6.500L8.500 -21" fill="none" stroke="#f4f1e8" stroke-width="1.500"/><g data-ref="drops" fill="#4aa3e0"></g></g>`).join('')}<path class="thin" d="M-100 58H104M-100 32V58"/><text class="lbl start" x="-97" y="38">${this.t.speed}</text><path data-ref="g0" fill="none" stroke="#8e8b81" stroke-width="1.800"/><path data-ref="g1" class="hot" stroke-width="1.800"/>`;
+    this.$('scene').innerHTML = `${[-30, 16].map((y, i) => `<g transform="translate(-4 ${y + 5}) rotate(90)">${rail(-4, -100, 8, 200)}</g><text class="lbl start" x="-104" y="${y - 26}">${this.t[i ? 'glideName' : 'jumpName']}</text><g data-ref="cup"><rect x="-12" y="-1" width="24" height="5" rx="1.500" class="lightpart"/><path data-ref="water" fill="#4aa3e0"/><path d="M-8.500 -21L-6.500 -1H6.500L8.500 -21" fill="none" stroke="#f4f1e8" stroke-width="1.500"/><g data-ref="drops" fill="#4aa3e0"></g></g>`).join('')}<path class="thin" d="M-100 58H104M-100 32V58"/><text class="lbl start" x="-97" y="38">${this.t.speed}</text><path data-ref="g0" fill="none" stroke="#8e8b81" stroke-width="1.800"/><path data-ref="g1" class="hot" stroke-width="1.800"/>`;
     this.$('go').addEventListener('click', () => { this.reset(); this.t0 = 0; this.status(this.t.moving!); this.wake(); if (still.matches) { while (this.go(0.016)); this.draw(); } }); this.onChange(() => { this.reset(); this.draw(); this.status(this.t.ask!); }); this.draw(); this.status(this.t.ask!);
   }
   get way() { return plan(FAR, Number(this.value('top')), Number(this.value('push'))); }
