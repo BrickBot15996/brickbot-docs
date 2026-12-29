@@ -4,5 +4,5 @@ import Segmented from './Segmented.astro';
 import { strings } from '../i18n';
 const t = strings(Astro.currentLocale, 'sees');
 ---
-<ToyBox tag="robot-sees" t={t} view="-116 -44 216 96" hint={t.hint}><Segmented name="ball" legend={t.pick} value="pollen" options={(['pollen', 'red', 'blue'] as const).map((v) => ({ value: v, label: t[v] }))} /><dl class="sees__out"><div><dt>{t.distance}</dt><dd data-ref="dist"></dd></div><div><dt>{t.beam}</dt><dd data-ref="beamOut"></dd></div><div><dt>{t.color}</dt><dd data-ref="colour"></dd></div></dl></ToyBox>
+<ToyBox tag="robot-sees" t={t} view="-116 -44 216 92" hint={t.hint}><Segmented name="ball" legend={t.pick} value="pollen" options={(['pollen', 'red', 'blue'] as const).map((v) => ({ value: v, label: t[v] }))} /><dl class="sees__out"><div><dt>{t.distance}</dt><dd data-ref="dist"></dd></div><div><dt>{t.beam}</dt><dd data-ref="beamOut"></dd></div><div><dt>{t.color}</dt><dd data-ref="colour"></dd></div></dl></ToyBox>
 <script>import '../toys/electronics';</script>
