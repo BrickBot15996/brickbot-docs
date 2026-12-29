@@ -114,11 +114,8 @@ belt-name .toy__status { text-align: center; }
 .is-red { --side: #ff4d5e; } .is-blue { --side: #4d8dff; }
 .score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 12px; margin-bottom: 12px; line-height: 1.05; } .score p { display: grid; } .score b { font-size: clamp(1.9rem, 6vw, 2.9rem); font-weight: 800; font-stretch: 112%; font-variant-numeric: tabular-nums; } .score span { color: var(--ink-2); font-size: 1rem; }
 .score__red b { color: #ff6b79; } .score__blue { text-align: right; } .score__blue b { color: #6ea2ff; } .score__time { text-align: center; } .score__time span { order: 2; margin-top: 4px; }
-.toy .field.fit { height: clamp(320px, 50vw, 520px); }
-.field__floor { fill: #24231f; } .field__tiles { stroke: #000; stroke-width: 0.8; fill: none; } .zone { fill: var(--side); opacity: 0.35; } .solid { fill: var(--side); }
-.flower { fill: #5d5a50; transition: fill 0.4s; } .flower[data-open] { fill: var(--yellow); } .flower__in { fill: #24231f; }
-.hive rect { fill: #35332d; stroke: var(--side); stroke-width: 1.4; transition: fill 0.5s; } .hive:not([data-down]) rect:first-child, .hive[data-down] rect:last-child { fill: var(--side); }
-.pollen { fill: var(--yellow); } .bot rect { fill: #0b0b0b; stroke: var(--side); stroke-width: 2; } .bot path { fill: none; stroke: var(--side); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.match__film { display: block; width: 100%; max-width: 860px; height: auto; margin: 0 auto; }
+.field__floor { fill: #24231f; } .field__tiles { stroke: #000; stroke-width: 0.8; fill: none; }
 .scrub { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; margin-top: 8px; } .scrub .btn { min-width: 9.5em; }
 
 /* does it fit? */

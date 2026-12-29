@@ -1,20 +1,15 @@
 ---
-/** A made-up match on this season's field, seen from above. Places in inches, as in the Competition Manual (figure 9-2). The match itself is in src/lib/match.ts. */
+/** A Blender film of a made-up match, made with tools/match. The points and their times are in src/lib/match.ts. */
+import film from '../assets/match/match.mp4?url';
+import filmSmall from '../assets/match/match-s.mp4?url';
+import poster from '../assets/match/match.webp?url';
 import { LAST, POINTS } from '../lib/match';
 import { strings } from '../i18n';
-const t = strings(Astro.currentLocale, 'match10'), flowers = [[48, 0], [144, 48], [0, 96], [96, 144]] as const;
+const t = strings(Astro.currentLocale, 'match10');
 ---
-<match-play class="toy" data-t={JSON.stringify(t)}>
+<match-play class="toy" data-t={JSON.stringify(t)} data-src={film} data-small={filmSmall}>
   <div class="score"><p class="score__red"><span>{t.red}</span><b data-ref="red">0</b></p><p class="score__time"><b data-ref="time">0:30</b><span data-ref="phase"></span></p><p class="score__blue"><span>{t.blue}</span><b data-ref="blue">0</b></p></div>
-  <div class="toy__scene"><svg viewBox="-9 -9 162 162" class="fit field" role="img" aria-label={t.label}>
-    <rect width="144" height="144" rx="1.5" class="field__floor" /><path class="field__tiles" d={[24, 48, 72, 96, 120].map((v) => `M${v} 0V144M0 ${v}H144`).join('')} />
-    <rect class="is-red zone" x="0" y="25" width="11" height="23" /><rect class="is-blue zone" x="133" y="96" width="11" height="23" />
-    <rect class="is-red solid" x="0" y="141" width="23" height="3" /><rect class="is-blue solid" x="121" y="0" width="23" height="3" />
-    {flowers.map(([x, y]) => <g class="flower" transform={`translate(${x} ${y})`} data-ref="flower">{[0, 72, 144, 216, 288].map((a) => <circle r="3.1" cx={4 * Math.cos((a * Math.PI) / 180)} cy={4 * Math.sin((a * Math.PI) / 180)} />)}<circle r="2.6" class="flower__in" /></g>)}
-    <g class="hive is-red" data-ref="hive"><rect x="47" y="50" width="22" height="20" rx="3" /><rect x="47" y="74" width="22" height="20" rx="3" /></g><g class="hive is-blue" data-ref="hive"><rect x="75" y="50" width="22" height="20" rx="3" /><rect x="75" y="74" width="22" height="20" rx="3" /></g>
-    <g data-ref="balls">{Array.from({ length: 8 }, () => <circle r="1.9" class="pollen" />)}</g>
-    {['is-red', 'is-red', 'is-blue', 'is-blue'].map((c) => <g class={`bot ${c}`} data-ref="bot"><rect x="-8.5" y="-8.5" width="17" height="17" rx="2.5" /><path d="M3-4.5 7.5 0 3 4.5" /></g>)}
-  </svg></div>
+  <video class="match__film" data-ref="film" muted playsinline preload="none" poster={poster} width="1280" height="960" aria-label={t.label} disablepictureinpicture></video>
   <p class="toy__status" data-ref="status" aria-live="off"></p>
   <div class="scrub"><button class="btn btn--primary btn--sm" type="button" data-ref="go">{t.go}</button><label class="slider"><span class="sr-only">{t.slider}</span><input type="range" data-name="at" min="0" max={LAST} step="0.5" value="0" autocomplete="off" /></label></div>
   <p class="toy__small">{t.small.replace('{tip}', String(POINTS.tip))}</p>

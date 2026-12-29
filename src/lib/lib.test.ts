@@ -6,7 +6,7 @@ import { lift, pickMotor, pull, volts } from './motor.ts';
 import { fitCurve } from './fit.ts';
 import { fieldToRobot, mix, sum } from './mecanum.ts';
 import { beltLength, shaftDistance } from './belt.ts';
-import { LAST, PATHS, pose } from './match.ts';
+import { AUTO, LAST, POINTS, SCORES, total } from './match.ts';
 
 const near = (a: number, b: number, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} ≈ ${b}`);
 const phase = (x: number) => ((x % 1) + 1) % 1;
@@ -43,11 +43,10 @@ test('lift: light loads want speed, heavy loads want ratio', () => {
   assert.ok(lift(15, 1).stalled);
 });
 
-test('robots in the example match stay on the field and off each other', () => {
-  for (let at = 0; at <= LAST; at += 0.25) {
-    const all = PATHS.map((_, i) => pose(i, at));
-    all.forEach((p, i) => { assert.ok(p.x >= 8.5 && p.x <= 135.5 && p.y >= 8.5 && p.y <= 135.5, `robot ${i} leaves the field at ${at}`); all.slice(i + 1).forEach((q, k) => assert.ok(Math.hypot(p.x - q.x, p.y - q.y) > 18, `robots ${i} and ${i + 1 + k} touch at ${at}`)); assert.ok(!(p.x > 38.5 && p.x < 105.5 && p.y > 41.5 && p.y < 102.5), `robot ${i} is under the hive at ${at}`); });
-  }
+test('the example match only hands out points the manual knows, in order', () => {
+  const each: Record<string, number> = { leave1: POINTS.leave, leave2: 2 * POINTS.leave, tip: POINTS.tip, tipAuto: POINTS.tip, park: POINTS.park };
+  SCORES.forEach((s, i) => { assert.ok(s.at >= (SCORES[i - 1]?.at ?? 0) && s.at <= LAST); if (s.text !== 'end') assert.equal(s.points % each[s.text]!, 0, s.text); if (s.text === 'tipAuto') assert.ok(s.at <= AUTO); });
+  assert.ok(total('red', LAST) > 300 && total('blue', LAST) > 300);
 });
 test('belt lengths', () => {
   assert.ok(Math.abs(beltLength(20, 20, 5, 100) - 300) < 1e-9); // two straight runs and one pulley round

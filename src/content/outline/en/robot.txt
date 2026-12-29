@@ -3,7 +3,7 @@
 -- what-a-robot-does | What a robot has to do | A match is short, the space is tight, and that decides almost everything about the design.
 ## One match
 Explains a match from start to finish: autonomous, driver control and the last seconds, and how each part earns points.
-[watch] A match in 30 seconds :: A top-down field where two robots play a sped-up match while the score counts up. {needs: CAD of the BIOBUZZ field and of your BIOBUZZ robot => replaces the drawn field, robots and flowers, seen from above}
+[watch] A match in 45 seconds :: A film of a sped-up match with four of our robots on the real field, while the score counts up.
 ## The box it has to fit in
 States the size limits, the motor and servo limits, and why the robot may grow after the start.
 [play] Will it fit? :: Drag the sides of a robot inside the starting cube. It turns red when a part sticks out, then unfolds once the match starts.
