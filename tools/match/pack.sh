@@ -5,9 +5,9 @@
 set -euo pipefail
 if [ "$1" = floor ]; then cwebp -quiet -q 80 -m 6 -crop 22 22 956 956 -resize 900 900 "$2" -o "$(dirname "$0")/../../src/assets/match/floor.webp"; exit; fi
 in=$1; root=$(cd "$(dirname "$0")/../.." && pwd); out=$root/src/assets/match; mkdir -p "$out"
-# a whole picture every 10, so that dragging through the film stays quick
-film() { ffmpeg -v error -y -framerate 30 -i "$in/%04d.png" -vf "scale=$1,format=yuv420p" -c:v libx264 -preset slow -crf "$2" -g 10 -keyint_min 10 -sc_threshold 0 -bf 0 -movflags +faststart -an "$out/$3.mp4"; }
-film 1280:960 28 match & film 720:540 29 match-s &
+# a whole picture every second, so that dragging through the film stays quick
+film() { ffmpeg -v error -y -framerate 24 -i "$in/%04d.png" -vf "scale=$1,format=yuv420p" -c:v libx264 -preset slow -crf "$2" -g 24 -keyint_min 24 -sc_threshold 0 -bf 0 -movflags +faststart -an "$out/$3.mp4"; }
+film 1280:960 31 match & film 720:540 30 match-s &
 cwebp -quiet -q 80 -m 6 "$in/0000.png" -o "$out/match.webp" &
 python3 - "$2" "$out/match.json" <<'P' &
 import json, sys

@@ -1,11 +1,11 @@
 """Films the match that play.py worked out, with the team's robot and the official field.
    blender -b --python tools/match/render.py -- <folder with robot.glb, field.glb and decal-back.png> <frames.json> <output folder> [first last step]
 Pictures: 0000.png and so on, one for every frame. SAMPLES=n in front of the command changes the quality."""
-import bpy, json, math, os, re, sys
+import bpy, json, math, os, re, shutil, sys
 from mathutils import Matrix, Quaternion, Vector
 src, play, out, *span = sys.argv[sys.argv.index('--') + 1:]; data = json.load(open(play)); frames = data['frames']; a, b, step = (list(map(int, span)) + [0, len(frames), 1][len(span):])[:3]
 os.makedirs(out, exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene
-S.render.engine = 'CYCLES'; S.cycles.use_denoising = True; S.cycles.denoiser = 'OPENIMAGEDENOISE'; S.cycles.denoising_use_gpu = True; S.cycles.samples = int(os.environ.get('SAMPLES', 24)); S.cycles.max_bounces = 4; S.cycles.transparent_max_bounces = 12; S.render.use_persistent_data = True; S.view_settings.view_transform = 'Khronos PBR Neutral'
+S.render.engine = 'CYCLES'; S.cycles.use_denoising = True; S.cycles.denoiser = 'OPENIMAGEDENOISE'; S.cycles.denoising_use_gpu = True; S.cycles.samples = int(os.environ.get('SAMPLES', 12)); S.cycles.max_bounces = 4; S.cycles.transparent_max_bounces = 12; S.render.use_persistent_data = True; S.view_settings.view_transform = 'Khronos PBR Neutral'
 p = bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type = 'METAL'; p.get_devices()
 for d in p.devices: d.use = d.type == 'METAL'
 S.cycles.device = 'GPU'
@@ -79,4 +79,5 @@ for n, f in enumerate(frames):
         for name, s in zip(WHEELS, spun): k[name].rotation_euler.x = s % math.tau
     for e, tilt, first in zip(hives, f['h'], (1, -1)): e.rotation_euler.x = -(tilt - first) * math.radians(30)
     for o, q, at in zip(balls, spin, f['o']): o.location = up(*at); o.rotation_quaternion = q
+    if n > a and f == frames[n - 1] and os.path.exists(f'{out}/{n - 1:04d}.png'): shutil.copy(f'{out}/{n - 1:04d}.png', f'{out}/{n:04d}.png'); continue  # nothing moved
     S.render.filepath = f'{out}/{n:04d}.png'; bpy.ops.render.render(write_still=True)

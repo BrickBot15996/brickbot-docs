@@ -11,7 +11,7 @@ const t = strings(Astro.currentLocale, 'match10');
   <div class="score"><p class="score__red"><span>{t.red}</span><b data-ref="red">0</b></p><p class="score__time"><b data-ref="time">0:30</b><span data-ref="phase"></span></p><p class="score__blue"><span>{t.blue}</span><b data-ref="blue">0</b></p></div>
   <video class="match__film" data-ref="film" muted playsinline preload="none" poster={poster} width="1280" height="960" aria-label={t.label} disablepictureinpicture></video>
   <p class="toy__status" data-ref="status" aria-live="off"></p>
-  <div class="scrub"><button class="btn btn--primary btn--sm" type="button" data-ref="go">{t.go}</button><label class="slider"><span class="sr-only">{t.slider}</span><input type="range" data-name="at" min="0" max={LAST} step="0.5" value="0" autocomplete="off" /></label></div>
+  <div class="scrub scrub--speed"><button class="btn btn--primary btn--sm" type="button" data-ref="go">{t.go}</button><label class="slider"><span class="sr-only">{t.slider}</span><input type="range" data-name="at" min="0" max={LAST} step="0.5" value="0" autocomplete="off" /></label><button class="btn btn--sm" type="button" data-ref="fast">{t.speed.replace('{n}', '1')}</button></div>
   <p class="toy__small">{t.small.replace('{tip}', String(POINTS.tip))}</p>
 </match-play>
 <script>import '../toys/match-play';</script>

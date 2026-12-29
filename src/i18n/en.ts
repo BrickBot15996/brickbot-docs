@@ -63,11 +63,11 @@ export const en = {
   },
   deep: { title: 'Deep dives', lead: 'Numbers, formulas and details to look up when you need them. Nothing here is part of a course.', from: 'Used in:', soon: 'Not written yet' },
   match10: {
-    label: 'A film of a whole match: two red and two blue robots on the field, seen from the audience', red: 'Red', blue: 'Blue', go: 'Play the match', stop: 'Pause', again: 'Play it again', slider: 'Time in the match',
+    label: 'A film of a whole match: two red and two blue robots on the field, seen from the audience', red: 'Red', blue: 'Blue', go: 'Play the match', stop: 'Pause', again: 'Play it again', speed: 'Speed {n}×', slider: 'Time in the match',
     p_auto: 'autonomous', p_pause: 'pick up controllers', p_drive: 'drivers in control', p_flowers: 'last minute', p_over: 'finished',
     s_auto: 'Nobody touches a controller. The robots follow the program they were given.', s_pause: 'Eight seconds for the drivers to pick up their controllers. The robots stand still.', s_drive: 'Collect, drive, shoot, repeat. Every trip that takes less time leaves room for another one.', s_flowers: 'The flowers are open now, but only for the big red and blue balls. These robots carry the yellow ones, so they keep shooting.',
     leave2: '{who}: both robots leave the wall, {n} points.', tipAuto: '{who} tips its hive without a driver: {n} points.', tip: '{who} tips its hive: {n} points.', park: '{who} parks before the drivers start: {n} points.',
-    over: 'Red {red}, blue {blue}. Parking and the balls that are still in place are counted at the very end.', small: 'An example we made up, with four fast robots and the real points of the 2026–27 game, BIOBUZZ. Tipping a hive is worth {tip}. The manual doesn’t say how many balls that takes, so the film uses our guess of about eight.',
+    over: 'Red {red}, blue {blue}. Parking and the balls that are still in place are counted at the very end.', small: 'An example we made up, with four fast robots and the real points of the 2026–27 game, BIOBUZZ. Tipping a hive is worth {tip}.',
   },
   fit: {
     label: 'A robot from the side, inside a box', when: 'The match', before: 'Before the start', beforeN: 'a cube', after: 'After the start', afterN: 'a taller, longer box', arm: 'Intake', down: 'Down', up: 'Folded', lift: 'Slides', low: 'In', high: 'Out', cm: '{n} cm',

@@ -118,7 +118,8 @@ belt-name .toy__status { text-align: center; }
 .score__red b { color: #ff6b79; } .score__blue { text-align: right; } .score__blue b { color: #6ea2ff; } .score__time { text-align: center; } .score__time span { order: 2; margin-top: 4px; }
 .match__film { display: block; width: 100%; max-width: 860px; height: auto; margin: 0 auto; }
 .field__floor { fill: #24231f; } .field__tiles { stroke: #000; stroke-width: 0.8; fill: none; }
-.scrub { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; margin-top: 8px; } .scrub .btn { min-width: 9.5em; }
+.scrub { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; margin-top: 8px; } .scrub .btn { min-width: 9.5em; } .scrub--speed { grid-template-columns: auto minmax(0, 1fr) auto; } .scrub--speed .btn { min-width: 7.5em; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .scrub--speed { grid-template-columns: 1fr 1fr; gap: 14px; } .scrub--speed .slider { grid-column: 1 / -1; order: -1; } }
 
 /* does it fit? */
 .toy .fitbox.fit { height: clamp(300px, 46vw, 470px); } .toy__two { display: grid; gap: 20px 32px; } @media (min-width: 640px) { .toy__two { grid-template-columns: 1fr 1fr; } }
