@@ -1,8 +1,9 @@
 import { Toy, clamp } from '../lib/toy';
+import { clawSide } from '../lib/claw';
 import { lay, put } from '../lib/shots';
 
 const at = (el: Element, x: number, y: number, a = 0) => el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a.toFixed(2)})`);
-const TUBE = 'stroke="#b4b1a8" stroke-width="6" stroke-linecap="round" fill="none"', CLAW = `<path d="M0 -9V9M0 -9H14M0 9H14" fill="none" stroke="#c9c5b8" stroke-width="4" stroke-linecap="round"/><rect x="8" y="-5.500" width="24" height="11" rx="1.500" fill="#e8c400"/>`;
+const TUBE = 'stroke="#b4b1a8" stroke-width="6" stroke-linecap="round" fill="none"', CLAW = clawSide(0.32);
 class HoldOut extends Toy {
   static lazy = true;
   setup() { this.$('scene').innerHTML = `<path class="ground" d="M-104 58H104"/><path d="M-62 58V4" stroke="#55524a" stroke-width="10"/><g data-ref="arm" transform="translate(-62 0)"><path d="M0 0H140" ${TUBE}/>${put('gear-big', 0, 0, 0.42)}<g data-ref="w"><g data-ref="hang"><path d="M0 0V12" stroke="#c9c5b8" stroke-width="1.500"/><circle cy="22" r="10" class="fillhot"/><text class="lbl" y="24.700" style="fill:#000;font-weight:800">1 kg</text></g></g></g><path data-ref="arrow" class="force" stroke-width="3"/>`; this.onChange(() => this.draw()); this.draw(); }

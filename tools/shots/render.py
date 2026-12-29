@@ -36,7 +36,7 @@ for name, shot in shots.items():
     if only and name not in only: continue
     s = scene(); bpy.ops.import_scene.gltf(filepath=f'{src}/{name}.glb'); parts = [o for o in s.objects if o.type == 'MESH']
     look, up = (z_up(v).normalized() for v in VIEWS[shot['view']]); right = look.cross(up).normalized(); up = right.cross(look)
-    spin = Matrix.Rotation(math.radians(shot.get('turn', 0)), 4, 'Z')  # about the vertical, for things that sit at an angle on the robot
+    spin = Matrix.Rotation(math.radians(shot.get('turn', 0)), 4, 'Z') @ Matrix.Rotation(math.radians(shot.get('lean', 0)), 4, 'Y')  # turn: about the vertical, lean: about the front, for things that sit at an angle on the robot
     tip = Matrix.Rotation(math.radians(shot.get('roll', 0)), 4, look)
     pts = []
     for o in list(parts):

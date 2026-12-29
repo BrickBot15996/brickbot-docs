@@ -128,7 +128,7 @@ Introduces motors, servos and continuous servos by what they are good at.
 [play] Three jobs, three muscles :: Lift a slide, open a claw, spin an intake. Pick the right one for each and see the wrong ones struggle.
 ## Senses
 Shows what encoders, break beams, distance and colour sensors can tell the robot.
-[explore] What the robot sees :: Move a ball around the robot and watch what each sensor reports. {needs: CAD of your distance sensor and colour sensor => replace the two white boxes on the drawn robot}
+[explore] What the robot sees :: Move a ball around the robot and watch what each sensor reports. {needs: CAD of your distance sensor => replaces the white box on the drawn robot}
 ## The hubs
 Shows the Control Hub, the Expansion Hub, the battery and the ports.
 [explore] Every port :: A close-up of the hub. Tap a port to see what plugs in.
@@ -218,7 +218,7 @@ Explains the dropdown that lifts the first row when the robot is full.
 -- claw | Claws | Hold it firmly, let it go exactly. | none
 ## Shape beats force
 Explains how the shape of the fingers holds the object, so the servo doesn't have to.
-[play] Pick it up :: Try flat, V-shaped and soft fingers on the same game piece, then shake it.
+[play] Pick it up :: Try flat, lipped and soft fingers on a sample, then shake it.
 ## Both sides together
 Shows how gears or a linkage make both fingers move at once.
 [play] One servo, two fingers :: Turn the servo and see both fingers follow.

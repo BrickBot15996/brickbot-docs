@@ -27,8 +27,8 @@ export const PLAYS = plays({
   'four-enough': { file: 'decode', view: '-108 -76 216 138', controls: [['go', ['feed', 'reset']]] },
   'four-tower': { file: 'decode', view: '-108 -76 216 138', controls: [['go', ['feed', 'shoot']]] },
   // Claws
-  'pick-up': { file: 'claw', view: '-108 -56 216 118', two: true, controls: [['pick', 'shape', ['flat', 'vee', 'soft']], ['go', ['go']]] },
-  'two-fingers': { file: 'claw', view: '-108 -74 216 138', controls: [['slide', 'open', 0, 40, 25, 1, true]] },
+  'pick-up': { file: 'claw', view: '-108 -106 216 168', two: true, controls: [['pick', 'shape', ['flat', 'lip', 'soft']], ['go', ['go']]] },
+  'two-fingers': { file: 'claw', view: '-108 -74 216 138', controls: [['slide', 'open', 0, 33, 20, 1, true]] },
   'turn-wrist': { file: 'claw', view: '-108 -98 216 160', two: true, controls: [['slide', 'swing', 0, 100, 0], ['pick', 'joint', ['none', 'pitch', 'roll']]] },
   'hand-over': { file: 'claw', view: '-108 -50 216 112', two: true, controls: [['slide', 'open', 10, 90, 30, 5, true], ['slide', 'close', 10, 90, 50, 5, true], ['go', ['go']]] },
   // Shooters and turrets
