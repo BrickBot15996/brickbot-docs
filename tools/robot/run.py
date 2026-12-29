@@ -53,7 +53,7 @@ def simulate():
         if view is None: view = want
         tw += (260 * turn(want - view) - 18 * tw) * dt; view += tw * dt
         near = min((((bx - x) * math.cos(h) + (by - y) * math.sin(h)) for (bx, by), b in zip(ROW, balls) if b is None), default=9) if t < BACK else 9
-        busy = near < .75 or any(b and t - b['at'] < .3 for b in balls); rollers += ((55 if busy else 0) - rollers) * min(1, dt * 9)
+        busy = near < .75 or any(b and t - b['at'] < .3 for b in balls); rollers += ((9 if busy else 0) - rollers) * min(1, dt * 9)  # rad/s; much faster and they seem to run backwards on film
         for i, b in enumerate(balls):
             if b: continue
             rx, ry = ROW[i][0] - x, ROW[i][1] - y; ahead, side = rx * math.cos(h) + ry * math.sin(h), -rx * math.sin(h) + ry * math.cos(h)
