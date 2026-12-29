@@ -13,7 +13,7 @@ class DeepFilm extends Toy {
     new IntersectionObserver(([e]) => { if (!e!.isIntersecting) this.film.pause(); }).observe(this.film);
     this.draw();
   }
-  near() { if (!this.film.src) { this.film.preload = 'auto'; this.film.src = this.film.offsetWidth * devicePixelRatio < 800 ? this.dataset.small! : this.dataset.src!; } }
+  near() { if (!this.film.src) { this.film.preload = 'metadata'; this.film.src = this.film.offsetWidth * devicePixelRatio < 800 ? this.dataset.small! : this.dataset.src!; } }
   seek() { if (!this.film.seeking && Math.abs(this.film.currentTime - this.at) > 0.02) this.film.currentTime = this.at; }
   tick() { if (this.film.paused) return false; if (!this.film.seeking) this.at = Math.min(this.end, this.film.currentTime); this.draw(); return true; }
   draw() {

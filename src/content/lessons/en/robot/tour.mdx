@@ -5,7 +5,8 @@ description: Two robots for two kinds of game, one that picks and places, one th
 import Cover from '../../../../components/Cover.astro';
 import Step from '../../../../components/Step.astro';
 import Fold from '../../../../components/Fold.astro';
-import Needs from '../../../../components/Needs.astro';
+import DeepFilm from '../../../../components/DeepFilm.astro';
+import Swap from '../../../../components/Swap.astro';
 import BallPath from '../../../../components/BallPath.astro';
 
 <div class="intro intro--lesson">
@@ -38,16 +39,27 @@ import BallPath from '../../../../components/BallPath.astro';
 
 <Step id="the-pick-and-place-robot" title="The pick-and-place robot">
 
-  Other games ask you to put things somewhere exactly, not to throw them. The path of the game piece is longer: slides reach out, a small intake grabs it, a claw takes over, and other slides lift it up.
+  Other games ask you to put things somewhere exactly, not to throw them. In Into the Deep, the game pieces were small bricks called samples. This robot takes one from the pile and lifts it into a basket, using one arm that can lie down and stand up.
 
-  <Needs slot="toy" title="Follow the sample" />
+  Drag through the film, or play it.
+
+  <DeepFilm slot="toy" film="sample" />
+
+  <Fragment slot="remember">
+
+  Linkage, slides, arm, claw. The same slides reach out and lift up, so one mechanism does two jobs.
+
+  </Fragment>
 </Step>
 
 <Step id="same-bones-different-game" title="Same bones, different game">
 
   Take away what touches the game piece, and the two robots are almost the same: four mecanum wheels, two side plates, a battery and the hubs.
 
-  <Needs slot="toy" title="Swap the robot" />
+  <Swap slot="toy" label="Two robots, with the parts they share lit" legend="Which robot?" views={[
+    { label: 'The shooter', pic: 'swap-shooter', say: 'The parts that show are the bones. The see-through ones handle the ball.' },
+    { label: 'The pick-and-place robot', pic: 'swap-place', say: 'The see-through parts are all different now. The bones are still there: wheels, motors, plates, battery, hubs.' },
+  ]} />
 
   <Fragment slot="remember">
 

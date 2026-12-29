@@ -15,11 +15,11 @@ Shows why a simple robot that works every match beats a clever one that works in
 Walks through the path of a ball: intake, transfer, turret, flywheel.
 [explore] Follow the ball :: Drag a ball through the see-through robot. Each mechanism lights up and says its job as the ball reaches it.
 ## The pick-and-place robot
-Walks through the path of a game piece: horizontal slides, active intake, transfer to the claw, vertical slides.
-[explore] Follow the sample :: The same idea on the Into the Deep robot, with the slides extending as you drag. {needs: CAD of the Into the Deep robot => the whole see-through robot that you drag the sample through}
+Walks through the path of a game piece: slides that tilt and reach out, an arm with a claw, the same slides standing up.
+[explore] Follow the sample :: A film of the Into the Deep robot on the real field that you drag through: it takes a sample, scores it and hangs.
 ## Same bones, different game
 Compares the two and shows what never changes: drivetrain, plates, electronics.
-[compare] Swap the robot :: One switch swaps the two robots. The parts they share stay lit. {needs: CAD of the Into the Deep robot => the second robot in the picture}
+[compare] Swap the robot :: One switch swaps the two robots. The parts they share stay lit.
 -- from-idea-to-robot | From kickoff to competition | The order in which a robot comes together, and where you will be in it. | cad
 ## The whole road
 Lists the steps: read the game, sketch, model, cut and print, assemble, wire, program, test, repeat.
